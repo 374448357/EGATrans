@@ -1,6 +1,6 @@
 # EG-ATrans
 
-[English](README.md) · [所需资源](docs/AVAILABILITY_ZH.md) · [数据字段](docs/DATA_SCHEMA_ZH.md)
+[English](README.md) · [所需资源](docs/AVAILABILITY_ZH.md) · [数据字段](docs/DATA_SCHEMA_ZH.md) · [完整运行流程](WORKFLOW_ZH.md)
 
 蛋白–适配体分类、亲和力回归、能量预训练及MCTS搜索。以下命令均从仓库根目录直接运行Python文件。
 
