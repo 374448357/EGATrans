@@ -39,7 +39,18 @@ python MCTS/compute_embeddings.py --model "$ESM_MODEL" --fasta "$PROTEIN_FASTA" 
   --output "$OUT/new_layer36" --device cuda
 ```
 
-需要 `requirements-model.txt` 的依赖、ESM2 t36/3B及contact-regression配套文件，hash见 `embedding/config.json`。FASTA 标识成为蛋白名和文件名；长度限定1–1022残基，超过会报错，不静默截断。该入口输出 layer36 格式，不覆盖主流程 layer33 提取器；重新计算不保证与历史缓存逐字节一致。本轮未运行大型ESM提取。
+需要 `requirements-model.txt` 的依赖、ESM2 t36/3B及contact-regression配套文件，hash见 `embedding/config.json`。FASTA 标识成为蛋白名和文件名；长度限定1–1022残基，超过会报错，不静默截断。该入口输出 layer36 格式，不覆盖主流程 layer33 提取器；重新计算不保证与历史缓存逐字节一致。
+
+例如 FASTA 中的蛋白名为 `my_target`，将刚生成的特征直接交给搜索：
+
+```bash
+python MCTS/run.py --protein-id my_target --checkpoint "$MCTS_CHECKPOINT" \
+  --protein-embedding "$OUT/new_layer36/my_target.pt" \
+  --initial-sequences /data/my_target_seeds.csv --allow-unverified-assets \
+  --output "$OUT/my_target_search" --device cuda
+```
+
+初始 CSV 需有 `Aptamer_Sequence` 列。新靶点的特征与历史校验和不同，因此这里需要 `--allow-unverified-assets`。
 
 ## 参数与输出
 

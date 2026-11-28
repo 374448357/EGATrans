@@ -44,6 +44,17 @@ python MCTS/compute_embeddings.py --model "$ESM_MODEL" --fasta "$PROTEIN_FASTA" 
 
 FASTA identifiers become protein labels and filenames. This adapter accepts 1–1022 residues and rejects longer proteins instead of silently truncating. It exports `representations[36]`, not the main workflow's `representation`/layer33 layout. Newly generated tensors are not claimed byte-identical to the archived cache. Supply an initial CSV via `--initial-sequences` or explicitly choose `--random-initialization` when screening a new target.
 
+For a FASTA record named `my_target`, pass its newly generated feature file directly to the search:
+
+```bash
+python MCTS/run.py --protein-id my_target --checkpoint "$MCTS_CHECKPOINT" \
+  --protein-embedding "$OUT/new_layer36/my_target.pt" \
+  --initial-sequences /data/my_target_seeds.csv --allow-unverified-assets \
+  --output "$OUT/my_target_search" --device cuda
+```
+
+The initial CSV requires an `Aptamer_Sequence` column. `--allow-unverified-assets` is required here because new target features differ from the archived reference hashes.
+
 ## Preserved search settings and output
 
 Defaults: seed9 (the checkpoint directory name42 is not the search seed), 5000 iterations, 10 children, UCT constant0.5, min/max length30/80, batch32. Substitution/insertion/deletion probabilities are0.50/0.35/0.15. Initial sequences are uppercased, U→T, non-ATCG symbols removed, and sequences shorter than30 discarded, preserving order. As in the original, existing seeds longer than80 are not truncated; the bounds apply to generated mutations. Use `--initial-sequences` to supply a desired seed set; duplicate initial rows are retained as in the source. Padding/masking and batch-dependent scoring are preserved, so changing batch size can change scores.
@@ -60,6 +71,6 @@ Scores are model outputs, not experimentally measured affinities or calibrated s
 ## Checks and resources
 
 
-Weights and feature tensors remain outside Git. Their identity is in `config.json`; public download URLs still need to be supplied. The independent layer36 extractor requires the large ESM model and has not been rerun as part of the CPU packaging checks.
+The screening checkpoint and archived protein feature identities are recorded in `config.json`. Use the layer-36 extractor above for new targets.
 
 The checkpoint hash identifies the file currently found at the path used by the recovered script. There is no archived run manifest proving it is the exact weight used for every saved historical result.

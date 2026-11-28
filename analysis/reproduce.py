@@ -30,21 +30,35 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output',type=Path,default=ROOT/'generated/analysis')
+    p.add_argument('--classification-predictions',type=Path,nargs='+',help='Combined CSV or five fold CSVs from interaction/predict.py')
+    p.add_argument('--regression-predictions',type=Path,nargs='+',help='Combined CSV or five fold CSVs from Affinity/predict.py')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     source=read(ROOT/'results/metadata/checkpoint_map.json')['rows']
-    allrows=[];means=[]
+    allrows=[];means=[];counts={};input_files={};reference_checks={}
     for task,folder in [('classification','interaction'),('regression','Affinity')]:
-        data=pd.read_csv(ROOT/f'results/predictions/{task}_predictions.csv',float_precision='round_trip')
+        supplied=getattr(a,task+'_predictions')
+        paths=supplied or [ROOT/f'results/predictions/{task}_predictions.csv']
+        data=pd.concat([pd.read_csv(path,float_precision='round_trip') for path in paths],ignore_index=True)
         assert data.original_row_index.is_unique
         score='prediction_score' if task=='classification' else 'prediction_value'
+        assert {'original_row_index','fold','y','selected_epoch',score}<=set(data.columns)
+        assert set(data.fold)==set(range(5)),'Provide all five folds for summary plots'
+        assert np.isfinite(data[['y',score]].to_numpy(float)).all()
+        if task=='classification':assert data.y.isin([0,1]).all() and data[score].between(0,1).all()
         if task=='classification':assert np.array_equal(data.prediction_label,(data[score]>=.5).astype(int))
+        counts[task]=len(data);input_files[task]={str(path):sha(path) for path in paths}
+        reference_checks[task]=supplied is None
         fig,ax=plt.subplots(figsize=(5.3,4.6))
         for fold,part in data.groupby('fold',sort=True):
-            values=metrics(task,part.y,part[score]);old,=[r for r in source if r['task']==task and r['fold']==fold]
-            for k,v in values.items():
-                expected=old['original_metrics'].get(k,old['original_metrics'].get(k.replace('_','-')))
-                assert np.isclose(v,expected,rtol=0,atol=1e-6),(task,fold,k,v,expected)
-            allrows.append(dict(task=task,fold=fold,n=len(part),epoch=old['epoch'],**values))
+            assert part.selected_epoch.nunique()==1,'A fold must use one checkpoint'
+            values=metrics(task,part.y,part[score])
+            assert np.isfinite(list(values.values())).all(),'Undefined fold metric'
+            if supplied is None:
+                old,=[r for r in source if r['task']==task and r['fold']==fold]
+                for k,v in values.items():
+                    expected=old['original_metrics'].get(k,old['original_metrics'].get(k.replace('_','-')))
+                    assert np.isclose(v,expected,rtol=0,atol=1e-6),(task,fold,k,v,expected)
+            allrows.append(dict(task=task,fold=fold,n=len(part),epoch=int(part.selected_epoch.iloc[0]),**values))
             if task=='classification':
                 x,y,_=roc_curve(part.y,part[score]);ax.plot(x,y,label=f'F{fold+1}, AUC={values["AUC"]:.3f}')
             else:ax.scatter(part.y,part[score],s=11,alpha=.55,label=f'F{fold+1}')
@@ -87,7 +101,8 @@ def main():
             ax.fill_between(g.time_ns,g['mean']-g['std'],g['mean']+g['std'],alpha=.12)
         ax.set(title=metric,xlabel='Time (ns)',ylabel='RMSD (Angstrom)');ax.legend(fontsize=7)
     fig.tight_layout();fig.savefig(a.output/'MD_RMSD.svg');plt.close(fig)
-    report=dict(status='PASS',classification_rows=2900,regression_rows=514,folds=10,MD_runs=15,
+    report=dict(status='PASS',classification_rows=counts['classification'],regression_rows=counts['regression'],folds=len(allrows),MD_runs=15,
+        prediction_inputs=input_files,reference_metric_check=reference_checks,MD_source='Bundled analysis_data; not a newly simulated trajectory',
         energy_frames=3030,rmsd_rows=30030,limits=['Test-selected checkpoints; exploratory bias remains',
         'Fold sample SD is not a 95% CI','MD error bars are SD across three replicate means, not frames',
         'Quantitative plots are reproducible; manuscript composite artwork may use a different layout'])

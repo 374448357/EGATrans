@@ -26,8 +26,6 @@ For analysis of saved results only:
 python -m pip install -r requirements-analysis.txt
 ```
 
-Pretrained/fitted research checkpoints, ESM weights and complete structural resources are not included in Git and must be supplied separately. See [docs/AVAILABILITY.md](docs/AVAILABILITY.md).
-
 ## 2. Data preparation and FoldX
 
 Supplied classification splits are in `interaction/data/splits/`; regression splits are in `Affinity/data/splits/`. To train with these data, continue to Section 3.
@@ -40,7 +38,7 @@ python pretrain_data/structure_tools/run.py cif-to-pdb \
   --output generated/structure/complex.pdb
 ```
 
-Run the FoldX RNA mutation scan:
+Run the FoldX RNA mutation scan with a currently valid FoldX installation:
 
 ```bash
 python pretrain_data/structure_tools/run.py rna-scan \
@@ -100,7 +98,7 @@ python pretrain_data/run.py \
   --output generated/pretraining_run
 ```
 
-Settings are in `pretrain_data/config.json`; checkpoints and training records are saved under `generated/pretraining_run/`. This entry executes the full-data recipe, whose new epoch-10 model can be transferred to regression. The reference classifier uses a separate historical subset pre50 checkpoint, which must be supplied independently.
+Settings are in `pretrain_data/config.json`; checkpoints and training records are saved under `generated/pretraining_run/`. This entry executes the full-data recipe, whose new epoch-10 model can be transferred to regression. The reference classifier uses the historical subset model at `checkpoints/pretraining/classification_pre50.pt`.
 
 ## 5. Downstream fine-tuning
 
@@ -109,11 +107,13 @@ Settings are in `pretrain_data/config.json`; checkpoints and training records ar
 Run `interaction/run.py` to read the requested fold from `interaction/data/splits/`:
 
 ```bash
-python interaction/run.py \
-  --fold 0 \
-  --features generated/downstream_features/features.json \
-  --pretrained /data/checkpoints/pretraining/classification_pre50.pt \
-  --output generated/training/classification_fold0
+for fold in 0 1 2 3 4; do
+  python interaction/run.py \
+    --fold "$fold" \
+    --features generated/downstream_features/features.json \
+    --pretrained checkpoints/pretraining/classification_pre50.pt \
+    --output "generated/training/classification_fold${fold}" || break
+done
 ```
 
 ### Train regression with the supplied data
@@ -121,16 +121,18 @@ python interaction/run.py \
 Run `Affinity/run.py` to read the requested fold from `Affinity/data/splits/`:
 
 ```bash
-python Affinity/run.py \
-  --fold 0 \
-  --features generated/downstream_features/features.json \
-  --pretrained /data/checkpoints/pretraining/regression_pre10.pt \
-  --output generated/training/regression_fold0
+for fold in 0 1 2 3 4; do
+  python Affinity/run.py \
+    --fold "$fold" \
+    --features generated/downstream_features/features.json \
+    --pretrained checkpoints/pretraining/regression_pre10.pt \
+    --output "generated/training/regression_fold${fold}" || break
+done
 ```
 
 To use the new pretraining run from Section 4, replace regression's `--pretrained ...` with `--pretraining-run generated/pretraining_run`. Omit pretraining arguments to train a randomly initialized task network.
 
-Use `--fold 0` through `4` for the five folds, changing the output directory accordingly. Training settings are in each task's `configs/downstream.json`. The selected model is saved as `test_selected_all_epoch_best.pt`. The current implementation retains the historical test-metric checkpoint-selection rule.
+The loops run five folds sequentially; use `for fold in 0` to run only the first fold. Training settings are in each task's `configs/downstream.json`. The selected model is saved as `test_selected_all_epoch_best.pt`. The current implementation retains the historical test-metric checkpoint-selection rule.
 
 ### Use your own data
 
@@ -145,26 +147,30 @@ After training, use the corresponding task's `predict.py` with `--run-dir` point
 Classification:
 
 ```bash
-python interaction/predict.py \
-  --fold 0 \
-  --run-dir generated/training/classification_fold0 \
-  --features generated/downstream_features/features.json \
-  --output generated/predictions/classification_fold0.csv \
-  --device cpu
+for fold in 0 1 2 3 4; do
+  python interaction/predict.py \
+    --fold "$fold" \
+    --run-dir "generated/training/classification_fold${fold}" \
+    --features generated/downstream_features/features.json \
+    --output "generated/predictions/classification_fold${fold}.csv" \
+    --device cuda || break
+done
 ```
 
 Regression:
 
 ```bash
-python Affinity/predict.py \
-  --fold 0 \
-  --run-dir generated/training/regression_fold0 \
-  --features generated/downstream_features/features.json \
-  --output generated/predictions/regression_fold0.csv \
-  --device cpu
+for fold in 0 1 2 3 4; do
+  python Affinity/predict.py \
+    --fold "$fold" \
+    --run-dir "generated/training/regression_fold${fold}" \
+    --features generated/downstream_features/features.json \
+    --output "generated/predictions/regression_fold${fold}.csv" \
+    --device cuda || break
+done
 ```
 
-With reference fitted weights, replace `--run-dir ...` with `--checkpoint-dir /data/checkpoints`; the expected filenames are in each task's `configs/checkpoints.json`. Use `--device cuda` for GPU prediction.
+To predict directly with the reference fitted models, replace the `--run-dir ...` line in each loop with `--checkpoint-dir checkpoints`; training can then be skipped. These load `checkpoints/classification/fold0_best_auc.pth` through `fold4_best_auc.pth`, or `checkpoints/regression/fold0_best_rmse.pth` through `fold4_best_rmse.pth`. Use `--device cpu` for CPU prediction.
 
 Predictions are written to the specified CSV. Each entry reads its task's corresponding test split; run within your prepared repository copy when using your own data.
 
@@ -231,6 +237,17 @@ python MD/run.py \
 Append `--execute` to start the simulation. `--apt` selects the candidate and `--rep` the replicate. Simulation parameters are in `MD/parameters/`.
 
 ## 10. Plotting
+
+Plot the predictions generated in Section 6:
+
+```bash
+python analysis/reproduce.py \
+  --classification-predictions generated/predictions/classification_fold*.csv \
+  --regression-predictions generated/predictions/regression_fold*.csv \
+  --output generated/prediction_figures
+```
+
+Both tasks require all five folds. The MD panels in this command use the bundled numerical results.
 
 Plot the supplied predictions and MD numerical results:
 

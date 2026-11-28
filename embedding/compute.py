@@ -39,7 +39,10 @@ def main():
     assert sha(a.model)==cfg['model_sha256']
     companion=a.model.with_name(a.model.stem+'-contact-regression.pt')
     assert sha(companion)==cfg['contact_sha256']
-    model,alphabet=esm.pretrained.load_model_and_alphabet_local(str(a.model))
+    # The hash-verified ESM checkpoint stores its configuration as a Namespace.
+    # PyTorch >=2.6 defaults to weights_only=True; allow this configuration type.
+    with torch.serialization.safe_globals([argparse.Namespace]):
+        model,alphabet=esm.pretrained.load_model_and_alphabet_local(str(a.model))
     assert model.num_layers==36 and model.embed_dim==2560
     model=model.float().eval().requires_grad_(False).to(a.device)
     converter=alphabet.get_batch_converter(cfg['max_residues'])

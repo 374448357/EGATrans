@@ -1,18 +1,14 @@
-# Required resources
+# Data and model paths
 
-[中文](AVAILABILITY_ZH.md)
+[中文](AVAILABILITY_ZH.md) · [Running the workflow](../README.md)
 
-| Resource | Location or requirement |
-|---|---|
-| Downstream records and five-fold splits | Included in `interaction/data/` and `Affinity/data/`. |
-| AptaDB source snapshots and record mapping | `Affinity/data/aptadb/`; generated record/prediction join in `Affinity/results/`. Five ambiguous/unresolved raw mappings remain flagged. |
-| Final predictions and reported metrics | `results/predictions/`, `results/revised_pretrained_metrics.csv`. |
-| Protein features | Obtain the ESM2 t36/3B model and contact-regression companion from [ESM](https://github.com/facebookresearch/esm), then run `embedding/compute.py`. No embedding tensors are included. |
-| Reference model weights | Not included. Required filenames, epochs and SHA256 are in `Affinity/configs/` and `interaction/configs/`, and `results/metadata/`. No public weight download URL is provided. |
-| Pretraining data | External source mutation records, Chai structures/confidences and FoldX Raw/Dif files; fields in `pretrain_data/README.md`. The separately prepared 305-parent package is not included here. |
-| MCTS inputs | Seed tables and historical result tables are included; historical layer36 checkpoint/features must be supplied separately as specified in `MCTS/config.json`. |
-| MD | Parameters and saved numerical outputs are included. Full systems, force fields, trajectories and external simulation tools must be supplied separately. |
-| Historical comparison tables | `analysis/tables/inputs/` and its statistical code; these are not the complete revised paper comparisons. |
-| Manuscript plots | Scripts are included, but their manuscript-specific external inputs remain necessary. |
+- **Downstream data:** classification records and five-fold splits are in `interaction/data/`; regression records and splits are in `Affinity/data/`. AptaDB snapshots and record mappings are in `Affinity/data/aptadb/`.
+- **Reference models:** use the layout in [checkpoints/README.md](../checkpoints/README.md). Fine-tuning takes a file under `checkpoints/pretraining/`; reference prediction takes `--checkpoint-dir checkpoints`.
+- **Final results:** CSV/Excel predictions are in `results/predictions/`; reported metrics are in `results/revised_pretrained_metrics.csv`.
+- **ESM features:** prepare the ESM2 t36/3B model and contact-regression companion from [ESM](https://github.com/facebookresearch/esm), then run `embedding/compute.py`. Keep the generated `features.json` with its `.pt` files.
+- **Energy pretraining:** `pretrain_data/prepare.py` reads the original mutation table, Chai structures/confidences and FoldX Raw/Dif files. Required paths are described in [pretrain_data/README.md](../pretrain_data/README.md). The 305-parent data package is a subset and does not replace the complete input required by this training recipe.
+- **MCTS:** initial candidates and historical result tables are in `MCTS/`. Its screening model and layer-36 features follow [MCTS/README.md](../MCTS/README.md).
+- **MD:** parameters and numerical results are in `MD/`. Supply the minimized systems, topology, index and force field using the layout in [MD/README.md](../MD/README.md).
+- **Figures:** `analysis/reproduce.py` uses included result tables. The four manuscript scripts in `plotting/` read the source files identified below `DATA_ROOT` in each script; those source files must be available at that location.
 
-Saved-prediction analysis runs without weights. Inference, training, sequence search and full simulations require the resources above. Original source/license headers remain; no new rights are granted over upstream code or database records.
+Original source and license headers remain; no additional rights over upstream code or database records are granted.

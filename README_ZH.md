@@ -26,8 +26,6 @@ python -m pip install -r requirements-model.txt -c constraints-tested.txt
 python -m pip install -r requirements-analysis.txt
 ```
 
-预训练/微调权重、ESM 权重及完整结构计算资源未随 Git 提供，需要另行准备。资源位置说明见 [docs/AVAILABILITY_ZH.md](docs/AVAILABILITY_ZH.md)。
-
 ## 2. 数据处理与 FoldX
 
 已有分类数据位于 `interaction/data/splits/`，回归数据位于 `Affinity/data/splits/`。使用这些数据训练时，直接进入第 3 节。
@@ -40,7 +38,7 @@ python pretrain_data/structure_tools/run.py cif-to-pdb \
   --output generated/structure/complex.pdb
 ```
 
-再运行 FoldX RNA 突变扫描：
+使用许可有效的 FoldX 程序运行 RNA 突变扫描：
 
 ```bash
 python pretrain_data/structure_tools/run.py rna-scan \
@@ -100,7 +98,7 @@ python pretrain_data/run.py \
   --output generated/pretraining_run
 ```
 
-训练配置位于 `pretrain_data/config.json`，模型及训练记录保存到 `generated/pretraining_run/`。当前入口执行全数据预训练方案；新生成的第 10 轮权重可用于后续回归微调。分类参考模型使用另一套历史子集 pre50 权重，需要单独提供。
+训练配置位于 `pretrain_data/config.json`，模型及训练记录保存到 `generated/pretraining_run/`。当前入口执行全数据预训练方案；新生成的第 10 轮权重可用于后续回归微调。分类参考模型使用历史子集权重 `checkpoints/pretraining/classification_pre50.pt`。
 
 ## 5. 下游微调
 
@@ -109,11 +107,13 @@ python pretrain_data/run.py \
 入口为 `interaction/run.py`，读取 `interaction/data/splits/` 中对应折的数据：
 
 ```bash
-python interaction/run.py \
-  --fold 0 \
-  --features generated/downstream_features/features.json \
-  --pretrained /data/checkpoints/pretraining/classification_pre50.pt \
-  --output generated/training/classification_fold0
+for fold in 0 1 2 3 4; do
+  python interaction/run.py \
+    --fold "$fold" \
+    --features generated/downstream_features/features.json \
+    --pretrained checkpoints/pretraining/classification_pre50.pt \
+    --output "generated/training/classification_fold${fold}" || break
+done
 ```
 
 ### 使用已有数据训练回归模型
@@ -121,16 +121,18 @@ python interaction/run.py \
 入口为 `Affinity/run.py`，读取 `Affinity/data/splits/` 中对应折的数据：
 
 ```bash
-python Affinity/run.py \
-  --fold 0 \
-  --features generated/downstream_features/features.json \
-  --pretrained /data/checkpoints/pretraining/regression_pre10.pt \
-  --output generated/training/regression_fold0
+for fold in 0 1 2 3 4; do
+  python Affinity/run.py \
+    --fold "$fold" \
+    --features generated/downstream_features/features.json \
+    --pretrained checkpoints/pretraining/regression_pre10.pt \
+    --output "generated/training/regression_fold${fold}" || break
+done
 ```
 
 如果使用第 4 节新训练的模型，将回归命令中的 `--pretrained ...` 换成 `--pretraining-run generated/pretraining_run`。省略预训练参数则从随机初始化的任务网络开始训练。
 
-`--fold 0–4` 对应五折，运行其他折时同时修改折号和输出目录。训练配置在各任务的 `configs/downstream.json`；选中的模型保存为 `test_selected_all_epoch_best.pt`。当前实现沿用历史测试指标选模规则。
+上述循环依次运行五折；只测试第一折时，将循环改为 `for fold in 0`。训练配置在各任务的 `configs/downstream.json`；选中的模型保存为 `test_selected_all_epoch_best.pt`。当前实现沿用历史测试指标选模规则。
 
 ### 使用自己的数据
 
@@ -145,26 +147,30 @@ python Affinity/run.py \
 分类预测：
 
 ```bash
-python interaction/predict.py \
-  --fold 0 \
-  --run-dir generated/training/classification_fold0 \
-  --features generated/downstream_features/features.json \
-  --output generated/predictions/classification_fold0.csv \
-  --device cpu
+for fold in 0 1 2 3 4; do
+  python interaction/predict.py \
+    --fold "$fold" \
+    --run-dir "generated/training/classification_fold${fold}" \
+    --features generated/downstream_features/features.json \
+    --output "generated/predictions/classification_fold${fold}.csv" \
+    --device cuda || break
+done
 ```
 
 回归预测：
 
 ```bash
-python Affinity/predict.py \
-  --fold 0 \
-  --run-dir generated/training/regression_fold0 \
-  --features generated/downstream_features/features.json \
-  --output generated/predictions/regression_fold0.csv \
-  --device cpu
+for fold in 0 1 2 3 4; do
+  python Affinity/predict.py \
+    --fold "$fold" \
+    --run-dir "generated/training/regression_fold${fold}" \
+    --features generated/downstream_features/features.json \
+    --output "generated/predictions/regression_fold${fold}.csv" \
+    --device cuda || break
+done
 ```
 
-已有参考微调权重时，将 `--run-dir ...` 换成 `--checkpoint-dir /data/checkpoints`，权重文件布局见各任务的 `configs/checkpoints.json`。GPU 预测使用 `--device cuda`。
+直接使用参考微调权重预测时，将两个循环中的 `--run-dir ...` 一行换成 `--checkpoint-dir checkpoints`，即可跳过训练。分类加载 `checkpoints/classification/fold0_best_auc.pth` 至 `fold4_best_auc.pth`，回归加载 `checkpoints/regression/fold0_best_rmse.pth` 至 `fold4_best_rmse.pth`。CPU 预测使用 `--device cpu`。
 
 预测结果写入指定 CSV。程序读取该任务对应折的测试数据；使用自己的数据时，应在准备该数据的仓库副本中运行。
 
@@ -231,6 +237,17 @@ python MD/run.py \
 在命令末尾加 `--execute` 才正式启动模拟。`--apt` 选择候选，`--rep` 选择重复；参数文件位于 `MD/parameters/`。
 
 ## 10. 绘图
+
+直接绘制第 6 节新生成的预测：
+
+```bash
+python analysis/reproduce.py \
+  --classification-predictions generated/predictions/classification_fold*.csv \
+  --regression-predictions generated/predictions/regression_fold*.csv \
+  --output generated/prediction_figures
+```
+
+两个任务均需提供完整五折。该命令中的 MD 图仍读取仓库已有的数值结果。
 
 绘制仓库已有预测和 MD 数值汇总图：
 

@@ -40,7 +40,9 @@ def main():
         return
     import torch
     import esm
-    model, alphabet = esm.pretrained.load_model_and_alphabet_local(str(a.model))
+    # ESM stores configuration as Namespace; keep PyTorch's weights-only loader.
+    with torch.serialization.safe_globals([argparse.Namespace]):
+        model, alphabet = esm.pretrained.load_model_and_alphabet_local(str(a.model))
     if model.num_layers != 36 or model.embed_dim != 2560:
         raise ValueError('Expected ESM2 t36/3B')
     model.float().eval().requires_grad_(False).to(a.device)
