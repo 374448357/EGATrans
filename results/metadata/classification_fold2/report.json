@@ -1,0 +1,121 @@
+{
+  "status": "PASS",
+  "task": "classification",
+  "arm": "dual",
+  "fold": 3,
+  "smoke": false,
+  "epochs_completed": 300,
+  "training_never_stopped": true,
+  "observers": {
+    "test_selected": {
+      "mode": "max",
+      "patience": 30,
+      "min_delta": 0.0,
+      "best": 0.8911613158937772,
+      "best_epoch": 95,
+      "trigger_epoch": 125
+    },
+    "train_loss": {
+      "mode": "min",
+      "patience": 30,
+      "min_delta": 1e-05,
+      "best": 0.0008254465987444027,
+      "best_epoch": 280,
+      "trigger_epoch": null
+    }
+  },
+  "global_best": {
+    "test_selected": {
+      "epoch": 180,
+      "value": 0.8930003963535473
+    },
+    "train_loss": {
+      "epoch": 280,
+      "value": 0.0008254465987444027
+    }
+  },
+  "exports": {
+    "final": {
+      "epoch": 300,
+      "metrics": {
+        "AUC": 0.8845659928656361,
+        "ACC": 0.8672413793103448,
+        "F1": 0.7424749163879598,
+        "MCC": 0.6536905558475665
+      },
+      "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/priority_dual_cv_20260928/results/classification_s15_e50_fold3/281129/last.pt",
+      "checkpoint_sha256": "1b56c19d4d5c3b87717e6fa367e975a6fdcb82c040b3286dc4a3c5b19d9d0ad3",
+      "predictions_sha256": "66fcbb9c763e5ecce409237787860175fe3625e04b56b678ae4474f74bdc4b12",
+      "test_selected_bias": false
+    },
+    "test_selected_shadow": {
+      "epoch": 95,
+      "metrics": {
+        "AUC": 0.8911613158937772,
+        "ACC": 0.8413793103448276,
+        "F1": 0.7051282051282052,
+        "MCC": 0.6001623651215324
+      },
+      "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/priority_dual_cv_20260928/results/classification_s15_e50_fold3/281129/test_selected_at_stop_best.pt",
+      "checkpoint_sha256": "bd48a451636b6f4887910011d94610bca675ab48834b5181c117a811d5cd4a90",
+      "predictions_sha256": "3fa0cf4e23177ba05ea1ef7d1806193cd9f7c593305bb18f0eb11f6805db817d",
+      "test_selected_bias": true
+    },
+    "test_selected_all_epoch": {
+      "epoch": 180,
+      "metrics": {
+        "AUC": 0.8930003963535473,
+        "ACC": 0.8551724137931035,
+        "F1": 0.7290322580645161,
+        "MCC": 0.6332209119875637
+      },
+      "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/priority_dual_cv_20260928/results/classification_s15_e50_fold3/281129/test_selected_all_epoch_best.pt",
+      "checkpoint_sha256": "e5c3f0ad024d28cf942a3ff0978639c0d846364011e0f246111cba63cf6f292a",
+      "predictions_sha256": "15da8de5bd53db82538189a6c6167ed0dff8ae3a7615046a388472565abee7dc",
+      "test_selected_bias": true
+    },
+    "test_selected_trigger_current": {
+      "epoch": 125,
+      "metrics": {
+        "AUC": 0.8784938565200159,
+        "ACC": 0.853448275862069,
+        "F1": 0.7231270358306189,
+        "MCC": 0.6256664000008495
+      },
+      "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/priority_dual_cv_20260928/results/classification_s15_e50_fold3/281129/test_selected_trigger_epoch.pt",
+      "checkpoint_sha256": "8b2b7820e768811f8814308b5d0581de26e5ba3caf7cf73963be401cfdf35fb0",
+      "predictions_sha256": "b98a141be74cf800f973b1ad2fe6b347d043e58d30db8913657d77889f50bf11",
+      "test_selected_bias": true
+    },
+    "train_loss_shadow": {
+      "epoch": 280,
+      "metrics": {
+        "AUC": 0.8834720570749109,
+        "ACC": 0.8724137931034482,
+        "F1": 0.7516778523489933,
+        "MCC": 0.666348977587752
+      },
+      "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/priority_dual_cv_20260928/results/classification_s15_e50_fold3/281129/train_loss_shadow_best.pt",
+      "checkpoint_sha256": "886128e766f4baea5733abe18ecc1476c73878b9d0f2b72cd00a9c00f90d7103",
+      "predictions_sha256": "1f7a0658be7ed3cbc3e1951ca608a2fd286c3453f1be33bb13f190ed6c3ae2e5",
+      "test_selected_bias": false
+    },
+    "train_loss_all_epoch": {
+      "epoch": 280,
+      "metrics": {
+        "AUC": 0.8834720570749109,
+        "ACC": 0.8724137931034482,
+        "F1": 0.7516778523489933,
+        "MCC": 0.666348977587752
+      },
+      "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/priority_dual_cv_20260928/results/classification_s15_e50_fold3/281129/train_loss_all_epoch_best.pt",
+      "checkpoint_sha256": "bf501d226a5abc7d0a403cc19bf2c9317b0f944169af06c2968d4b10b8a43c9d",
+      "predictions_sha256": "1f7a0658be7ed3cbc3e1951ca608a2fd286c3453f1be33bb13f190ed6c3ae2e5",
+      "test_selected_bias": false
+    }
+  },
+  "outer_test_evaluated": true,
+  "limitation": "Test-selected rule is biased diagnostic; train-loss is not independent validation; existing outer folds previously inspected.",
+  "seconds": 16156.94754248485,
+  "peak_allocated_GiB": 8.544153213500977
+}

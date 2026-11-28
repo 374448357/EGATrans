@@ -1,0 +1,10 @@
+{
+  "uuid": "GPU-ec2d93b9-9c0c-aeb1-9adc-f264d72f14d8",
+  "pid": 2873007,
+  "node": "node12",
+  "name": "NVIDIA GeForce RTX 4090 D",
+  "torch_version": "2.1.0+cu118",
+  "exclusive": true,
+  "job": "292136",
+  "checked_at": "2026-10-14T15:14:42.477295+08:00"
+}

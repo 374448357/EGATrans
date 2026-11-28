@@ -1,0 +1,5 @@
+# Minimal dependencies for MCTS with existing feature tensors.
+numpy>=1.24,<3
+pandas>=2,<3
+torch>=2.1,<3
+tqdm>=4.60

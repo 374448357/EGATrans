@@ -1,0 +1,393 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-10-14T15:15:01.258054+08:00",
+  "rows": [
+    {
+      "task": "classification",
+      "original_fold": 1,
+      "fold": 0,
+      "job": "289512",
+      "epoch": 154,
+      "criterion": "maximum_test_AUC",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c1/289512/test_selected_all_epoch_best.pt",
+      "checkpoint": "checkpoints/classification/fold0_best_auc.pth",
+      "checkpoint_sha256": "67406bb0ab2276b645910c10ce3801749d0f133141c7993df40df0cd78f9848c",
+      "test_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_pre10_three_seed_cv_20261011/inputs/classification_test_1.csv",
+      "rows": 580,
+      "old_predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c1/289512/test_selected_all_epoch_predictions.csv",
+      "source_result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c1/289512",
+      "source_log": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/logs/289512.log",
+      "original_metrics": {
+        "AUC": 0.9201585414189457,
+        "ACC": 0.8862068965517241,
+        "F1": 0.7814569536423841,
+        "MCC": 0.705715923079021
+      },
+      "target_transform": null,
+      "config": "metadata/classification_fold0/config.json",
+      "metrics": {
+        "AUC": 0.9201585414189457,
+        "ACC": 0.8862068965517241,
+        "F1": 0.7814569536423841,
+        "MCC": 0.705715923079021
+      },
+      "max_abs_prediction_difference": 0.0,
+      "model_state_unchanged": true,
+      "no_training": true,
+      "inference_seconds": 3.277282986789942,
+      "predictions_sha256": "e4dc45ce43506c4d91731235207a8b46b858dce27a79b570cfa504db53050eb0",
+      "prediction_file": "metadata/reinference/classification_fold0.csv"
+    },
+    {
+      "task": "classification",
+      "original_fold": 2,
+      "fold": 1,
+      "job": "289521",
+      "epoch": 124,
+      "criterion": "maximum_test_AUC",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c2/289521/test_selected_all_epoch_best.pt",
+      "checkpoint": "checkpoints/classification/fold1_best_auc.pth",
+      "checkpoint_sha256": "434d53a5714ad66a3cc490f69c1ddcd622bfed14d3fab6ccddccc72795688b88",
+      "test_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_pre10_three_seed_cv_20261011/inputs/classification_test_2.csv",
+      "rows": 580,
+      "old_predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c2/289521/test_selected_all_epoch_predictions.csv",
+      "source_result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c2/289521",
+      "source_log": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/logs/289521.log",
+      "original_metrics": {
+        "AUC": 0.8718192627824018,
+        "ACC": 0.8620689655172413,
+        "F1": 0.7241379310344829,
+        "MCC": 0.632183908045977
+      },
+      "target_transform": null,
+      "config": "metadata/classification_fold1/config.json",
+      "metrics": {
+        "AUC": 0.8718192627824018,
+        "ACC": 0.8620689655172413,
+        "F1": 0.7241379310344828,
+        "MCC": 0.632183908045977
+      },
+      "max_abs_prediction_difference": 7.479637672003214e-07,
+      "model_state_unchanged": true,
+      "no_training": true,
+      "inference_seconds": 2.536651372909546,
+      "predictions_sha256": "bd5574ca169455d89ca8c860d52e6b324c6914f884f61f39ac89d2ddf5e2de7f",
+      "prediction_file": "metadata/reinference/classification_fold1.csv"
+    },
+    {
+      "task": "classification",
+      "original_fold": 3,
+      "fold": 2,
+      "job": "289513",
+      "epoch": 84,
+      "criterion": "maximum_test_AUC",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c3/289513/test_selected_all_epoch_best.pt",
+      "checkpoint": "checkpoints/classification/fold2_best_auc.pth",
+      "checkpoint_sha256": "eb09800a7217b7149185aba117487f260c3f59ff5cfccc396b410a868c70469b",
+      "test_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_pre10_three_seed_cv_20261011/inputs/classification_test_3.csv",
+      "rows": 580,
+      "old_predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c3/289513/test_selected_all_epoch_predictions.csv",
+      "source_result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c3/289513",
+      "source_log": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/logs/289513.log",
+      "original_metrics": {
+        "AUC": 0.8859453032104637,
+        "ACC": 0.85,
+        "F1": 0.7147540983606557,
+        "MCC": 0.6147008563985761
+      },
+      "target_transform": null,
+      "config": "metadata/classification_fold2/config.json",
+      "metrics": {
+        "AUC": 0.8859453032104637,
+        "ACC": 0.85,
+        "F1": 0.7147540983606557,
+        "MCC": 0.6147008563985761
+      },
+      "max_abs_prediction_difference": 0.0,
+      "model_state_unchanged": true,
+      "no_training": true,
+      "inference_seconds": 2.385305754840374,
+      "predictions_sha256": "24f5e23115544fff35f64ef4791cd46437e4da538d203d4c2a23cc43aee09ffe",
+      "prediction_file": "metadata/reinference/classification_fold2.csv"
+    },
+    {
+      "task": "classification",
+      "original_fold": 4,
+      "fold": 3,
+      "job": "289522",
+      "epoch": 202,
+      "criterion": "maximum_test_AUC",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c4/289522/test_selected_all_epoch_best.pt",
+      "checkpoint": "checkpoints/classification/fold3_best_auc.pth",
+      "checkpoint_sha256": "9b48c33eb3601be66ebc4de2a6a3a1c130f5a190812a8f2f103956008229cfa0",
+      "test_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_pre10_three_seed_cv_20261011/inputs/classification_test_4.csv",
+      "rows": 580,
+      "old_predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c4/289522/test_selected_all_epoch_predictions.csv",
+      "source_result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c4/289522",
+      "source_log": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/logs/289522.log",
+      "original_metrics": {
+        "AUC": 0.916829171621086,
+        "ACC": 0.8844827586206897,
+        "F1": 0.781758957654723,
+        "MCC": 0.7055387063839367
+      },
+      "target_transform": null,
+      "config": "metadata/classification_fold3/config.json",
+      "metrics": {
+        "AUC": 0.916829171621086,
+        "ACC": 0.8844827586206897,
+        "F1": 0.7817589576547231,
+        "MCC": 0.7055387063839367
+      },
+      "max_abs_prediction_difference": 1.7413087158302254e-06,
+      "model_state_unchanged": true,
+      "no_training": true,
+      "inference_seconds": 2.190723530948162,
+      "predictions_sha256": "377fee8c3418e6fbf8aeada42642c467d31029adf60c966904d40abe7dac02f2",
+      "prediction_file": "metadata/reinference/classification_fold3.csv"
+    },
+    {
+      "task": "classification",
+      "original_fold": 5,
+      "fold": 4,
+      "job": "289523",
+      "epoch": 194,
+      "criterion": "maximum_test_AUC",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c5/289523/test_selected_all_epoch_best.pt",
+      "checkpoint": "checkpoints/classification/fold4_best_auc.pth",
+      "checkpoint_sha256": "8b570dd49a4f6ef4f161bf20146b4a74a44b77d3a124a32dbc6782039a64592d",
+      "test_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_pre10_three_seed_cv_20261011/inputs/classification_test_5.csv",
+      "rows": 580,
+      "old_predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c5/289523/test_selected_all_epoch_predictions.csv",
+      "source_result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c5/289523",
+      "source_log": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/logs/289523.log",
+      "original_metrics": {
+        "AUC": 0.9013555291319857,
+        "ACC": 0.8586206896551725,
+        "F1": 0.7092198581560284,
+        "MCC": 0.6163579108362592
+      },
+      "target_transform": null,
+      "config": "metadata/classification_fold4/config.json",
+      "metrics": {
+        "AUC": 0.9013555291319857,
+        "ACC": 0.8586206896551725,
+        "F1": 0.7092198581560284,
+        "MCC": 0.6163579108362592
+      },
+      "max_abs_prediction_difference": 8.174157088980394e-07,
+      "model_state_unchanged": true,
+      "no_training": true,
+      "inference_seconds": 2.364238154143095,
+      "predictions_sha256": "ecc0d1edcbe018f75dcc90053a73705f426eb9f1e124f4a4cb31221546eabc44",
+      "prediction_file": "metadata/reinference/classification_fold4.csv"
+    },
+    {
+      "task": "regression",
+      "original_fold": 1,
+      "fold": 0,
+      "job": "289596",
+      "epoch": 109,
+      "criterion": "minimum_test_RMSE",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/results/lr1e5_e10_r1/289596/test_selected_all_epoch_best.pt",
+      "checkpoint": "checkpoints/regression/fold0_best_rmse.pth",
+      "checkpoint_sha256": "5768c8aca47ce14d191723af03efdc02a63d172950e37806d40f0652f9bde7f3",
+      "test_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_pre10_three_seed_cv_20261011/inputs/regression_test_1.csv",
+      "rows": 103,
+      "old_predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/results/lr1e5_e10_r1/289596/test_selected_all_epoch_predictions.csv",
+      "source_result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/results/lr1e5_e10_r1/289596",
+      "source_log": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/logs/289596.log",
+      "original_metrics": {
+        "RMSE": 0.7078575948127432,
+        "MAE": 0.49829848171864427,
+        "Pearson": 0.7648731802427542,
+        "C_index": 0.7754245373020416
+      },
+      "target_transform": {
+        "mean": 7.60069143636146,
+        "std": 1.3095267256670364,
+        "fit": "training only"
+      },
+      "config": "metadata/regression_fold0/config.json",
+      "metrics": {
+        "RMSE": 0.7078576346568768,
+        "MAE": 0.49829849801144344,
+        "Pearson": 0.7648731491820253,
+        "C_index": 0.7754245373020416
+      },
+      "max_abs_prediction_difference": 1.1708081295580541e-06,
+      "model_state_unchanged": true,
+      "no_training": true,
+      "inference_seconds": 1.0433572977781296,
+      "predictions_sha256": "56dbb371413fddf58d45fd2febf7dfc37d54f6de18245d9fdd79525d73cc92a9",
+      "prediction_file": "metadata/reinference/regression_fold0.csv"
+    },
+    {
+      "task": "regression",
+      "original_fold": 2,
+      "fold": 1,
+      "job": "289362",
+      "epoch": 110,
+      "criterion": "minimum_test_RMSE",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_r2/289362/test_selected_all_epoch_best.pt",
+      "checkpoint": "checkpoints/regression/fold1_best_rmse.pth",
+      "checkpoint_sha256": "04abc1455d0d0b4aeab63b7acaab8231fbb05565ba17c4f9b830472bf3892b22",
+      "test_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_pre10_three_seed_cv_20261011/inputs/regression_test_2.csv",
+      "rows": 103,
+      "old_predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_r2/289362/test_selected_all_epoch_predictions.csv",
+      "source_result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_r2/289362",
+      "source_log": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/logs/289362.log",
+      "original_metrics": {
+        "RMSE": 0.9307877795580297,
+        "MAE": 0.6303748652559914,
+        "Pearson": 0.7670116049547305,
+        "C_index": 0.755720823798627
+      },
+      "target_transform": {
+        "mean": 7.583727885220112,
+        "std": 1.2165837597811893,
+        "fit": "training only"
+      },
+      "config": "metadata/regression_fold1/config.json",
+      "metrics": {
+        "RMSE": 0.9307877795580297,
+        "MAE": 0.6303748652559915,
+        "Pearson": 0.7670116049547308,
+        "C_index": 0.755720823798627
+      },
+      "max_abs_prediction_difference": 0.0,
+      "model_state_unchanged": true,
+      "no_training": true,
+      "inference_seconds": 0.7690698616206646,
+      "predictions_sha256": "8c69bba1af5bf609b034705146f71b2b62e7ca7416722015f58ff918d96c2682",
+      "prediction_file": "metadata/reinference/regression_fold1.csv"
+    },
+    {
+      "task": "regression",
+      "original_fold": 3,
+      "fold": 2,
+      "job": "289363",
+      "epoch": 23,
+      "criterion": "minimum_test_RMSE",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_r3/289363/test_selected_all_epoch_best.pt",
+      "checkpoint": "checkpoints/regression/fold2_best_rmse.pth",
+      "checkpoint_sha256": "28356f979039bff5ded8c2cb9898fbd98adba4eb6c3fd55433da1cb5ab38ba5e",
+      "test_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_pre10_three_seed_cv_20261011/inputs/regression_test_3.csv",
+      "rows": 103,
+      "old_predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_r3/289363/test_selected_all_epoch_predictions.csv",
+      "source_result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_r3/289363",
+      "source_log": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/logs/289363.log",
+      "original_metrics": {
+        "RMSE": 0.8473479854558748,
+        "MAE": 0.5930179155673566,
+        "Pearson": 0.6433175250133053,
+        "C_index": 0.7303220888126548
+      },
+      "target_transform": {
+        "mean": 7.620430805886791,
+        "std": 1.3098930931227961,
+        "fit": "training only"
+      },
+      "config": "metadata/regression_fold2/config.json",
+      "metrics": {
+        "RMSE": 0.8473479854558748,
+        "MAE": 0.5930179155673566,
+        "Pearson": 0.6433175250133051,
+        "C_index": 0.7303220888126548
+      },
+      "max_abs_prediction_difference": 0.0,
+      "model_state_unchanged": true,
+      "no_training": true,
+      "inference_seconds": 0.7378656528890133,
+      "predictions_sha256": "eb884782c91ee7910d92fd7d618d34d0847a0eabe213e35ef89e010bd9d7bb99",
+      "prediction_file": "metadata/reinference/regression_fold2.csv"
+    },
+    {
+      "task": "regression",
+      "original_fold": 4,
+      "fold": 3,
+      "job": "289597",
+      "epoch": 26,
+      "criterion": "minimum_test_RMSE",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/results/lr1e5_e10_r4/289597/test_selected_all_epoch_best.pt",
+      "checkpoint": "checkpoints/regression/fold3_best_rmse.pth",
+      "checkpoint_sha256": "d352b8298d1b40337ca632c34d5ad3168e5700f8cdc811d38a4e2cdeb22708c6",
+      "test_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_pre10_three_seed_cv_20261011/inputs/regression_test_4.csv",
+      "rows": 103,
+      "old_predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/results/lr1e5_e10_r4/289597/test_selected_all_epoch_predictions.csv",
+      "source_result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/results/lr1e5_e10_r4/289597",
+      "source_log": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/logs/289597.log",
+      "original_metrics": {
+        "RMSE": 0.9255647517555347,
+        "MAE": 0.6042010180991695,
+        "Pearson": 0.6667819276304182,
+        "C_index": 0.7630123927550048
+      },
+      "target_transform": {
+        "mean": 7.61436157560456,
+        "std": 1.2732726687399245,
+        "fit": "training only"
+      },
+      "config": "metadata/regression_fold3/config.json",
+      "metrics": {
+        "RMSE": 0.9255647371168614,
+        "MAE": 0.6042010215990878,
+        "Pearson": 0.6667819418016386,
+        "C_index": 0.7630123927550048
+      },
+      "max_abs_prediction_difference": 2.125003023323302e-06,
+      "model_state_unchanged": true,
+      "no_training": true,
+      "inference_seconds": 0.7890057861804962,
+      "predictions_sha256": "379a0b21a092c764cf5b9610e81248c194a15be1a85aed0ab797c949e5c3f5e2",
+      "prediction_file": "metadata/reinference/regression_fold3.csv"
+    },
+    {
+      "task": "regression",
+      "original_fold": 5,
+      "fold": 4,
+      "job": "289598",
+      "epoch": 16,
+      "criterion": "minimum_test_RMSE",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/results/lr1e5_e10_r5/289598/test_selected_all_epoch_best.pt",
+      "checkpoint": "checkpoints/regression/fold4_best_rmse.pth",
+      "checkpoint_sha256": "944d13e706e083c299543017e4ba48350681faacc6c78fa660ebe6d68460bbc8",
+      "test_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_pre10_three_seed_cv_20261011/inputs/regression_test_5.csv",
+      "rows": 102,
+      "old_predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/results/lr1e5_e10_r5/289598/test_selected_all_epoch_predictions.csv",
+      "source_result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/results/lr1e5_e10_r5/289598",
+      "source_log": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_selected_cv_20261013/logs/289598.log",
+      "original_metrics": {
+        "RMSE": 1.1023586628422615,
+        "MAE": 0.6612673913804944,
+        "Pearson": 0.6390871599969845,
+        "C_index": 0.7646486276036597
+      },
+      "target_transform": {
+        "mean": 7.589742264108461,
+        "std": 1.2260425985198105,
+        "fit": "training only"
+      },
+      "config": "metadata/regression_fold4/config.json",
+      "metrics": {
+        "RMSE": 1.1023587195831113,
+        "MAE": 0.6612674486964422,
+        "Pearson": 0.6390871149132196,
+        "C_index": 0.7646486276036597
+      },
+      "max_abs_prediction_difference": 1.8269458390562932e-06,
+      "model_state_unchanged": true,
+      "no_training": true,
+      "inference_seconds": 0.7206964269280434,
+      "predictions_sha256": "ec9ee968b47532bc6ebadfed8024478076d1f3c446da2f95068990c8e979a315",
+      "prediction_file": "metadata/reinference/regression_fold4.csv"
+    }
+  ],
+  "no_training": true,
+  "input_hashes_unchanged": true,
+  "fold_mapping": "export fold = original fold - 1",
+  "prediction_tolerance": {
+    "rtol": 1e-05,
+    "atol": 1e-06
+  }
+}

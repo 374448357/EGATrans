@@ -1,50 +1,53 @@
-# Python
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
-.ipynb_checkpoints/
+.venv/
+generated/
+features/
+local_runs/
 
-# IDE
-.vscode/
-.idea/
-
-# 模型权重
-*.pth
+# Ignore model/cache files except the explicit final-model allowlist below.
 *.pt
+*.pth
 *.ckpt
-*.h5
-*.bin
 *.safetensors
-
-# 数据文件
-*.csv
-*.tsv
-*.xlsx
-*.xls
+*.onnx
+*.bin
 *.npy
 *.npz
-*.h5ad
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+weights/
+checkpoints/
+results/checkpoints/
+embedding/features/
 
-# 生物数据文件
-*.pdb
-*.cif
-*.fasta
-*.fa
-*.fastq
-
-# 日志
-*.log
-*.out
-*.err
+# Keep bulky simulation resources and run outputs outside the repository.
+*.xtc
+*.trr
+*.tpr
+*.cpt
+*.edr
+*.gro
+MD/systems/
+MD/forcefield/
+runs/
 logs/
-runlog/
-runlogs/
-
-# 系统文件
+jobs/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
 .DS_Store
-Thumbs.db
 
-# 其他
-saved_models/
-saved_model/
+# Machine-specific paths and credentials never belong in the release.
+local_config/
+
+# Checkpoint metadata only; model binaries remain local and ignored.
+!checkpoints/
+checkpoints/*
+!checkpoints/README.md
+
+# Generated upload archives, not repository source files.
+upload/

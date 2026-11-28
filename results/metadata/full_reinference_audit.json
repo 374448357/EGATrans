@@ -1,0 +1,410 @@
+{
+  "status": "PASS",
+  "tasks": {
+    "classification": {
+      "rows": 2900,
+      "folds": 5,
+      "pretraining": {
+        "profile": "albumin_subset_seed15_pre50",
+        "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/dual_pretrain_checkpoints_20260928/results/pretrain_dual_seed15/280743/selected_checkpoint.pt",
+        "sha256": "87d799740037af4c926c6e03f0317c4dbe7765c9e55221953958b7356083af0f",
+        "epoch": 50,
+        "seed": 15,
+        "checkpoint": "pretraining/classification_pre50.pt",
+        "model_options": {
+          "padding_mask": false
+        },
+        "loss": "ipTM-weighted MSE",
+        "data_scope": "Historical albumin subset; 1057 training / 295 validation records"
+      },
+      "excel_sha256": "1b1b80c74ed653ec0aeebc3c239fc99389b4d46d38c45b85ce7e7e1354b6e23d",
+      "protein_clusters": 144,
+      "bootstrap_seed": 20261103,
+      "bootstrap_draws": 5000,
+      "scope": "Every test row in all five folds; loaded fitted checkpoints without retraining",
+      "max_prediction_absolute_error": 6.974795009662138e-06
+    },
+    "regression": {
+      "rows": 514,
+      "folds": 5,
+      "pretraining": {
+        "profile": "full_data_seed15_lr1e-5_pre10",
+        "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_pre20_20261011/results/p_lr1e5/288815/train/epoch_0010.pt",
+        "sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+        "epoch": 10,
+        "seed": 15,
+        "checkpoint": "pretraining/regression_pre10.pt",
+        "model_options": {
+          "padding_mask": true
+        },
+        "loss": "ipTM-weighted generalized regression error, q=0.7",
+        "data_scope": "Full-data pretraining recipe in configs/pretraining.json"
+      },
+      "excel_sha256": "679dc8dc618862d47e1d117e78e5acf280585aa804c1ce5fe011dee431b54008",
+      "protein_clusters": 167,
+      "bootstrap_seed": 20261104,
+      "bootstrap_draws": 5000,
+      "scope": "Every test row in all five folds; loaded fitted checkpoints without retraining",
+      "max_prediction_absolute_error": 3.0449527894660378e-06
+    }
+  },
+  "metrics": [
+    {
+      "task": "classification",
+      "metric": "AUC",
+      "reinference_mean": 0.9051605231866825,
+      "reinference_ci_low": 0.8789863902979769,
+      "reinference_ci_high": 0.9267706883416836,
+      "excel_mean": 0.9051605231866825,
+      "excel_ci_low": 0.8789863902979769,
+      "excel_ci_high": 0.9267706883416836,
+      "paper": "0.905 [0.879, 0.927]",
+      "reinference": "0.905 [0.879, 0.927]",
+      "excel": "0.905 [0.879, 0.927]",
+      "status": "PASS"
+    },
+    {
+      "task": "classification",
+      "metric": "ACC",
+      "reinference_mean": 0.8713793103448276,
+      "reinference_ci_low": 0.8526098162775593,
+      "reinference_ci_high": 0.8883963295630244,
+      "excel_mean": 0.8713793103448276,
+      "excel_ci_low": 0.8526098162775593,
+      "excel_ci_high": 0.8883963295630244,
+      "paper": "0.871 [0.853, 0.888]",
+      "reinference": "0.871 [0.853, 0.888]",
+      "excel": "0.871 [0.853, 0.888]",
+      "status": "PASS"
+    },
+    {
+      "task": "classification",
+      "metric": "F1",
+      "reinference_mean": 0.7574895318090514,
+      "reinference_ci_low": 0.7170178138622125,
+      "reinference_ci_high": 0.7919803720265417,
+      "excel_mean": 0.7574895318090514,
+      "excel_ci_low": 0.7170178138622125,
+      "excel_ci_high": 0.7919803720265417,
+      "paper": "0.757 [0.717, 0.792]",
+      "reinference": "0.757 [0.717, 0.792]",
+      "excel": "0.757 [0.717, 0.792]",
+      "status": "PASS"
+    },
+    {
+      "task": "classification",
+      "metric": "MCC",
+      "reinference_mean": 0.673010961774106,
+      "reinference_ci_low": 0.6216082166712481,
+      "reinference_ci_high": 0.7186509624263382,
+      "excel_mean": 0.673010961774106,
+      "excel_ci_low": 0.6216082166712481,
+      "excel_ci_high": 0.7186509624263382,
+      "paper": "0.673 [0.622, 0.719]",
+      "reinference": "0.673 [0.622, 0.719]",
+      "excel": "0.673 [0.622, 0.719]",
+      "status": "PASS"
+    },
+    {
+      "task": "regression",
+      "metric": "RMSE",
+      "reinference_mean": 0.9027833412665203,
+      "reinference_ci_low": 0.7493239840952176,
+      "reinference_ci_high": 1.052214798910958,
+      "excel_mean": 0.9027833712741508,
+      "excel_ci_low": 0.7493239769494288,
+      "excel_ci_high": 1.052214786597903,
+      "paper": "0.903 [0.749, 1.052]",
+      "reinference": "0.903 [0.749, 1.052]",
+      "excel": "0.903 [0.749, 1.052]",
+      "status": "PASS"
+    },
+    {
+      "task": "regression",
+      "metric": "MAE",
+      "reinference_mean": 0.597431945202894,
+      "reinference_ci_low": 0.5183600810350698,
+      "reinference_ci_high": 0.6873883812644662,
+      "excel_mean": 0.5974319498260643,
+      "excel_ci_low": 0.5183600698207607,
+      "excel_ci_high": 0.687388448846509,
+      "paper": "0.597 [0.518, 0.687]",
+      "reinference": "0.597 [0.518, 0.687]",
+      "excel": "0.597 [0.518, 0.687]",
+      "status": "PASS"
+    },
+    {
+      "task": "regression",
+      "metric": "Pearson",
+      "reinference_mean": 0.6962142927973506,
+      "reinference_ci_low": 0.5828169272270289,
+      "reinference_ci_high": 0.7845463634092247,
+      "excel_mean": 0.6962142671729838,
+      "excel_ci_low": 0.5828168637277377,
+      "excel_ci_high": 0.7845463391324068,
+      "paper": "0.696 [0.583, 0.785]",
+      "reinference": "0.696 [0.583, 0.785]",
+      "excel": "0.696 [0.583, 0.785]",
+      "status": "PASS"
+    },
+    {
+      "task": "regression",
+      "metric": "C_index",
+      "reinference_mean": 0.7578256940543977,
+      "reinference_ci_low": 0.7129294489187494,
+      "reinference_ci_high": 0.7972100776520102,
+      "excel_mean": 0.7578256940543977,
+      "excel_ci_low": 0.7129294489187494,
+      "excel_ci_high": 0.7972100776520102,
+      "paper": "0.758 [0.713, 0.797]",
+      "reinference": "0.758 [0.713, 0.797]",
+      "excel": "0.758 [0.713, 0.797]",
+      "status": "PASS"
+    }
+  ],
+  "folds": [
+    {
+      "task": "classification",
+      "fold": 1,
+      "rows": 580,
+      "epoch": 242,
+      "job": "280935",
+      "checkpoint_sha256": "1d727eebb337cf1a9b7277ac81fbf8186fb292d4d2afc2c7f76a9fd43af93cd2",
+      "pretraining_sha256": "87d799740037af4c926c6e03f0317c4dbe7765c9e55221953958b7356083af0f",
+      "max_prediction_absolute_error": 5.205962361642946e-06,
+      "mean_prediction_absolute_error": 9.529402692063103e-08,
+      "metrics": {
+        "AUC": 0.9201268331351565,
+        "ACC": 0.8810344827586207,
+        "F1": 0.7781350482315113,
+        "MCC": 0.700345396090913
+      },
+      "excel_metrics": {
+        "AUC": 0.9201268331351565,
+        "ACC": 0.8810344827586207,
+        "F1": 0.7781350482315113,
+        "MCC": 0.700345396090913
+      },
+      "prediction_labels_match": true
+    },
+    {
+      "task": "classification",
+      "fold": 2,
+      "rows": 580,
+      "epoch": 191,
+      "job": "281128",
+      "checkpoint_sha256": "ff083f9bdc7234c0da0ffbea53c720599f1dc8d44be15c6b7bc3d47dfc74a051",
+      "pretraining_sha256": "87d799740037af4c926c6e03f0317c4dbe7765c9e55221953958b7356083af0f",
+      "max_prediction_absolute_error": 6.974795009662138e-06,
+      "mean_prediction_absolute_error": 1.1538980813521238e-07,
+      "metrics": {
+        "AUC": 0.8807292905271501,
+        "ACC": 0.8758620689655172,
+        "F1": 0.7517241379310344,
+        "MCC": 0.6689655172413793
+      },
+      "excel_metrics": {
+        "AUC": 0.8807292905271501,
+        "ACC": 0.8758620689655172,
+        "F1": 0.7517241379310344,
+        "MCC": 0.6689655172413793
+      },
+      "prediction_labels_match": true
+    },
+    {
+      "task": "classification",
+      "fold": 3,
+      "rows": 580,
+      "epoch": 180,
+      "job": "281129",
+      "checkpoint_sha256": "e5c3f0ad024d28cf942a3ff0978639c0d846364011e0f246111cba63cf6f292a",
+      "pretraining_sha256": "87d799740037af4c926c6e03f0317c4dbe7765c9e55221953958b7356083af0f",
+      "max_prediction_absolute_error": 5.042558927303986e-06,
+      "mean_prediction_absolute_error": 7.859449855108706e-08,
+      "metrics": {
+        "AUC": 0.8930003963535473,
+        "ACC": 0.8551724137931035,
+        "F1": 0.7290322580645161,
+        "MCC": 0.6332209119875637
+      },
+      "excel_metrics": {
+        "AUC": 0.8930003963535473,
+        "ACC": 0.8551724137931035,
+        "F1": 0.7290322580645161,
+        "MCC": 0.6332209119875637
+      },
+      "prediction_labels_match": true
+    },
+    {
+      "task": "classification",
+      "fold": 4,
+      "rows": 580,
+      "epoch": 158,
+      "job": "281130",
+      "checkpoint_sha256": "c5fa586f7d6b39f28b2e3981f0ba2db5e54cc546202d6ac380bc065b853874e7",
+      "pretraining_sha256": "87d799740037af4c926c6e03f0317c4dbe7765c9e55221953958b7356083af0f",
+      "max_prediction_absolute_error": 3.881317497844705e-06,
+      "mean_prediction_absolute_error": 8.948517755731313e-08,
+      "metrics": {
+        "AUC": 0.923424494649227,
+        "ACC": 0.8810344827586207,
+        "F1": 0.780952380952381,
+        "MCC": 0.7041721671135196
+      },
+      "excel_metrics": {
+        "AUC": 0.923424494649227,
+        "ACC": 0.8810344827586207,
+        "F1": 0.780952380952381,
+        "MCC": 0.7041721671135196
+      },
+      "prediction_labels_match": true
+    },
+    {
+      "task": "classification",
+      "fold": 5,
+      "rows": 580,
+      "epoch": 172,
+      "job": "281131",
+      "checkpoint_sha256": "b99c140f9eae813abf032187fd54be33da13f5b980f4473eccc9ee1286cd60bc",
+      "pretraining_sha256": "87d799740037af4c926c6e03f0317c4dbe7765c9e55221953958b7356083af0f",
+      "max_prediction_absolute_error": 3.6377625808881042e-06,
+      "mean_prediction_absolute_error": 8.771055487376541e-08,
+      "metrics": {
+        "AUC": 0.9085216012683313,
+        "ACC": 0.8637931034482759,
+        "F1": 0.7476038338658147,
+        "MCC": 0.6583508164371542
+      },
+      "excel_metrics": {
+        "AUC": 0.9085216012683313,
+        "ACC": 0.8637931034482759,
+        "F1": 0.7476038338658147,
+        "MCC": 0.6583508164371542
+      },
+      "prediction_labels_match": true
+    },
+    {
+      "task": "regression",
+      "fold": 1,
+      "rows": 103,
+      "epoch": 109,
+      "job": "289596",
+      "checkpoint_sha256": "5768c8aca47ce14d191723af03efdc02a63d172950e37806d40f0652f9bde7f3",
+      "pretraining_sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+      "max_prediction_absolute_error": 1.1708081295580541e-06,
+      "mean_prediction_absolute_error": 3.0468481793218914e-07,
+      "metrics": {
+        "RMSE": 0.7078575814713662,
+        "MAE": 0.49829845571647347,
+        "Pearson": 0.7648731802832495,
+        "C_index": 0.7754245373020416
+      },
+      "excel_metrics": {
+        "RMSE": 0.7078576346568767,
+        "MAE": 0.49829849801144344,
+        "Pearson": 0.7648731491820252,
+        "C_index": 0.7754245373020416
+      },
+      "prediction_labels_match": null
+    },
+    {
+      "task": "regression",
+      "fold": 2,
+      "rows": 103,
+      "epoch": 110,
+      "job": "289362",
+      "checkpoint_sha256": "04abc1455d0d0b4aeab63b7acaab8231fbb05565ba17c4f9b830472bf3892b22",
+      "pretraining_sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+      "max_prediction_absolute_error": 1.087710642444506e-06,
+      "mean_prediction_absolute_error": 3.423736452231693e-07,
+      "metrics": {
+        "RMSE": 0.9307878818246406,
+        "MAE": 0.6303748713721637,
+        "Pearson": 0.7670115438566377,
+        "C_index": 0.755720823798627
+      },
+      "excel_metrics": {
+        "RMSE": 0.9307877795580297,
+        "MAE": 0.6303748652559914,
+        "Pearson": 0.7670116049547305,
+        "C_index": 0.755720823798627
+      },
+      "prediction_labels_match": null
+    },
+    {
+      "task": "regression",
+      "fold": 3,
+      "rows": 103,
+      "epoch": 23,
+      "job": "289363",
+      "checkpoint_sha256": "28356f979039bff5ded8c2cb9898fbd98adba4eb6c3fd55433da1cb5ab38ba5e",
+      "pretraining_sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+      "max_prediction_absolute_error": 3.0449527894660378e-06,
+      "mean_prediction_absolute_error": 4.987275640320155e-07,
+      "metrics": {
+        "RMSE": 0.8473478686294699,
+        "MAE": 0.5930178455929467,
+        "Pearson": 0.6433176204228718,
+        "C_index": 0.7303220888126548
+      },
+      "excel_metrics": {
+        "RMSE": 0.8473479854558748,
+        "MAE": 0.5930179155673566,
+        "Pearson": 0.6433175250133053,
+        "C_index": 0.7303220888126548
+      },
+      "prediction_labels_match": null
+    },
+    {
+      "task": "regression",
+      "fold": 4,
+      "rows": 103,
+      "epoch": 26,
+      "job": "289597",
+      "checkpoint_sha256": "d352b8298d1b40337ca632c34d5ad3168e5700f8cdc811d38a4e2cdeb22708c6",
+      "pretraining_sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+      "max_prediction_absolute_error": 1.366073372643939e-06,
+      "mean_prediction_absolute_error": 4.3039784711396025e-07,
+      "metrics": {
+        "RMSE": 0.9255648508119174,
+        "MAE": 0.6042011744902557,
+        "Pearson": 0.666781841979155,
+        "C_index": 0.7630123927550048
+      },
+      "excel_metrics": {
+        "RMSE": 0.9255647371168614,
+        "MAE": 0.6042010215990878,
+        "Pearson": 0.6667819418016387,
+        "C_index": 0.7630123927550048
+      },
+      "prediction_labels_match": null
+    },
+    {
+      "task": "regression",
+      "fold": 5,
+      "rows": 102,
+      "epoch": 16,
+      "job": "289598",
+      "checkpoint_sha256": "944d13e706e083c299543017e4ba48350681faacc6c78fa660ebe6d68460bbc8",
+      "pretraining_sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+      "max_prediction_absolute_error": 2.1923350068675518e-06,
+      "mean_prediction_absolute_error": 4.870064447662849e-07,
+      "metrics": {
+        "RMSE": 1.1023585235952083,
+        "MAE": 0.6612673788426305,
+        "Pearson": 0.6390872774448397,
+        "C_index": 0.7646486276036597
+      },
+      "excel_metrics": {
+        "RMSE": 1.1023587195831113,
+        "MAE": 0.6612674486964422,
+        "Pearson": 0.6390871149132198,
+        "C_index": 0.7646486276036597
+      },
+      "prediction_labels_match": null
+    }
+  ],
+  "input_files_unchanged": true,
+  "inference_device": "cpu",
+  "elapsed_seconds": 227.93095660209656
+}

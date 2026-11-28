@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "target": "/public/home/yangxing/code/EGATrans",
+  "backup": "/public/home/yangxing/code/Aptamer_Affinity/review/egatrans_repository_backup_20261109_v2",
+  "git_head": "51474643bf954885c22e0d70da86597d9b5ed6a2",
+  "git_origin": "git@github.com:374448357/EGATrans.git",
+  "git_history_preserved": true,
+  "git_commit_or_push": false,
+  "old_files_preserved": 1111,
+  "old_bytes_preserved": 13472479882,
+  "new_asset_files": 362,
+  "new_bytes": 49072338,
+  "directory_not_archive": true,
+  "repository_verification": {
+    "status": "PASS",
+    "files": 362,
+    "bytes": 49072338,
+    "python_files_parsed": 131,
+    "byte_preserved_sources": 267,
+    "largest_file": "interaction/results/predictions.csv",
+    "largest_bytes": 5557023,
+    "weights_in_repository": 0,
+    "embedding_tensors_in_repository": 0,
+    "archives_in_repository": 0,
+    "checkpoint_metadata_entries": 10,
+    "broken_documentation_links": 0,
+    "scope": "Integrity, source syntax and repository payload only; not new training or inference"
+  }
+}

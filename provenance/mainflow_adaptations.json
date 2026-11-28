@@ -1,0 +1,33 @@
+{
+  "scope": "Portable entrypoints and documents only; no experiment execution",
+  "label_helper": {
+    "source": "Aptamer_Affinity/review/albumin_delta_pretrain_20260918/labels.py",
+    "destination": "pretrain_data/labels.py",
+    "sha256": "a06840cd73902cef4f0ad1d476d9de098fb82ada4ecd9e67d38523128cf90e23",
+    "adaptation": "Byte-preserved missing helper"
+  },
+  "preparation": {
+    "source": "provenance\\original\\pretraining\\attention_gce_full_20261001\\build_data.py",
+    "sha256": "47c0e42f73e6374aaa2f5bf7c8beeea8aac5326f0772b941dfc7e209415ad912",
+    "destination": "pretrain_data/prepare.py",
+    "changes": "CLI paths; feature computation is handed to the existing extractor through proteins.csv. Label/group/split functions unchanged."
+  },
+  "statistics": {
+    "source": "review/table12_paired_ci_20261103/statistics.py",
+    "sha256": "89f4acc50fb7f582e495583b89f0f120b90d46ceb440844643f075d656499877",
+    "destination": "analysis/tables/run.py",
+    "changes": "Explicit output CLI only; function AST identical after output-name substitution"
+  },
+  "aptadb": {
+    "source": "review/egatrans_reproducibility_audit_20261109/build_aptadb_review_table.py",
+    "sha256": "928188f55367308b3cd9a09bc065573ceae64f7c2b2039ea16d20e66fabb6cf8",
+    "destination": "Affinity/build_review_table.py",
+    "changes": "Repo-relative input root and output CLI only; function AST unchanged"
+  },
+  "adapters": {
+    "training": "Existing downstream call; accept verified complete epoch10 from a new run in addition to pinned historical weight",
+    "prediction": "Existing inference call; add No-PT checkpoint map and completed new-run directory",
+    "metrics": "Call existing benchmark_metrics.metrics; original mean/sample SD rule; no new CI method"
+  },
+  "checks": "Static integrity, syntax, CLI help/dry-run; not end-to-end scientific validation"
+}

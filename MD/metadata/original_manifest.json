@@ -1,0 +1,442 @@
+{
+  "root": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104",
+  "tasks": [
+    {
+      "task_id": 1,
+      "aptamer": 1,
+      "replicate": 1,
+      "velocity_seed": 20261205,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt1/rep01",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt1",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/apt1_rebuild_20261023",
+      "mdp_sha256": {
+        "nvt.mdp": "51ad2b87af9529b0ecf799147a5b1da0006ae2922a0d6ecac0119dc8ad1a5538",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 2,
+      "aptamer": 2,
+      "replicate": 1,
+      "velocity_seed": 20261305,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt2/rep01",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt2",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin2",
+      "mdp_sha256": {
+        "nvt.mdp": "0af07801ff27c3d8952b3a20b69cc252979bd7e0a97892debec0a62fd845933e",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 3,
+      "aptamer": 3,
+      "replicate": 1,
+      "velocity_seed": 20261405,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt3/rep01",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt3",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin6",
+      "mdp_sha256": {
+        "nvt.mdp": "f9e18fccdaad8839d0a123d9aeb434eaae4c99eedb0766c28cc1b1cf017c45f4",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 4,
+      "aptamer": 4,
+      "replicate": 1,
+      "velocity_seed": 20261505,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt4/rep01",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt4",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin8",
+      "mdp_sha256": {
+        "nvt.mdp": "44a6c3f89aba556d1ff362db9a7dac7db1d1081e7037c71507b73aaf3a5046ec",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 5,
+      "aptamer": 5,
+      "replicate": 1,
+      "velocity_seed": 20261605,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt5/rep01",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt5",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin_gemini",
+      "mdp_sha256": {
+        "nvt.mdp": "13174adfd14ce15d3803bcc01621f095421ed46078eec8d46f464aa1840a2671",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 6,
+      "aptamer": 1,
+      "replicate": 2,
+      "velocity_seed": 20261206,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt1/rep02",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt1",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/apt1_rebuild_20261023",
+      "mdp_sha256": {
+        "nvt.mdp": "ff005b23bc452b5e960ae97047758d46116ecf007b0950b4054b36b0b70ae543",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 7,
+      "aptamer": 2,
+      "replicate": 2,
+      "velocity_seed": 20261306,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt2/rep02",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt2",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin2",
+      "mdp_sha256": {
+        "nvt.mdp": "9f3f2c9741f73ac8ccd8358ff7e49afed3c21b145bb7cec8420942b58c95359f",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 8,
+      "aptamer": 3,
+      "replicate": 2,
+      "velocity_seed": 20261406,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt3/rep02",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt3",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin6",
+      "mdp_sha256": {
+        "nvt.mdp": "dff75377efd56bb0205ad6c5dd04fc094b67036a258d135903a5d24b48fc8389",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 9,
+      "aptamer": 4,
+      "replicate": 2,
+      "velocity_seed": 20261506,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt4/rep02",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt4",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin8",
+      "mdp_sha256": {
+        "nvt.mdp": "c468bda4cd614ff0c1386edc4e474a8b82276c1fffe56491783aa895072f8bab",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 10,
+      "aptamer": 5,
+      "replicate": 2,
+      "velocity_seed": 20261606,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt5/rep02",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt5",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin_gemini",
+      "mdp_sha256": {
+        "nvt.mdp": "76e0d98d5df966a2aa7c82165056c9e181224a3cef4c8aece999c5ddea6e4ed8",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 11,
+      "aptamer": 1,
+      "replicate": 3,
+      "velocity_seed": 20261207,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt1/rep03",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt1",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/apt1_rebuild_20261023",
+      "mdp_sha256": {
+        "nvt.mdp": "4964a788ee4fb1bf8d3491cc28856dfb17b60c652f3726e94ee63e50435d1cab",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 12,
+      "aptamer": 2,
+      "replicate": 3,
+      "velocity_seed": 20261307,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt2/rep03",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt2",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin2",
+      "mdp_sha256": {
+        "nvt.mdp": "ac068fa0ebc4e8518937cbb7f30e19b433d60e1287e65d08eedc5dc2d25b369f",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 13,
+      "aptamer": 3,
+      "replicate": 3,
+      "velocity_seed": 20261407,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt3/rep03",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt3",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin6",
+      "mdp_sha256": {
+        "nvt.mdp": "a38cfa2bfff5800353e6ff3105ee24d8700b0e19a937a5c0cfc30409e95b2d67",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 14,
+      "aptamer": 4,
+      "replicate": 3,
+      "velocity_seed": 20261507,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt4/rep03",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt4",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin8",
+      "mdp_sha256": {
+        "nvt.mdp": "2a5483d4bcfe8b620fc5b9f0ae2efcb545adf46950cbb7cd9e7f92a88a652eae",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    },
+    {
+      "task_id": 15,
+      "aptamer": 5,
+      "replicate": 3,
+      "velocity_seed": 20261607,
+      "run_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/runs/apt5/rep03",
+      "input_dir": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt5",
+      "source_dir": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin_gemini",
+      "mdp_sha256": {
+        "nvt.mdp": "4aa6faeeb9b6faa4d586e43243462f4f264dbd269d6db880b9dbc2d7611b9b8c",
+        "npt.mdp": "1f66adef898543c0644b49b111bf0626ba2f14e31377d1e1c72853ac4715a8df",
+        "md.mdp": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "aptamer": 1,
+      "source": "/public/home/yangxing/code/NAMatch/experment/MD/apt1_rebuild_20261023",
+      "files": [
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/apt1_rebuild_20261023/output/em/em.gro",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt1/em.gro",
+          "sha256": "44ebbbe2001a035ae4086620d47e4f0d0696069d53b435abe66808c6a28cceb6"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/apt1_rebuild_20261023/runlog/mole.top",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt1/mole.top",
+          "sha256": "a4d078432a196760827389be3a4e48ff6aeee123a17a97155a8ad406c483ea51"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/apt1_rebuild_20261023/runlog/mole_Protein_chain_A.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt1/mole_Protein_chain_A.itp",
+          "sha256": "67de9c761a39f200ef977e5e60e073bf147d11792d5945cc618bf2ccf42dc383"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/apt1_rebuild_20261023/runlog/mole_RNA_chain_B.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt1/mole_RNA_chain_B.itp",
+          "sha256": "6c97df7442f5a21c42887e7a3b1e8830d261e5f2c36fbe22155df71273408390"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/apt1_rebuild_20261023/runlog/posre_Protein_chain_A.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt1/posre_Protein_chain_A.itp",
+          "sha256": "57c8b740ed8983ee732a53edb6b4e7ac18e6024acd38d99085add6fab0c6f55e"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/apt1_rebuild_20261023/runlog/posre_RNA_chain_B.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt1/posre_RNA_chain_B.itp",
+          "sha256": "48d63f5b02aacd027de5653bc81d24c2ee162d1c6aa54a469df696db34c46326"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/apt1_rebuild_20261023/runlog/index.ndx",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt1/index.ndx",
+          "sha256": "ebcd664936aee9ed36976cd1ea829e6b7e2cf612c1ecc38092474aaab5af0702"
+        }
+      ]
+    },
+    {
+      "aptamer": 2,
+      "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin2",
+      "files": [
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin2/output/em/em.gro",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt2/em.gro",
+          "sha256": "21e73d81b3f1e232850e32b6be0d713e8837c46f61445e07e58facd644bb41a8"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin2/runlog/mole.top",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt2/mole.top",
+          "sha256": "35cb821326406f424ad7c3d0163e53329354870bf9f5a3105fe768dcc3b7862b"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin2/runlog/mole_Protein_chain_A.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt2/mole_Protein_chain_A.itp",
+          "sha256": "e2a794b3fca40f4967018dd3301d9c31bcd9abcaa706adb58666c40e762f12ab"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin2/runlog/mole_RNA_chain_B.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt2/mole_RNA_chain_B.itp",
+          "sha256": "3e978cfe4bbe64d9e1fcf931efc2df9fb3cfa1fe15b50075398c1e45bca9959e"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin2/runlog/posre_Protein_chain_A.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt2/posre_Protein_chain_A.itp",
+          "sha256": "90dfc67b18c84733ec96d1199453cbb84acd0673149d26cc998e34f4c57e1bbe"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin2/runlog/posre_RNA_chain_B.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt2/posre_RNA_chain_B.itp",
+          "sha256": "07dbbba11a163a61f036cef0b0934606527b32baff007c6f8c0dce9997f4b971"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin2/runlog/index.ndx",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt2/index.ndx",
+          "sha256": "db0916026a3219278d35ef07c302bd4068279fd48aa9ccf1179a322887a75cad"
+        }
+      ]
+    },
+    {
+      "aptamer": 3,
+      "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin6",
+      "files": [
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin6/output/em/em.gro",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt3/em.gro",
+          "sha256": "3494456135c0331495af94d0d3e34699a1fff95a943bf965c8c1fe919c8a59ab"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin6/runlog/mole.top",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt3/mole.top",
+          "sha256": "64a7b32bf93cf6c00151c195c6c9c3efdf9614353c5cfa521074b6f916394ef2"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin6/runlog/mole_Protein_chain_A.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt3/mole_Protein_chain_A.itp",
+          "sha256": "2f102e28e4b0ea2212cb8328298b70068a16c06949c31b5081dc593a6111b054"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin6/runlog/mole_RNA_chain_B.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt3/mole_RNA_chain_B.itp",
+          "sha256": "3f09bc229cd9ba45225a8667279ad4e4f3881d08c385b8463281ef8f83df7c8f"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin6/runlog/posre_Protein_chain_A.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt3/posre_Protein_chain_A.itp",
+          "sha256": "57c8b740ed8983ee732a53edb6b4e7ac18e6024acd38d99085add6fab0c6f55e"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin6/runlog/posre_RNA_chain_B.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt3/posre_RNA_chain_B.itp",
+          "sha256": "bff336f7ff6d0ab4db358656c1faa278eb5a2b398e026a92f97fa2182859b241"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin6/runlog/index.ndx",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt3/index.ndx",
+          "sha256": "2582f968fa059684a4bbb2836f9e338c70e2805cc5bc4c2a5da92e70d225e04b"
+        }
+      ]
+    },
+    {
+      "aptamer": 4,
+      "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin8",
+      "files": [
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin8/output/em/em.gro",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt4/em.gro",
+          "sha256": "ce4a69b7c6b5af89299cf4bbe56ed8095bd823652af97298944b51942580e912"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin8/runlog/mole.top",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt4/mole.top",
+          "sha256": "e68318bc5a0f8e9d2c11586d520b5b1056260be1e5eb9d293ef22fbb9de137d0"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin8/runlog/mole_Protein_chain_A.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt4/mole_Protein_chain_A.itp",
+          "sha256": "71a22903762774b557b96a9b04d72d09bf5424e5ad35b2d95e621704ce977390"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin8/runlog/mole_RNA_chain_B.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt4/mole_RNA_chain_B.itp",
+          "sha256": "757ed82ed2843ec03897343040b90bb7414835621a0b71ce499984becd77c1ea"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin8/runlog/posre_Protein_chain_A.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt4/posre_Protein_chain_A.itp",
+          "sha256": "90dfc67b18c84733ec96d1199453cbb84acd0673149d26cc998e34f4c57e1bbe"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin8/runlog/posre_RNA_chain_B.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt4/posre_RNA_chain_B.itp",
+          "sha256": "c3242b99594fdf6da819658c2b13ff3644e13d0e411956ce18d4b241aa3a28c9"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin8/runlog/index.ndx",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt4/index.ndx",
+          "sha256": "272b00c4bc80996523f8647ebb316301555131d8db5b26e703f46764ad157f94"
+        }
+      ]
+    },
+    {
+      "aptamer": 5,
+      "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin_gemini",
+      "files": [
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin_gemini/output/em/em.gro",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt5/em.gro",
+          "sha256": "ae98b5d10f7cbe1a2aca1bb04e21435d48cbaadd83c376767d9034319ad797df"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin_gemini/runlog/mole.top",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt5/mole.top",
+          "sha256": "a41ec8a77ab09ca7e8fbaea14b47d9f5c85e9d05e01f819b6b2f449f38cc252e"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin_gemini/runlog/mole_Protein_chain_A.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt5/mole_Protein_chain_A.itp",
+          "sha256": "a0e9d2844b98764b60c280328191acf5b23a82e04f0a722268cda806ef433cf8"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin_gemini/runlog/mole_RNA_chain_B.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt5/mole_RNA_chain_B.itp",
+          "sha256": "291ce2f186e398cd3cbf29a007b8d9b8102763af647574b7bf81343c0c0b55b2"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin_gemini/runlog/posre_Protein_chain_A.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt5/posre_Protein_chain_A.itp",
+          "sha256": "90dfc67b18c84733ec96d1199453cbb84acd0673149d26cc998e34f4c57e1bbe"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin_gemini/runlog/posre_RNA_chain_B.itp",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt5/posre_RNA_chain_B.itp",
+          "sha256": "ffba7616bdd7f140d53dcbdd71fa0d0b612d9b0cc727e2e31137de9873ebf813"
+        },
+        {
+          "source": "/public/home/yangxing/code/NAMatch/experment/MD/thrombin/Thrombin_gemini/runlog/index.ndx",
+          "copy": "/public/home/yangxing/code/NAMatch/experment/MD/npt_repeats_20261104/inputs/apt5/index.ndx",
+          "sha256": "2dcb75c3bc1cff48b50a32b6d0a1a833db7e646835de42c52bd014c657bd02f4"
+        }
+      ]
+    }
+  ],
+  "count": 15,
+  "production_ns_per_run": 100,
+  "nvt_ps": 500,
+  "added_npt_ps": 2000,
+  "npt_parameters": {
+    "nsteps": "2000000",
+    "continuation": "yes",
+    "gen-vel": "no",
+    "pcoupl": "C-rescale",
+    "pcoupltype": "isotropic",
+    "tau-p": "0.5",
+    "ref-p": "1.0",
+    "compressibility": "4.5e-5"
+  },
+  "scientific_change": "Insert NPT before unchanged 100-ns NVT production",
+  "replication_change": "Independent recorded NVT velocity seeds",
+  "em": "Reuse each candidate existing minimized coordinates/topology unchanged",
+  "apt1_baseline": "20261023 rebuilt Apt1, not the historical Apt1 trajectory",
+  "original_md_sha256": "38b476f1ccf830cbdf051f0b34db1afd5b82bae3a6f0b9cff56ad433deaa0a19",
+  "forcefield_source": "/public/software/apps/gromacs/2025.1-gpu/share/gromacs/top/amber99sb-ildn.ff"
+}

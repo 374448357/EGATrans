@@ -1,0 +1,63 @@
+; 分子动力学生产模拟参数文件
+; 用于500ns的蛋白质体系动力学模拟
+
+; 积分器和时间参数
+integrator               = md        ; leap-frog积分器
+dt                       = 0.002     ; 时间步长2fs
+nsteps                   = 50000000 ; 100ns模拟时间 (50000000步 × 0.002ps = 100000ps = 100ns)
+
+; 轨迹输出设置
+nstxout                  = 50000     ; 坐标输出频率 (每100ps输出到trr文件)
+nstvout                  = 50000     ; 速度输出频率
+nstfout                  = 50000     ; 力输出频率
+nstxout-compressed       = 50000    ; 压缩轨迹输出频率 (每10ps输出到xtc文件，1000帧)
+compressed-x-precision   = 10000     ; 压缩轨迹精度
+; compressed-x-grps      = RNA   ; 仅输出蛋白质的压缩轨迹
+
+; 日志和能量输出
+nstlog                   = 5000      ; 日志输出频率 (每10ps)
+nstenergy                = 5000      ; 能量输出频率 (每10ps)
+nstcalcenergy            = 100       ; 能量计算频率
+
+; 非键相互作用参数
+cutoff-scheme            = Verlet    ; Verlet截断方案
+nstlist                  = 20        ; 邻居列表更新频率
+rlist                    = 1.0       ; 邻居列表截断半径 (nm)
+coulombtype              = pme       ; PME方法处理静电相互作用
+rcoulomb                 = 1.0       ; 静电截断半径 (nm)
+vdwtype                  = Cut-off   ; 范德华截断
+vdw-modifier             = None      ; 范德华修饰符
+rvdw                     = 1.0       ; 范德华截断半径 (nm)
+
+; 温度控制
+tcoupl                   = Nose-Hoover ; Nose-Hoover恒温器
+tc-grps                  = Protein Non-Protein ; 温度耦合分组
+tau_t                    = 1.0 1.0    ; 温度耦合时间常数 (ps)
+ref_t                    = 310.0 310.0 ; 参考温度310K
+
+; 压力控制
+pcoupl                   = no ; Parrinello-Rahman恒压器
+; pcoupltype               = isotropic ; 各向同性压力耦合
+; tau_p                    = 5.0       ; 压力耦合时间常数 (ps)
+; compressibility          = 4.5e-5    ; 等温压缩系数 (bar^-1)
+; ref_p                    = 1.0       ; 参考压力1.0bar
+
+; 约束参数
+constraints              = h-bonds   ; 约束所有键合氢原子
+constraint-algorithm     = LINCS    ; LINCS约束算法
+continuation             = yes       ; 继续模拟（从平衡阶段继续）
+
+; 质心运动移除
+nstcomm                  = 100       ; 质心运动移除频率
+comm-mode                = Linear    ; 线性质心运动移除
+comm-grps                = Protein Non-Protein ; 质心运动移除分组
+
+; 参考坐标处理
+refcoord-scaling         = com       ; 基于质心进行参考坐标缩放
+
+; 冻结名为'Protein'的组在所有维度上
+; freezegrps = Protein
+; freezedim = Y Y Y
+
+; 在您的mdp文件中添加或修改此行
+; define = -DPOSRES_PROTEIN3 -DPOSRES_PROTEIN4 -DPOSRES_PROTEIN5 -DPOSRES_PROTEIN6

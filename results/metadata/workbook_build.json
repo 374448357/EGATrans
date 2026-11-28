@@ -1,0 +1,40 @@
+[
+  {
+    "task": "classification",
+    "rows": 2900,
+    "columns": 23,
+    "excluded": 0,
+    "formula_means": [
+      0.8992215616329766,
+      0.8682758620689656,
+      0.7422655597696548,
+      0.654899460948754
+    ],
+    "formula_sample_sd": [
+      0.020494413198087858,
+      0.016201393049425545,
+      0.03630841382431776,
+      0.04680817567000427
+    ],
+    "file": "C:\\Users\\Administrator\\Documents\\ChatGPT\\返修\\review\\seed15_lr1e5_pre10_export_20261014\\results\\predictions\\classification_predictions.xlsx"
+  },
+  {
+    "task": "regression",
+    "rows": 514,
+    "columns": 16,
+    "excluded": 79,
+    "formula_means": [
+      0.9027833712741508,
+      0.5974319498260643,
+      0.6962142671729838,
+      0.7578256940543977
+    ],
+    "formula_sample_sd": [
+      0.14335505045362068,
+      0.06134523594550863,
+      0.06452546735378366,
+      0.016911921308435964
+    ],
+    "file": "C:\\Users\\Administrator\\Documents\\ChatGPT\\返修\\review\\seed15_lr1e5_pre10_export_20261014\\results\\predictions\\regression_predictions.xlsx"
+  }
+]

@@ -1,0 +1,992 @@
+{
+  "checked_at": "2026-10-13T09:26:30.874942+08:00",
+  "rows": [
+    {
+      "key": "lr1e5_e10_c1",
+      "job": "289512",
+      "arm": "lr1e5",
+      "pre": 10,
+      "task": "classification",
+      "fold": 1,
+      "result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c1/289512",
+      "reused": true,
+      "status": "COMPLETED_VERIFIED",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exit_code": "0:0"
+      },
+      "completed_epoch": 300,
+      "initialization": {
+        "fresh_model_sha256": "f4d71e345d56f13c649e2c7cca230f9a10b0a256fa8294644af3ecd57ae0bdc2",
+        "transfer": {
+          "source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_pre20_20261011/results/p_lr1e5/288815/train/epoch_0010.pt",
+          "source_sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+          "strict_shared_transfer": true,
+          "both_energy_heads_discarded": true,
+          "task_head_sha256": "383b8171d7a033b097ed170810d8a55eb0cc1b691159f957211979d54909b63d"
+        },
+        "pretraining_effective": false,
+        "initialized_model_sha256": "772b98bc5c0a705881b42cbd7506a71bfa9aa10da7d35af5461e090371703ddc"
+      },
+      "startup_gpu": {
+        "uuid": "GPU-b50bb9ce-91de-4d33-69a8-be6119258850",
+        "pid": 3347919,
+        "hostname": "node12",
+        "cuda_visible_devices": "0",
+        "other_compute_processes": [],
+        "gpu": "NVIDIA GeForce RTX 4090 D",
+        "timestamp": 1791812519.6437922
+      },
+      "latest": {
+        "epoch": 300,
+        "training_objective": 0.29744465220464417,
+        "gradient_norm": 0.8563585877418518,
+        "lr": 1e-06,
+        "clean_train": {
+          "loss": 3.772269701700988e-05,
+          "metrics": {
+            "AUC": 0.9999999999999999,
+            "ACC": 1.0,
+            "F1": 1.0,
+            "MCC": 1.0
+          },
+          "prediction_std": 0.43210275740504095
+        },
+        "test_diagnostic": {
+          "loss": 0.844198842180367,
+          "metrics": {
+            "AUC": 0.9082837891399128,
+            "ACC": 0.8741379310344828,
+            "F1": 0.752542372881356,
+            "MCC": 0.668354452681064
+          },
+          "prediction_std": 0.42022576555182095
+        },
+        "smoke_train_only": false,
+        "observers": {
+          "test_selected": {
+            "mode": "max",
+            "patience": 30,
+            "min_delta": 0.0,
+            "best": 0.9165913594926675,
+            "best_epoch": 117,
+            "trigger_epoch": 147
+          },
+          "train_loss": {
+            "mode": "min",
+            "patience": 30,
+            "min_delta": 1e-05,
+            "best": 4.761241650939218e-05,
+            "best_epoch": 237,
+            "trigger_epoch": 267
+          }
+        },
+        "triggered": [],
+        "seconds": 17001.522322189063
+      },
+      "first": {
+        "epoch": 1,
+        "training_objective": 2.3958353930956697,
+        "gradient_norm": 32.191097259521484,
+        "lr": 3.378995433789955e-06,
+        "clean_train": {
+          "loss": 0.657096376797482,
+          "metrics": {
+            "AUC": 0.5155376653248993,
+            "ACC": 0.6577355229040622,
+            "F1": 0.2399232245681382,
+            "MCC": 0.022316132836217212
+          },
+          "prediction_std": 0.052013267354804715
+        },
+        "test_diagnostic": {
+          "loss": 0.6599164571873949,
+          "metrics": {
+            "AUC": 0.5037970669837495,
+            "ACC": 0.6293103448275862,
+            "F1": 0.18867924528301888,
+            "MCC": -0.04914731871829905
+          },
+          "prediction_std": 0.04828600859469023
+        },
+        "smoke_train_only": false,
+        "observers": {
+          "test_selected": {
+            "mode": "max",
+            "patience": 30,
+            "min_delta": 0.0,
+            "best": 0.5037970669837495,
+            "best_epoch": 1,
+            "trigger_epoch": null
+          },
+          "train_loss": {
+            "mode": "min",
+            "patience": 30,
+            "min_delta": 1e-05,
+            "best": 0.657096376797482,
+            "best_epoch": 1,
+            "trigger_epoch": null
+          }
+        },
+        "triggered": [],
+        "seconds": 59.68704332411289
+      },
+      "provisional": {
+        "epoch": 154,
+        "metrics": {
+          "AUC": 0.9201585414189457,
+          "ACC": 0.8862068965517241,
+          "F1": 0.7814569536423841,
+          "MCC": 0.705715923079021
+        }
+      },
+      "epoch": 154,
+      "metrics": {
+        "AUC": 0.9201585414189457,
+        "ACC": 0.8862068965517241,
+        "F1": 0.7814569536423841,
+        "MCC": 0.705715923079021
+      },
+      "exports": {
+        "test_selected_all_epoch": {
+          "epoch": 154,
+          "metrics": {
+            "AUC": 0.9201585414189457,
+            "ACC": 0.8862068965517241,
+            "F1": 0.7814569536423841,
+            "MCC": 0.705715923079021
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c1/289512/test_selected_all_epoch_best.pt",
+          "checkpoint_sha256": "67406bb0ab2276b645910c10ce3801749d0f133141c7993df40df0cd78f9848c",
+          "predictions_sha256": "a9d0052d48118f291f3835e3e6a200305e4cf9cb58c1a3095ed040c3b56cf18f",
+          "test_selected_bias": true,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c1/289512/test_selected_all_epoch_predictions.csv",
+          "identity_verified": true
+        },
+        "final": {
+          "epoch": 300,
+          "metrics": {
+            "AUC": 0.9082837891399128,
+            "ACC": 0.8741379310344828,
+            "F1": 0.752542372881356,
+            "MCC": 0.668354452681064
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c1/289512/last.pt",
+          "checkpoint_sha256": "b022ec338140551086472f75ecf4d7135d66b805304817711ead0c0a6ac3b536",
+          "predictions_sha256": "b396d7a58bb2609d6276ddfa63e94888ff8c6393013113f598f5915cf9538555",
+          "test_selected_bias": false,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c1/289512/final_predictions.csv",
+          "identity_verified": true
+        },
+        "train_loss_all_epoch": {
+          "epoch": 297,
+          "metrics": {
+            "AUC": 0.9078715814506539,
+            "ACC": 0.8724137931034482,
+            "F1": 0.7499999999999999,
+            "MCC": 0.664645200898755
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c1/289512/train_loss_all_epoch_best.pt",
+          "checkpoint_sha256": "316b1a920d5226abaf728848db118dbcba407135861f94c12bca3ee58cbb9243",
+          "predictions_sha256": "88b6904e0adfb892677b422ad8e9339505b8567e2b23f99e0586936939c32b46",
+          "test_selected_bias": false,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c1/289512/train_loss_all_epoch_predictions.csv",
+          "identity_verified": true
+        }
+      }
+    },
+    {
+      "key": "lr1e5_e10_c2",
+      "job": "289521",
+      "arm": "lr1e5",
+      "pre": 10,
+      "task": "classification",
+      "fold": 2,
+      "result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c2/289521",
+      "reused": false,
+      "status": "COMPLETED_VERIFIED",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exit_code": "0:0"
+      },
+      "completed_epoch": 300,
+      "initialization": {
+        "fresh_model_sha256": "f4d71e345d56f13c649e2c7cca230f9a10b0a256fa8294644af3ecd57ae0bdc2",
+        "transfer": {
+          "source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_pre20_20261011/results/p_lr1e5/288815/train/epoch_0010.pt",
+          "source_sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+          "strict_shared_transfer": true,
+          "both_energy_heads_discarded": true,
+          "task_head_sha256": "383b8171d7a033b097ed170810d8a55eb0cc1b691159f957211979d54909b63d"
+        },
+        "pretraining_effective": false,
+        "initialized_model_sha256": "772b98bc5c0a705881b42cbd7506a71bfa9aa10da7d35af5461e090371703ddc"
+      },
+      "startup_gpu": {
+        "uuid": "GPU-7bc44889-091f-0111-cce6-6e9be38c79e9",
+        "pid": 3360508,
+        "hostname": "node17",
+        "cuda_visible_devices": "0",
+        "other_compute_processes": [],
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "timestamp": 1791814630.6575117
+      },
+      "latest": {
+        "epoch": 300,
+        "training_objective": 0.29960059874678313,
+        "gradient_norm": 0.011459728702902794,
+        "lr": 1e-06,
+        "clean_train": {
+          "loss": 2.60462530397292e-05,
+          "metrics": {
+            "AUC": 1.0,
+            "ACC": 1.0,
+            "F1": 1.0,
+            "MCC": 1.0
+          },
+          "prediction_std": 0.4319231678773816
+        },
+        "test_diagnostic": {
+          "loss": 1.140114764669428,
+          "metrics": {
+            "AUC": 0.8613238208481966,
+            "ACC": 0.8551724137931035,
+            "F1": 0.7021276595744681,
+            "MCC": 0.6069836460326659
+          },
+          "prediction_std": 0.41255698926173373
+        },
+        "smoke_train_only": false,
+        "observers": {
+          "test_selected": {
+            "mode": "max",
+            "patience": 30,
+            "min_delta": 0.0,
+            "best": 0.8718192627824018,
+            "best_epoch": 124,
+            "trigger_epoch": 154
+          },
+          "train_loss": {
+            "mode": "min",
+            "patience": 30,
+            "min_delta": 1e-05,
+            "best": 2.8868106350796593e-05,
+            "best_epoch": 260,
+            "trigger_epoch": 290
+          }
+        },
+        "triggered": [],
+        "seconds": 15432.483806181932
+      },
+      "first": {
+        "epoch": 1,
+        "training_objective": 2.3934713357115447,
+        "gradient_norm": 45.46541976928711,
+        "lr": 3.378995433789955e-06,
+        "clean_train": {
+          "loss": 0.694694971064179,
+          "metrics": {
+            "AUC": 0.5191891652793528,
+            "ACC": 0.49718492854049373,
+            "F1": 0.33390705679862304,
+            "MCC": 0.001310636551229831
+          },
+          "prediction_std": 0.05608848255460693
+        },
+        "test_diagnostic": {
+          "loss": 0.6977572117561185,
+          "metrics": {
+            "AUC": 0.5106143479984145,
+            "ACC": 0.49482758620689654,
+            "F1": 0.3415730337078652,
+            "MCC": 0.007968190728895957
+          },
+          "prediction_std": 0.05749804135579006
+        },
+        "smoke_train_only": false,
+        "observers": {
+          "test_selected": {
+            "mode": "max",
+            "patience": 30,
+            "min_delta": 0.0,
+            "best": 0.5106143479984145,
+            "best_epoch": 1,
+            "trigger_epoch": null
+          },
+          "train_loss": {
+            "mode": "min",
+            "patience": 30,
+            "min_delta": 1e-05,
+            "best": 0.694694971064179,
+            "best_epoch": 1,
+            "trigger_epoch": null
+          }
+        },
+        "triggered": [],
+        "seconds": 51.06789805484004
+      },
+      "provisional": {
+        "epoch": 124,
+        "metrics": {
+          "AUC": 0.8718192627824018,
+          "ACC": 0.8620689655172413,
+          "F1": 0.7241379310344828,
+          "MCC": 0.632183908045977
+        }
+      },
+      "epoch": 124,
+      "metrics": {
+        "AUC": 0.8718192627824018,
+        "ACC": 0.8620689655172413,
+        "F1": 0.7241379310344829,
+        "MCC": 0.632183908045977
+      },
+      "exports": {
+        "test_selected_all_epoch": {
+          "epoch": 124,
+          "metrics": {
+            "AUC": 0.8718192627824018,
+            "ACC": 0.8620689655172413,
+            "F1": 0.7241379310344829,
+            "MCC": 0.632183908045977
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c2/289521/test_selected_all_epoch_best.pt",
+          "checkpoint_sha256": "434d53a5714ad66a3cc490f69c1ddcd622bfed14d3fab6ccddccc72795688b88",
+          "predictions_sha256": "b16b742f7c206ad71c6271cf01b95805b887b93d5b15d8304868d4ab12962ee1",
+          "test_selected_bias": true,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c2/289521/test_selected_all_epoch_predictions.csv",
+          "identity_verified": true
+        },
+        "final": {
+          "epoch": 300,
+          "metrics": {
+            "AUC": 0.8613238208481966,
+            "ACC": 0.8551724137931035,
+            "F1": 0.7021276595744681,
+            "MCC": 0.6069836460326659
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c2/289521/last.pt",
+          "checkpoint_sha256": "9eb8d5e7ba0ba768689a6c8887d45360efb7dfbbc86b60937d45717f86aab3e5",
+          "predictions_sha256": "148798651fac9e779514918396f5f6d8c48ce6c74da4f197e26a2b3c12469dac",
+          "test_selected_bias": false,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c2/289521/final_predictions.csv",
+          "identity_verified": true
+        },
+        "train_loss_all_epoch": {
+          "epoch": 297,
+          "metrics": {
+            "AUC": 0.8609116131589377,
+            "ACC": 0.8517241379310345,
+            "F1": 0.6950354609929078,
+            "MCC": 0.5976093812290726
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c2/289521/train_loss_all_epoch_best.pt",
+          "checkpoint_sha256": "8dc3d48f8644428d32af339d59c846bc5379d924b77286670b51fcb0b7515049",
+          "predictions_sha256": "a72e97d50d4c0ba1beca656546066be445ea2492fc1522077dc9331467794592",
+          "test_selected_bias": false,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c2/289521/train_loss_all_epoch_predictions.csv",
+          "identity_verified": true
+        }
+      }
+    },
+    {
+      "key": "lr1e5_e10_c3",
+      "job": "289513",
+      "arm": "lr1e5",
+      "pre": 10,
+      "task": "classification",
+      "fold": 3,
+      "result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c3/289513",
+      "reused": true,
+      "status": "COMPLETED_VERIFIED",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exit_code": "0:0"
+      },
+      "completed_epoch": 300,
+      "initialization": {
+        "fresh_model_sha256": "f4d71e345d56f13c649e2c7cca230f9a10b0a256fa8294644af3ecd57ae0bdc2",
+        "transfer": {
+          "source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_pre20_20261011/results/p_lr1e5/288815/train/epoch_0010.pt",
+          "source_sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+          "strict_shared_transfer": true,
+          "both_energy_heads_discarded": true,
+          "task_head_sha256": "383b8171d7a033b097ed170810d8a55eb0cc1b691159f957211979d54909b63d"
+        },
+        "pretraining_effective": false,
+        "initialized_model_sha256": "772b98bc5c0a705881b42cbd7506a71bfa9aa10da7d35af5461e090371703ddc"
+      },
+      "startup_gpu": {
+        "uuid": "GPU-32b7a1f0-4619-114f-627a-d6d38189567d",
+        "pid": 3347923,
+        "hostname": "node12",
+        "cuda_visible_devices": "0",
+        "other_compute_processes": [],
+        "gpu": "NVIDIA GeForce RTX 4090 D",
+        "timestamp": 1791812519.7087607
+      },
+      "latest": {
+        "epoch": 300,
+        "training_objective": 0.29791331699449725,
+        "gradient_norm": 0.018002893775701523,
+        "lr": 1e-06,
+        "clean_train": {
+          "loss": 5.0681695339632456e-05,
+          "metrics": {
+            "AUC": 1.0,
+            "ACC": 1.0,
+            "F1": 1.0,
+            "MCC": 1.0
+          },
+          "prediction_std": 0.43158496315741557
+        },
+        "test_diagnostic": {
+          "loss": 1.0946840962696487,
+          "metrics": {
+            "AUC": 0.8779072532699168,
+            "ACC": 0.8775862068965518,
+            "F1": 0.7593220338983051,
+            "MCC": 0.6774477105406703
+          },
+          "prediction_std": 0.42145359145918027
+        },
+        "smoke_train_only": false,
+        "observers": {
+          "test_selected": {
+            "mode": "max",
+            "patience": 30,
+            "min_delta": 0.0,
+            "best": 0.8859453032104637,
+            "best_epoch": 84,
+            "trigger_epoch": 114
+          },
+          "train_loss": {
+            "mode": "min",
+            "patience": 30,
+            "min_delta": 1e-05,
+            "best": 5.817168953362483e-05,
+            "best_epoch": 259,
+            "trigger_epoch": 289
+          }
+        },
+        "triggered": [],
+        "seconds": 17065.93575552851
+      },
+      "first": {
+        "epoch": 1,
+        "training_objective": 2.39724512622781,
+        "gradient_norm": 48.954490661621094,
+        "lr": 3.378995433789955e-06,
+        "clean_train": {
+          "loss": 0.7042599046647489,
+          "metrics": {
+            "AUC": 0.5152081640481081,
+            "ACC": 0.46877710320901994,
+            "F1": 0.3629745189807592,
+            "MCC": 0.029018168449039174
+          },
+          "prediction_std": 0.05454889536579019
+        },
+        "test_diagnostic": {
+          "loss": 0.7015941070917728,
+          "metrics": {
+            "AUC": 0.5218866428854538,
+            "ACC": 0.4689655172413793,
+            "F1": 0.35294117647058826,
+            "MCC": 0.010055315610656495
+          },
+          "prediction_std": 0.055484201069311234
+        },
+        "smoke_train_only": false,
+        "observers": {
+          "test_selected": {
+            "mode": "max",
+            "patience": 30,
+            "min_delta": 0.0,
+            "best": 0.5218866428854538,
+            "best_epoch": 1,
+            "trigger_epoch": null
+          },
+          "train_loss": {
+            "mode": "min",
+            "patience": 30,
+            "min_delta": 1e-05,
+            "best": 0.7042599046647489,
+            "best_epoch": 1,
+            "trigger_epoch": null
+          }
+        },
+        "triggered": [],
+        "seconds": 58.199832275509834
+      },
+      "provisional": {
+        "epoch": 84,
+        "metrics": {
+          "AUC": 0.8859453032104637,
+          "ACC": 0.85,
+          "F1": 0.7147540983606557,
+          "MCC": 0.6147008563985761
+        }
+      },
+      "epoch": 84,
+      "metrics": {
+        "AUC": 0.8859453032104637,
+        "ACC": 0.85,
+        "F1": 0.7147540983606557,
+        "MCC": 0.6147008563985761
+      },
+      "exports": {
+        "test_selected_all_epoch": {
+          "epoch": 84,
+          "metrics": {
+            "AUC": 0.8859453032104637,
+            "ACC": 0.85,
+            "F1": 0.7147540983606557,
+            "MCC": 0.6147008563985761
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c3/289513/test_selected_all_epoch_best.pt",
+          "checkpoint_sha256": "eb09800a7217b7149185aba117487f260c3f59ff5cfccc396b410a868c70469b",
+          "predictions_sha256": "4bad3dc4e9093c1f191d05cdf6f543f93a5853bd78a0d0cb3728c4e1570f2b9a",
+          "test_selected_bias": true,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c3/289513/test_selected_all_epoch_predictions.csv",
+          "identity_verified": true
+        },
+        "final": {
+          "epoch": 300,
+          "metrics": {
+            "AUC": 0.8779072532699168,
+            "ACC": 0.8775862068965518,
+            "F1": 0.7593220338983051,
+            "MCC": 0.6774477105406703
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c3/289513/last.pt",
+          "checkpoint_sha256": "7f9810793b264c75ee971e9fa15431212d8661eb7086326b8ff8fff063099069",
+          "predictions_sha256": "e03a735f39de8a51f697866b6a06b422b22a855acbacb3d009c3387110f3e145",
+          "test_selected_bias": false,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c3/289513/final_predictions.csv",
+          "identity_verified": true
+        },
+        "train_loss_all_epoch": {
+          "epoch": 300,
+          "metrics": {
+            "AUC": 0.8779072532699168,
+            "ACC": 0.8775862068965518,
+            "F1": 0.7593220338983051,
+            "MCC": 0.6774477105406703
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c3/289513/train_loss_all_epoch_best.pt",
+          "checkpoint_sha256": "7426bc4ad5e5628e0ff20f1986cdd545052b0331b9a55e0a41609209062a25a8",
+          "predictions_sha256": "e03a735f39de8a51f697866b6a06b422b22a855acbacb3d009c3387110f3e145",
+          "test_selected_bias": false,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_stage_screen_20261012/results/lr1e5_e10_c3/289513/train_loss_all_epoch_predictions.csv",
+          "identity_verified": true
+        }
+      }
+    },
+    {
+      "key": "lr1e5_e10_c4",
+      "job": "289522",
+      "arm": "lr1e5",
+      "pre": 10,
+      "task": "classification",
+      "fold": 4,
+      "result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c4/289522",
+      "reused": false,
+      "status": "COMPLETED_VERIFIED",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exit_code": "0:0"
+      },
+      "completed_epoch": 300,
+      "initialization": {
+        "fresh_model_sha256": "f4d71e345d56f13c649e2c7cca230f9a10b0a256fa8294644af3ecd57ae0bdc2",
+        "transfer": {
+          "source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_pre20_20261011/results/p_lr1e5/288815/train/epoch_0010.pt",
+          "source_sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+          "strict_shared_transfer": true,
+          "both_energy_heads_discarded": true,
+          "task_head_sha256": "383b8171d7a033b097ed170810d8a55eb0cc1b691159f957211979d54909b63d"
+        },
+        "pretraining_effective": false,
+        "initialized_model_sha256": "772b98bc5c0a705881b42cbd7506a71bfa9aa10da7d35af5461e090371703ddc"
+      },
+      "startup_gpu": {
+        "uuid": "GPU-3cf5c299-314a-8872-9be0-368011e7b90b",
+        "pid": 3516260,
+        "hostname": "node17",
+        "cuda_visible_devices": "0",
+        "other_compute_processes": [],
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "timestamp": 1791823225.143095
+      },
+      "latest": {
+        "epoch": 300,
+        "training_objective": 0.29092055885759116,
+        "gradient_norm": 1.5496790409088135,
+        "lr": 1e-06,
+        "clean_train": {
+          "loss": 3.619192629001447e-05,
+          "metrics": {
+            "AUC": 1.0,
+            "ACC": 1.0,
+            "F1": 1.0,
+            "MCC": 1.0
+          },
+          "prediction_std": 0.4324138086009207
+        },
+        "test_diagnostic": {
+          "loss": 0.938844023258153,
+          "metrics": {
+            "AUC": 0.910297265160523,
+            "ACC": 0.8724137931034482,
+            "F1": 0.7533333333333333,
+            "MCC": 0.6680908254448966
+          },
+          "prediction_std": 0.4292556704473904
+        },
+        "smoke_train_only": false,
+        "observers": {
+          "test_selected": {
+            "mode": "max",
+            "patience": 30,
+            "min_delta": 0.0,
+            "best": 0.9118668252080856,
+            "best_epoch": 86,
+            "trigger_epoch": 116
+          },
+          "train_loss": {
+            "mode": "min",
+            "patience": 30,
+            "min_delta": 1e-05,
+            "best": 3.6611386168963207e-05,
+            "best_epoch": 271,
+            "trigger_epoch": null
+          }
+        },
+        "triggered": [],
+        "seconds": 15577.107153285993
+      },
+      "first": {
+        "epoch": 1,
+        "training_objective": 2.391102131098917,
+        "gradient_norm": 35.54965591430664,
+        "lr": 3.378995433789955e-06,
+        "clean_train": {
+          "loss": 0.6995528395426105,
+          "metrics": {
+            "AUC": 0.504248824601804,
+            "ACC": 0.47946389969736275,
+            "F1": 0.3362734288864388,
+            "MCC": -0.006606177133215636
+          },
+          "prediction_std": 0.055555841253834407
+        },
+        "test_diagnostic": {
+          "loss": 0.6903110631880364,
+          "metrics": {
+            "AUC": 0.5599365834324217,
+            "ACC": 0.5206896551724138,
+            "F1": 0.3930131004366812,
+            "MCC": 0.09386624204037404
+          },
+          "prediction_std": 0.05965374815584751
+        },
+        "smoke_train_only": false,
+        "observers": {
+          "test_selected": {
+            "mode": "max",
+            "patience": 30,
+            "min_delta": 0.0,
+            "best": 0.5599365834324217,
+            "best_epoch": 1,
+            "trigger_epoch": null
+          },
+          "train_loss": {
+            "mode": "min",
+            "patience": 30,
+            "min_delta": 1e-05,
+            "best": 0.6995528395426105,
+            "best_epoch": 1,
+            "trigger_epoch": null
+          }
+        },
+        "triggered": [],
+        "seconds": 50.74747764505446
+      },
+      "provisional": {
+        "epoch": 202,
+        "metrics": {
+          "AUC": 0.916829171621086,
+          "ACC": 0.8844827586206897,
+          "F1": 0.7817589576547231,
+          "MCC": 0.7055387063839367
+        }
+      },
+      "epoch": 202,
+      "metrics": {
+        "AUC": 0.916829171621086,
+        "ACC": 0.8844827586206897,
+        "F1": 0.781758957654723,
+        "MCC": 0.7055387063839367
+      },
+      "exports": {
+        "test_selected_all_epoch": {
+          "epoch": 202,
+          "metrics": {
+            "AUC": 0.916829171621086,
+            "ACC": 0.8844827586206897,
+            "F1": 0.781758957654723,
+            "MCC": 0.7055387063839367
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c4/289522/test_selected_all_epoch_best.pt",
+          "checkpoint_sha256": "9b48c33eb3601be66ebc4de2a6a3a1c130f5a190812a8f2f103956008229cfa0",
+          "predictions_sha256": "bc959088410192770dab3b7eb1caf7554fcdaf334a65602943ad940fb6418441",
+          "test_selected_bias": true,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c4/289522/test_selected_all_epoch_predictions.csv",
+          "identity_verified": true
+        },
+        "final": {
+          "epoch": 300,
+          "metrics": {
+            "AUC": 0.910297265160523,
+            "ACC": 0.8724137931034482,
+            "F1": 0.7533333333333333,
+            "MCC": 0.6680908254448966
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c4/289522/last.pt",
+          "checkpoint_sha256": "e5c1a4e94e99fbfe05b2084c80f9abdc0082ea111b0c2a134bab633d91bf0607",
+          "predictions_sha256": "a06828adfe64ebd961adf73f04ad30357ae921b409397834341800d66bff5aec",
+          "test_selected_bias": false,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c4/289522/final_predictions.csv",
+          "identity_verified": true
+        },
+        "train_loss_all_epoch": {
+          "epoch": 297,
+          "metrics": {
+            "AUC": 0.9101070154577884,
+            "ACC": 0.8706896551724138,
+            "F1": 0.7508305647840531,
+            "MCC": 0.6644860320764505
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c4/289522/train_loss_all_epoch_best.pt",
+          "checkpoint_sha256": "bfa323d510c95db229c9214ecadfd4a02ed071729a74775b67c988730b29cb69",
+          "predictions_sha256": "ec783c567d66546caaff1a16cd8d6ebe81b85ecba1fe0f09fd0655755db2e3e1",
+          "test_selected_bias": false,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c4/289522/train_loss_all_epoch_predictions.csv",
+          "identity_verified": true
+        }
+      }
+    },
+    {
+      "key": "lr1e5_e10_c5",
+      "job": "289523",
+      "arm": "lr1e5",
+      "pre": 10,
+      "task": "classification",
+      "fold": 5,
+      "result": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c5/289523",
+      "reused": false,
+      "status": "COMPLETED_VERIFIED",
+      "scheduler": {
+        "state": "COMPLETED",
+        "exit_code": "0:0"
+      },
+      "completed_epoch": 300,
+      "initialization": {
+        "fresh_model_sha256": "f4d71e345d56f13c649e2c7cca230f9a10b0a256fa8294644af3ecd57ae0bdc2",
+        "transfer": {
+          "source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_pre20_20261011/results/p_lr1e5/288815/train/epoch_0010.pt",
+          "source_sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+          "strict_shared_transfer": true,
+          "both_energy_heads_discarded": true,
+          "task_head_sha256": "383b8171d7a033b097ed170810d8a55eb0cc1b691159f957211979d54909b63d"
+        },
+        "pretraining_effective": false,
+        "initialized_model_sha256": "772b98bc5c0a705881b42cbd7506a71bfa9aa10da7d35af5461e090371703ddc"
+      },
+      "startup_gpu": {
+        "uuid": "GPU-d60cb061-bd43-b473-2312-ca179022bab3",
+        "pid": 3520173,
+        "hostname": "node17",
+        "cuda_visible_devices": "0",
+        "other_compute_processes": [],
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "timestamp": 1791823415.1656797
+      },
+      "latest": {
+        "epoch": 300,
+        "training_objective": 0.2985750044861885,
+        "gradient_norm": 16.809669494628906,
+        "lr": 1e-06,
+        "clean_train": {
+          "loss": 3.133782484870678e-05,
+          "metrics": {
+            "AUC": 1.0,
+            "ACC": 1.0,
+            "F1": 1.0,
+            "MCC": 1.0
+          },
+          "prediction_std": 0.4320434983737956
+        },
+        "test_diagnostic": {
+          "loss": 1.0470628780056865,
+          "metrics": {
+            "AUC": 0.8944589774078477,
+            "ACC": 0.8706896551724138,
+            "F1": 0.7368421052631579,
+            "MCC": 0.6513389472789296
+          },
+          "prediction_std": 0.41399862192634806
+        },
+        "smoke_train_only": false,
+        "observers": {
+          "test_selected": {
+            "mode": "max",
+            "patience": 30,
+            "min_delta": 0.0,
+            "best": 0.8867380103051922,
+            "best_epoch": 54,
+            "trigger_epoch": 84
+          },
+          "train_loss": {
+            "mode": "min",
+            "patience": 30,
+            "min_delta": 1e-05,
+            "best": 4.42484496084603e-05,
+            "best_epoch": 244,
+            "trigger_epoch": 274
+          }
+        },
+        "triggered": [],
+        "seconds": 15762.665178991156
+      },
+      "first": {
+        "epoch": 1,
+        "training_objective": 2.380239862285248,
+        "gradient_norm": 32.04818344116211,
+        "lr": 3.378995433789955e-06,
+        "clean_train": {
+          "loss": 0.6925344670885741,
+          "metrics": {
+            "AUC": 0.5420335032365868,
+            "ACC": 0.5218520121159671,
+            "F1": 0.37108708025042686,
+            "MCC": 0.06445300147645658
+          },
+          "prediction_std": 0.062171855974201946
+        },
+        "test_diagnostic": {
+          "loss": 0.70832046820705,
+          "metrics": {
+            "AUC": 0.4312009512485137,
+            "ACC": 0.4672413793103448,
+            "F1": 0.27972027972027974,
+            "MCC": -0.08761672657251196
+          },
+          "prediction_std": 0.06003479761482018
+        },
+        "smoke_train_only": false,
+        "observers": {
+          "test_selected": {
+            "mode": "max",
+            "patience": 30,
+            "min_delta": 0.0,
+            "best": 0.4312009512485137,
+            "best_epoch": 1,
+            "trigger_epoch": null
+          },
+          "train_loss": {
+            "mode": "min",
+            "patience": 30,
+            "min_delta": 1e-05,
+            "best": 0.6925344670885741,
+            "best_epoch": 1,
+            "trigger_epoch": null
+          }
+        },
+        "triggered": [],
+        "seconds": 53.03845778317191
+      },
+      "provisional": {
+        "epoch": 194,
+        "metrics": {
+          "AUC": 0.9013555291319857,
+          "ACC": 0.8586206896551725,
+          "F1": 0.7092198581560284,
+          "MCC": 0.6163579108362592
+        }
+      },
+      "epoch": 194,
+      "metrics": {
+        "AUC": 0.9013555291319857,
+        "ACC": 0.8586206896551725,
+        "F1": 0.7092198581560284,
+        "MCC": 0.6163579108362592
+      },
+      "exports": {
+        "test_selected_all_epoch": {
+          "epoch": 194,
+          "metrics": {
+            "AUC": 0.9013555291319857,
+            "ACC": 0.8586206896551725,
+            "F1": 0.7092198581560284,
+            "MCC": 0.6163579108362592
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c5/289523/test_selected_all_epoch_best.pt",
+          "checkpoint_sha256": "8b570dd49a4f6ef4f161bf20146b4a74a44b77d3a124a32dbc6782039a64592d",
+          "predictions_sha256": "43e2c89834860fe4ca703a41a85e9688ab33cd71d3c58181e95b4186c9a258c4",
+          "test_selected_bias": true,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c5/289523/test_selected_all_epoch_predictions.csv",
+          "identity_verified": true
+        },
+        "final": {
+          "epoch": 300,
+          "metrics": {
+            "AUC": 0.8944589774078477,
+            "ACC": 0.8706896551724138,
+            "F1": 0.736842105263158,
+            "MCC": 0.6513389472789296
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c5/289523/last.pt",
+          "checkpoint_sha256": "a322d79fe1ada1a65adccdd9cca24c9cc538419f44c205bfe2f7f0d798b4953f",
+          "predictions_sha256": "a11ac528c26d5afcf53e662fbb639b6dd3173f89f1f8602872f8ba068e471b4c",
+          "test_selected_bias": false,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c5/289523/final_predictions.csv",
+          "identity_verified": true
+        },
+        "train_loss_all_epoch": {
+          "epoch": 295,
+          "metrics": {
+            "AUC": 0.8941577487118508,
+            "ACC": 0.8706896551724138,
+            "F1": 0.736842105263158,
+            "MCC": 0.6513389472789296
+          },
+          "checkpoint": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c5/289523/train_loss_all_epoch_best.pt",
+          "checkpoint_sha256": "32b44730cd94151f3f2f9063f9c813169b97eb75dec406ded17a17312b9b4fc6",
+          "predictions_sha256": "4f86e1c6629ac07cb80ff731465d92c3609213375ee11169cea02bee76fa9bd7",
+          "test_selected_bias": false,
+          "predictions": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr1e5_pre10_cv_20261012/results/lr1e5_e10_c5/289523/train_loss_all_epoch_predictions.csv",
+          "identity_verified": true
+        }
+      }
+    }
+  ],
+  "summary": {
+    "completed_folds": 5,
+    "expected_folds": 5,
+    "mean": {
+      "AUC": 0.8992215616329766,
+      "ACC": 0.8682758620689656,
+      "F1": 0.7422655597696548,
+      "MCC": 0.654899460948754
+    },
+    "sample_sd": {
+      "AUC": 0.020494413198087858,
+      "ACC": 0.016201393049425545,
+      "F1": 0.03630841382431771,
+      "MCC": 0.04680817567000427
+    }
+  },
+  "limitation": "Test-selected and repeated exploratory folds; SD is not 95% CI"
+}

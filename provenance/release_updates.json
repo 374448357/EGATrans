@@ -1,0 +1,110 @@
+{
+  "results/metadata/checkpoint_map.json": {
+    "original_sha256": "ad20fe8fd61d3c8711be7ecf7f95115ac02261c3d6e1d2986b5fd32a220ebd1b",
+    "release_sha256": "e18606d1091dbc76c3135a53eb502459ac6d58681bc97ed2cc527564ce0bcb91",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold0/config.json": {
+    "original_sha256": "5824d5d099742c9f58f130898324d15379d8909d585cf096c702dd503a34d559",
+    "release_sha256": "49d6c50fbc0474b0ae5a766f29fdbeea53826e2fa219816f0a4a20e90de57b9b",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold0/initialization.json": {
+    "original_sha256": "97c1e490f7e5c846cb2395d70634c0982ee3c7cd2397aaf272a239339b5f3d51",
+    "release_sha256": "e98a9418f8e79adf1051803bb8a97e06362609aace181853fce5358d270557fe",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold0/report.json": {
+    "original_sha256": "9e63774a84c2bfd27b8bc13974f64b2bb83207484681b023f902f3a94dea6634",
+    "release_sha256": "c577889364adc04bd6202b28a592cae2aee910d6a0c25f31c8b58ac5fc5832fb",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold1/config.json": {
+    "original_sha256": "94235db3971c719b8a65f31077dc43a2960d1f5dee3fe091d600cc18a0ce66c1",
+    "release_sha256": "c02128cb6a74ef4b71790e32319c964885d0bdbdfe503de3f7cfb79a0168f39e",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold1/initialization.json": {
+    "original_sha256": "97c1e490f7e5c846cb2395d70634c0982ee3c7cd2397aaf272a239339b5f3d51",
+    "release_sha256": "e98a9418f8e79adf1051803bb8a97e06362609aace181853fce5358d270557fe",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold1/report.json": {
+    "original_sha256": "7d9cf2f1cea0e1295022185745e703036fc58df19b1bf26be20bf8e497b36af3",
+    "release_sha256": "e0089660482b8bf5cfcc9af9a2cefd9140f4b6781caa80db3f87b9176a1d2619",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold2/config.json": {
+    "original_sha256": "fe32b9e0bb14f1364b64982b5722e29078efad8f597c86844367f0049dd050bd",
+    "release_sha256": "a268d5276c1147682182d2ba6aaeb4a6881720cff2fc477a7940ea48378b33f9",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold2/initialization.json": {
+    "original_sha256": "97c1e490f7e5c846cb2395d70634c0982ee3c7cd2397aaf272a239339b5f3d51",
+    "release_sha256": "e98a9418f8e79adf1051803bb8a97e06362609aace181853fce5358d270557fe",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold2/report.json": {
+    "original_sha256": "56f57001d223caedc3692964be4610b330214f2c06b9372fbeb8b31f05d7df06",
+    "release_sha256": "e10a9966c92b7b85ce9d92dc560feb3e630a5c66d0ae132e1d1c6094623d432d",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold3/config.json": {
+    "original_sha256": "84dffc7395bc0582da5bef4fb1937e09b6cb4178d0624a1a9c551419865e9259",
+    "release_sha256": "856c040e8556c19ed2f2b74875ac11a8ee8402708e2166de39a9e74edd90bfcd",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold3/initialization.json": {
+    "original_sha256": "97c1e490f7e5c846cb2395d70634c0982ee3c7cd2397aaf272a239339b5f3d51",
+    "release_sha256": "e98a9418f8e79adf1051803bb8a97e06362609aace181853fce5358d270557fe",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold3/report.json": {
+    "original_sha256": "bf6eee88287513b7f5c7f8c5d11a78055fa381b6e4ee1f22f6b8975af86a20d0",
+    "release_sha256": "622b6ebe8078b2202531a0391c7ce00eac3c858edf61f530f7caeb131d0fa6a6",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold4/config.json": {
+    "original_sha256": "7e038d9cab2a9e0b990e1fdc5bce466f02bd0b13594e75e922f1268843c694d8",
+    "release_sha256": "9debc4da0096e065ed2e30feca935335a4383cd6562cf79af2283d09883bbcb5",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold4/initialization.json": {
+    "original_sha256": "97c1e490f7e5c846cb2395d70634c0982ee3c7cd2397aaf272a239339b5f3d51",
+    "release_sha256": "e98a9418f8e79adf1051803bb8a97e06362609aace181853fce5358d270557fe",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/metadata/classification_fold4/report.json": {
+    "original_sha256": "6e7d921e428f082bf32e4361e4757df3462128201a97f531c34ff8d81d038417",
+    "release_sha256": "cc092611f6dbf3a479986d9a87af9e83969100b747fdb23c45eb359d79b301d4",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/predictions/classification_predictions.xlsx": {
+    "original_sha256": "164fd870ce7e19218df3935f522b58f92fcff383b67be0b083442386d3b06714",
+    "release_sha256": "1b1b80c74ed653ec0aeebc3c239fc99389b4d46d38c45b85ce7e7e1354b6e23d",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  },
+  "results/predictions/regression_predictions.xlsx": {
+    "original_sha256": "c14a59e875466b77fd392556c1f0a6b35edabbc29ca030d035190f4665146c73",
+    "release_sha256": "679dc8dc618862d47e1d117e78e5acf280585aa804c1ce5fe011dee431b54008",
+    "reason": "Superseded by the verified final pretrained-model package before this code-only release; original provenance record is retained.",
+    "evidence": "results/metadata/full_reinference_audit.json"
+  }
+}

@@ -1,0 +1,56 @@
+; NVT平衡模拟参数文件
+; 用于在恒定粒子数、体积和温度下进行体系平衡
+
+
+
+; 积分器和时间参数
+integrator               = md        ; 分子动力学积分器
+dt                       = 0.001     ; 时间步长1fs (0.001 ps)
+nsteps                   = 500000    ; 总模拟步数 (500 ps模拟时间)
+
+; 输出控制参数
+nstxout                  = 5000      ; 每5ps输出坐标到轨迹文件
+nstvout                  = 5000      ; 每5ps输出速度到轨迹文件
+nstfout                  = 5000      ; 每5ps输出力到轨迹文件
+nstcalcenergy            = 100       ; 每100步计算能量
+nstenergy                = 1000      ; 每1ps输出能量信息
+nstlog                   = 1000      ; 每1ps输出日志信息
+
+; 非键相互作用参数
+cutoff-scheme            = Verlet    ; Verlet截断方案
+nstlist                  = 20        ; 邻居列表更新频率
+rlist                    = 1.0       ; 邻居列表截断半径 (nm)
+coulombtype              = PME       ; 粒子网格埃瓦尔德方法处理静电
+rcoulomb                 = 1.0       ; 静电相互作用截断半径 (nm)
+vdwtype                  = Cut-off   ; 范德华相互作用截断
+rvdw                     = 1.0       ; 范德华相互作用截断半径 (nm)
+
+; 温度耦合 (恒温器)
+tcoupl                   = V-rescale ; V-rescale温度耦合方法
+tc-grps                  = Protein Non-Protein ; 温度耦合分组：蛋白质和非蛋白质
+tau_t                    = 0.2 0.2   ; 温度耦合时间常数 (ps)
+ref_t                    = 310.0 310.0 ; 参考温度310K
+
+; 约束算法
+constraints              = h-bonds   ; 约束所有键合氢原子
+constraint-algorithm     = LINCS     ; LINCS约束算法
+
+; 质心运动移除
+comm-mode                = Linear    ; 线性质心运动移除
+comm-grps                = Protein Non-Protein ; 对所有组移除质心运动
+nstcomm                  = 100       ; 每100步移除一次质心运动
+
+; 初始速度生成
+gen-vel                  = yes       ; 生成初始麦克斯韦分布的速度
+gen-temp                 = 310.0     ; 初始温度310K
+gen-seed                  = 20261306
+
+; 参考坐标处理
+refcoord-scaling         = com       ; 基于质心进行参考坐标缩放
+
+; 冻结名为'Protein'的组在所有维度上
+; freezegrps = Protein
+; freezedim = Y Y Y
+
+
+; define = -DPOSRES_PROTEIN3 -DPOSRES_PROTEIN4 -DPOSRES_PROTEIN5 -DPOSRES_PROTEIN6

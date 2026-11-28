@@ -1,0 +1,13 @@
+{
+  "checkpoints": 10,
+  "classification_rows": 2900,
+  "regression_rows": 514,
+  "excluded_regression_rows": 79,
+  "unique_downstream_proteins": 283,
+  "aptadb_mapping_counts": {
+    "unique": 588,
+    "unresolved": 3,
+    "ambiguous": 2
+  },
+  "af0_topology_sequence_identity": true
+}

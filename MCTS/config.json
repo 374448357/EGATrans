@@ -1,0 +1,111 @@
+{
+  "profile": "recovered-namatch-screening",
+  "feature_layer": 36,
+  "feature_width": 2560,
+  "checkpoint": {
+    "sha256": "321c5a86292058ee39cb9706903a4b5c1f54331e1ffa4ef47863e214c959a8c3",
+    "bytes": 15486773
+  },
+  "model": {
+    "input_dim_apta": 6,
+    "input_dim_protein": 2560,
+    "d_model": 256,
+    "nhead": 8,
+    "num_encoder_layers": 3,
+    "dim_feedforward": 256,
+    "num_classes": 1,
+    "max_len": 1700
+  },
+  "defaults": {
+    "seed": 9,
+    "min_len": 30,
+    "max_len": 80,
+    "iterations": 5000,
+    "num_expand": 10,
+    "c_puct": 0.5,
+    "eval_batch_size": 32,
+    "random_initial_length": 45,
+    "save_threshold": 0.95,
+    "save_min_high_count": 10
+  },
+  "proteins": {
+    "CD4": {
+      "sha256": "2638214696165fbcf9a82cd3238962fb71f0a3d3529376051a538ccc404adcf2",
+      "bytes": 14102560,
+      "representations": {
+        "0": [
+          458,
+          2560
+        ],
+        "35": [
+          458,
+          2560
+        ],
+        "36": [
+          458,
+          2560
+        ]
+      },
+      "label": "CD4"
+    },
+    "HIV-RT": {
+      "sha256": "91965b8e887ad1f2bbad0be92bccadb794649293bf830991669d3229d607830c",
+      "bytes": 6576190,
+      "representations": {
+        "0": [
+          213,
+          2560
+        ],
+        "35": [
+          213,
+          2560
+        ],
+        "36": [
+          213,
+          2560
+        ]
+      },
+      "label": "HIV-RT"
+    },
+    "Thrombin": {
+      "sha256": "11744f26ffd85914723d83fcd628e6c8b170fcd5c7da6d7d4ae8002aa2b7b5bc",
+      "bytes": 7252434,
+      "representations": {
+        "0": [
+          235,
+          2560
+        ],
+        "35": [
+          235,
+          2560
+        ],
+        "36": [
+          235,
+          2560
+        ]
+      },
+      "label": "Thrombin"
+    },
+    "MS2CoatProtein": {
+      "sha256": "fe9aa5a41e6f2927374867b7a38316379ca1838d1a3c7d8f1c2564b7946e8cf8",
+      "bytes": 4026894,
+      "representations": {
+        "0": [
+          130,
+          2560
+        ],
+        "35": [
+          130,
+          2560
+        ],
+        "36": [
+          130,
+          2560
+        ]
+      },
+      "label": "MS2CoatProtein"
+    }
+  },
+  "availability": "External tensors and checkpoint; public archive URL not yet provided.",
+  "reference_boundary": "Recovered saved CSVs are historical artifacts, not outputs of this packaging run. Their exact run parameters were not recorded."
+}

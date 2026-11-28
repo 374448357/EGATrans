@@ -1,0 +1,93 @@
+{
+  "files": [
+    {
+      "path": "classification/fold0_best_auc.pth",
+      "bytes": 46491974,
+      "sha256": "1d727eebb337cf1a9b7277ac81fbf8186fb292d4d2afc2c7f76a9fd43af93cd2"
+    },
+    {
+      "path": "classification/fold1_best_auc.pth",
+      "bytes": 46492038,
+      "sha256": "ff083f9bdc7234c0da0ffbea53c720599f1dc8d44be15c6b7bc3d47dfc74a051"
+    },
+    {
+      "path": "classification/fold2_best_auc.pth",
+      "bytes": 46491974,
+      "sha256": "e5c3f0ad024d28cf942a3ff0978639c0d846364011e0f246111cba63cf6f292a"
+    },
+    {
+      "path": "classification/fold3_best_auc.pth",
+      "bytes": 46492038,
+      "sha256": "c5fa586f7d6b39f28b2e3981f0ba2db5e54cc546202d6ac380bc065b853874e7"
+    },
+    {
+      "path": "classification/fold4_best_auc.pth",
+      "bytes": 46492038,
+      "sha256": "b99c140f9eae813abf032187fd54be33da13f5b980f4473eccc9ee1286cd60bc"
+    },
+    {
+      "path": "pretraining/classification_pre50.pt",
+      "bytes": 46499820,
+      "sha256": "87d799740037af4c926c6e03f0317c4dbe7765c9e55221953958b7356083af0f"
+    },
+    {
+      "path": "pretraining/regression_pre10.pt",
+      "bytes": 46496098,
+      "sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab"
+    },
+    {
+      "path": "regression/fold0_best_rmse.pth",
+      "bytes": 46492038,
+      "sha256": "5768c8aca47ce14d191723af03efdc02a63d172950e37806d40f0652f9bde7f3"
+    },
+    {
+      "path": "regression/fold1_best_rmse.pth",
+      "bytes": 46492102,
+      "sha256": "04abc1455d0d0b4aeab63b7acaab8231fbb05565ba17c4f9b830472bf3892b22"
+    },
+    {
+      "path": "regression/fold2_best_rmse.pth",
+      "bytes": 46492102,
+      "sha256": "28356f979039bff5ded8c2cb9898fbd98adba4eb6c3fd55433da1cb5ab38ba5e"
+    },
+    {
+      "path": "regression/fold3_best_rmse.pth",
+      "bytes": 46492038,
+      "sha256": "d352b8298d1b40337ca632c34d5ad3168e5700f8cdc811d38a4e2cdeb22708c6"
+    },
+    {
+      "path": "regression/fold4_best_rmse.pth",
+      "bytes": 46492102,
+      "sha256": "944d13e706e083c299543017e4ba48350681faacc6c78fa660ebe6d68460bbc8"
+    }
+  ],
+  "pretraining_profiles": {
+    "classification": {
+      "profile": "albumin_subset_seed15_pre50",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/dual_pretrain_checkpoints_20260928/results/pretrain_dual_seed15/280743/selected_checkpoint.pt",
+      "sha256": "87d799740037af4c926c6e03f0317c4dbe7765c9e55221953958b7356083af0f",
+      "epoch": 50,
+      "seed": 15,
+      "checkpoint": "pretraining/classification_pre50.pt",
+      "model_options": {
+        "padding_mask": false
+      },
+      "loss": "ipTM-weighted MSE",
+      "data_scope": "Historical albumin subset; 1057 training / 295 validation records"
+    },
+    "regression": {
+      "profile": "full_data_seed15_lr1e-5_pre10",
+      "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_pre20_20261011/results/p_lr1e5/288815/train/epoch_0010.pt",
+      "sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+      "epoch": 10,
+      "seed": 15,
+      "checkpoint": "pretraining/regression_pre10.pt",
+      "model_options": {
+        "padding_mask": true
+      },
+      "loss": "ipTM-weighted generalized regression error, q=0.7",
+      "data_scope": "Full-data pretraining recipe in configs/pretraining.json"
+    }
+  },
+  "total_bytes": 557916362
+}

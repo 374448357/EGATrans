@@ -1,0 +1,47 @@
+[
+  {
+    "candidate": "apt1",
+    "initial_RNA_sequence": "UGGGCUGGAACGUUGAGGGGGGAGGAAUGC",
+    "file": "fold_thrombin_1_model_0.cif",
+    "chain": "B",
+    "sequence": "UGGGCUGGAACGUUGAGGGGGGAGGAAUGC",
+    "sha256": "edd31c728d06c4dd4d87a596d16ef5cc05bcc082b7031943b5917d0200ef84c1",
+    "mapping_evidence": "Exact sequence equality: AF model0 CIF residues vs original MD RNA topology"
+  },
+  {
+    "candidate": "apt2",
+    "initial_RNA_sequence": "GGGACGGGAGGAGUAGUAGUGG",
+    "file": "fold_7_model_0.cif",
+    "chain": "B",
+    "sequence": "GGGACGGGAGGAGUAGUAGUGG",
+    "sha256": "7c1c5e2ee30cb675be8c124f0a9f8955f99f5e82473ce96d21a0168075d87769",
+    "mapping_evidence": "Exact sequence equality: AF model0 CIF residues vs original MD RNA topology"
+  },
+  {
+    "candidate": "apt3",
+    "initial_RNA_sequence": "AUUUAGGGAGUAUGGCGGUGUGUAAGAA",
+    "file": "fold_6_model_0.cif",
+    "chain": "B",
+    "sequence": "AUUUAGGGAGUAUGGCGGUGUGUAAGAA",
+    "sha256": "b6167a10bc5ced2dfbd4468e5fbd74886cb998214ef9d458f41d1769ab200171",
+    "mapping_evidence": "Exact sequence equality: AF model0 CIF residues vs original MD RNA topology"
+  },
+  {
+    "candidate": "apt4",
+    "initial_RNA_sequence": "AGUUAGAUUGGGGGCAGCGGGGAG",
+    "file": "fold_8_model_0.cif",
+    "chain": "B",
+    "sequence": "AGUUAGAUUGGGGGCAGCGGGGAG",
+    "sha256": "7951c94ddc5a89950bfb53f40bccfa952cfdf621cc9c582ff0997b22b0775ec0",
+    "mapping_evidence": "Exact sequence equality: AF model0 CIF residues vs original MD RNA topology"
+  },
+  {
+    "candidate": "apt5",
+    "initial_RNA_sequence": "GGUUUGAGUGACGUGAGAUAGAAAGUCUUAUGG",
+    "file": "fold_thrombin_gemini_model_0.cif",
+    "chain": "B",
+    "sequence": "GGUUUGAGUGACGUGAGAUAGAAAGUCUUAUGG",
+    "sha256": "8397b42c7d10684fd9a88070ec939039ff17e549872528a1794dae05db1b38da",
+    "mapping_evidence": "Exact sequence equality: AF model0 CIF residues vs original MD RNA topology"
+  }
+]

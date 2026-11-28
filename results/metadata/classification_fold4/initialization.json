@@ -1,0 +1,12 @@
+{
+  "fresh_model_sha256": "f4d71e345d56f13c649e2c7cca230f9a10b0a256fa8294644af3ecd57ae0bdc2",
+  "transfer": {
+    "source": "/public/home/yangxing/code/Aptamer_Affinity/review/dual_pretrain_checkpoints_20260928/results/pretrain_dual_seed15/280743/selected_checkpoint.pt",
+    "source_sha256": "87d799740037af4c926c6e03f0317c4dbe7765c9e55221953958b7356083af0f",
+    "strict_shared_transfer": true,
+    "both_energy_heads_discarded": true,
+    "task_head_sha256": "383b8171d7a033b097ed170810d8a55eb0cc1b691159f957211979d54909b63d"
+  },
+  "pretraining_effective": false,
+  "initialized_model_sha256": "13b41cef734b0eefd1f59525976b0c711d37a445f8a97560de3a394c6762848d"
+}

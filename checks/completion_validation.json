@@ -1,0 +1,242 @@
+{
+  "date": "2026-11-20",
+  "status": "PASS",
+  "checks": 37,
+  "passed": 37,
+  "results": [
+    {
+      "label": "Install missing Excel dependency into task-only directory",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Repository integrity",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Full environment imports (task-only Excel dependency)",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "MCTS preservation and boundary unit tests",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "egatrans_pipeline.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "pretrain_data/prepare.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "pretrain_data/run.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "embedding/compute.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "interaction/run.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "interaction/predict.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Affinity/run.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Affinity/predict.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Affinity/build_review_table.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "analysis/metrics.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "analysis/tables/run.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "MD/run.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "MCTS/run.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "MCTS/compute_embeddings.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "pretrain_data/structure_tools/run.py --help",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Pretrain dry-run",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Classification dry-run",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Regression dry-run",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Main embedding dry-run",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "MCTS shell wrapper from another working directory",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Real checkpoint MCTS one-iteration CPU: CD4",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Real checkpoint MCTS one-iteration CPU: HIV-RT",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Real checkpoint MCTS one-iteration CPU: Thrombin",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Real checkpoint MCTS one-iteration CPU: MS2CoatProtein",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "MCTS refuses existing output",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "MCTS refuses incompatible target/embedding",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "MCTS rejects invalid bounds",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "Rebuild AptaDB Excel-to-prediction table",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "Portable CIF conversion with spaced paths",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "CIF conversion refuses overwriting output",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "label": "FoldX RNAScan command dry-run (no FoldX execution)",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "label": "MCTS refuses layer33 tensor even with unverified-asset override",
+      "exit": 1,
+      "passed": true
+    },
+    {
+      "label": "Qualified/unqualified real-run export behavior",
+      "exit": 0,
+      "passed": true
+    }
+  ],
+  "python": "3.12.12",
+  "device": "cpu",
+  "threads": 1,
+  "excel_dependency": "openpyxl3.1.5 and et-xmlfile2.0.0 installed in the task-only test directory; shared environment unchanged",
+  "limitations": [
+    "No complete5000-iteration search or archived-table reproduction",
+    "No training or GPU validation",
+    "No large ESM feature extraction",
+    "FoldX command construction only; no energy calculation",
+    "No clean installation of the entire environment"
+  ],
+  "mcts_real_inputs": [
+    {
+      "protein_id": "CD4",
+      "initial_count": 89,
+      "unique_sequences": 91,
+      "reference_asset_matches": {
+        "checkpoint": true,
+        "protein_embedding": true
+      }
+    },
+    {
+      "protein_id": "HIV-RT",
+      "initial_count": 100,
+      "unique_sequences": 102,
+      "reference_asset_matches": {
+        "checkpoint": true,
+        "protein_embedding": true
+      }
+    },
+    {
+      "protein_id": "Thrombin",
+      "initial_count": 54,
+      "unique_sequences": 56,
+      "reference_asset_matches": {
+        "checkpoint": true,
+        "protein_embedding": true
+      }
+    },
+    {
+      "protein_id": "MS2CoatProtein",
+      "initial_count": 92,
+      "unique_sequences": 94,
+      "reference_asset_matches": {
+        "checkpoint": true,
+        "protein_embedding": true
+      }
+    }
+  ]
+}

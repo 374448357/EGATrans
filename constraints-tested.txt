@@ -1,0 +1,15 @@
+# Observed server package versions (Python 3.12.12); not a full environment lock.
+# Excel dependencies were added only to the isolated task test directory.
+torch==2.7.1
+torchvision==0.22.1
+numpy==1.26.4
+pandas==2.3.1
+scikit-learn==1.6.1
+biopython==1.84
+ViennaRNA==2.7.1
+fair-esm==2.0.0
+matplotlib==3.10.5
+pillow==10.4.0
+tqdm==4.67.1
+openpyxl==3.1.5
+et-xmlfile==2.0.0
