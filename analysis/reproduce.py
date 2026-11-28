@@ -33,12 +33,16 @@ def main():
     p.add_argument('--classification-predictions',type=Path,nargs='+',help='Combined CSV or five fold CSVs from interaction/predict.py')
     p.add_argument('--regression-predictions',type=Path,nargs='+',help='Combined CSV or five fold CSVs from Affinity/predict.py')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
-    source=read(ROOT/'results/metadata/checkpoint_map.json')['rows']
     allrows=[];means=[];counts={};input_files={};reference_checks={}
     for task,folder in [('classification','interaction'),('regression','Affinity')]:
         supplied=getattr(a,task+'_predictions')
-        paths=supplied or [ROOT/f'results/predictions/{task}_predictions.csv']
-        data=pd.concat([pd.read_csv(path,float_precision='round_trip') for path in paths],ignore_index=True)
+        workbook='aptamerbase_predictions.xlsx' if task=='classification' else 'aptadb_predictions.xlsx'
+        paths=supplied or [ROOT/'results'/workbook]
+        data=pd.concat([
+            pd.read_excel(path,sheet_name='预测结果',engine='openpyxl') if path.suffix.lower()=='.xlsx'
+            else pd.read_csv(path,float_precision='round_trip')
+            for path in paths],ignore_index=True)
+        reference=pd.read_excel(paths[0],sheet_name='每折模型',engine='openpyxl') if supplied is None else None
         assert data.original_row_index.is_unique
         score='prediction_score' if task=='classification' else 'prediction_value'
         assert {'original_row_index','fold','y','selected_epoch',score}<=set(data.columns)
@@ -53,11 +57,12 @@ def main():
             assert part.selected_epoch.nunique()==1,'A fold must use one checkpoint'
             values=metrics(task,part.y,part[score])
             assert np.isfinite(list(values.values())).all(),'Undefined fold metric'
-            if supplied is None:
-                old,=[r for r in source if r['task']==task and r['fold']==fold]
-                for k,v in values.items():
-                    expected=old['original_metrics'].get(k,old['original_metrics'].get(k.replace('_','-')))
-                    assert np.isclose(v,expected,rtol=0,atol=1e-6),(task,fold,k,v,expected)
+            if reference is not None:
+                expected=reference.loc[reference.fold==fold]
+                assert len(expected)==1
+                for key,value in values.items():
+                    column=key if key in expected.columns else key.replace('_','-')
+                    assert np.isclose(value,expected.iloc[0][column],rtol=0,atol=1e-6),(task,fold,key)
             allrows.append(dict(task=task,fold=fold,n=len(part),epoch=int(part.selected_epoch.iloc[0]),**values))
             if task=='classification':
                 x,y,_=roc_curve(part.y,part[score]);ax.plot(x,y,label=f'F{fold+1}, AUC={values["AUC"]:.3f}')

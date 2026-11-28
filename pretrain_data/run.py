@@ -1,4 +1,4 @@
-"""Fixed seed15 lr1e-5 20-epoch recipe. Pretraining tables are deliberately NOT distributed."""
+"""Fixed full-data seed15 lr1e-5 20-epoch recipe; requires complete training tables."""
 import argparse
 from pathlib import Path
 import sys
@@ -13,7 +13,7 @@ def main():
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--dry-run',action='store_true')
     a=p.parse_args();cfg=read(ROOT/'config.json');verify_assets()
-    print('Required unreleased tables: train 270681 rows; validation 67100 rows.')
+    print('Required full-recipe tables: train 270681 rows; validation 67100 rows.')
     print('Seed15, peak1e-5, original300-epoch scheduler/30-epoch warmup, stop20, save every epoch.')
     print('No rows, target normalizers, or labels are synthesized by this program.')
     if a.dry_run:return

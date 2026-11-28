@@ -28,7 +28,23 @@ python -m pip install -r requirements-analysis.txt
 
 ## 2. Data preparation and FoldX
 
+The two original workbooks are [AptaDB](data/aptadb.xlsx) (1,350 affinity records) and [Aptamer Base](data/aptamerbase.xlsx) (2,900 benchmark records). They retain the original file bytes. The two prediction workbooks are [AptaDB regression](results/aptadb_predictions.xlsx) (514 evaluated records) and [Aptamer Base classification](results/aptamerbase_predictions.xlsx) (2,900 records); the AptaDB workbook also records the 79 excluded study records. Predictions cover the evaluated study subsets, not every record in the original AptaDB snapshot.
+
 Supplied classification splits are in `interaction/data/splits/`; regression splits are in `Affinity/data/splits/`. To train with these data, continue to Section 3.
+
+The [FoldX workbook](data/public_source_energy_305/energy_results.xlsx) contains one sheet with 55,040 scan records from 305 original-source parent pairs. The last three columns are original FoldX values in kcal/mol; the first six identify records and sequences.
+
+- `observation_id`: scan record identifier.
+- `TargetID`: protein target identifier.
+- `Apta_index`: parent aptamer identifier.
+- `Protein_seq`: protein sequence.
+- `original_sequence`: parent aptamer sequence.
+- `mutant_sequence`: scanned aptamer sequence, including unchanged controls.
+- `Raw_mutant_total_energy`: original total energy of the scanned structure in Raw.
+- `Raw_WT_total_energy`: original total energy of its paired WT structure in Raw.
+- `Dif_total_energy`: original energy difference printed by FoldX in Dif, without recalculation.
+
+[Original structures](data/public_source_energy_305/structures/) are grouped by `Apta_index_TargetID`: `chai_model_0.cif`, `chai_model_0.pdb`, `pred.pdb`, and `WT_pred.pdb` per parent. The five SELEX structures remain in [SELEX/structures/](SELEX/structures/).
 
 For energy calculations from an existing structure, start with `pretrain_data/structure_tools/run.py`. Convert a complex CIF to PDB:
 
@@ -59,7 +75,7 @@ python pretrain_data/prepare.py \
   --output generated/pretraining_data
 ```
 
-Training/validation tables are written to `generated/pretraining_data/inputs/` and the protein list to `generated/pretraining_data/proteins.csv`. This entry expects the original study input format; see [pretrain_data/README.md](pretrain_data/README.md). A single new scan cannot replace the complete required inputs.
+Training/validation tables are written to `generated/pretraining_data/inputs/`; `proteins.csv` feeds Section 3. The mutation CSV requires `TargetID`, `Apta_index`, `Protein_seq`, `inplaced_Sequence`, and `inplaced_energy`. `--benchmark-records` contains `classification_records.csv` and `regression_records.csv`. Under `--chai-root`, inputs are `chai1_in/{Apta_index}_{TargetID}`; each `outputs/{Apta_index}_{TargetID}/` contains `scores.model_idx_0.npz` and `0/{pred.pdb,Raw_0_pred.model_idx_0.fxout,Dif_0_pred.model_idx_0.fxout}`. This fixed full-data recipe expects 270,681 training and 67,100 validation labels; the public FoldX workbook is not that prepared input.
 
 ## 3. Protein features
 
@@ -136,7 +152,7 @@ The loops run five folds sequentially; use `for fold in 0` to run only the first
 
 ### Use your own data
 
-Use the same `interaction/run.py` or `Affinity/run.py` entry. In a separate repository copy, prepare and replace the corresponding `data/splits/` train/test CSVs following the [data schema](docs/DATA_SCHEMA.md), and update the replaced files' SHA256 values in that task's `data_manifest.json`. Extract features from your own protein list using Section 3, then pass the new `features.json` to the training command.
+Use the same `interaction/run.py` or `Affinity/run.py` entry. In a separate repository copy, prepare and replace the corresponding `data/splits/` train/test CSVs following the the existing split format, and update the replaced files' SHA256 values in that task's `data_manifest.json`. Extract features from your own protein list using Section 3, then pass the new `features.json` to the training command. Required training fields are `original_row_index`, `Sequence`, `Protein_seq`, `embedding_key`, and `y`; `embedding_key` is SHA256 of the uppercase protein sequence. Classification `y` is 0/1; regression `y` is the intended affinity target. Retain the existing column layout when replacing data.
 
 If you replace only one fold, run only that fold. There is currently no general `--data` argument or automatic split generation for a new dataset.
 
@@ -194,15 +210,15 @@ To evaluate predictions already supplied in the repository:
 
 ```bash
 python analysis/metrics.py --task classification \
-  --predictions results/predictions/classification_predictions.csv \
+  --predictions results/aptamerbase_predictions.xlsx \
   --output generated/saved_classification_metrics
 
 python analysis/metrics.py --task regression \
-  --predictions results/predictions/regression_predictions.csv \
+  --predictions results/aptadb_predictions.xlsx \
   --output generated/saved_regression_metrics
 ```
 
-Outputs include fold metrics and, when all five folds are present, their mean and sample SD. These commands do not regenerate 95% confidence intervals. Saved prediction CSV/Excel files are in `results/predictions/`.
+Outputs include fold metrics and, when all five folds are present, their mean and sample SD. These commands do not regenerate 95% confidence intervals. The two released prediction workbooks are in `results/`; newly generated predictions can still be supplied as CSV.
 
 ## 8. MCTS candidate search
 
@@ -219,11 +235,17 @@ python MCTS/run.py \
   --device cuda
 ```
 
-Candidates and scores are written to `generated/mcts_cd4/`, including `all_candidates.csv` and `top100.csv`. For a new target, first extract embeddings with `MCTS/compute_embeddings.py`, then provide your initial sequences. See [MCTS/README.md](MCTS/README.md) for the commands.
+Candidates are written to `generated/mcts_cd4/all_candidates.csv` and `top100.csv`. For a new target, use a FASTA record named `my_target` and an initial CSV with column `Aptamer_Sequence`:
+
+```bash
+python MCTS/compute_embeddings.py --model /data/esm/esm2_t36_3B_UR50D.pt   --fasta /data/my_target.fasta --output generated/mcts_features --device cuda
+python MCTS/run.py --protein-id my_target --checkpoint /data/mcts/best_model.pt   --protein-embedding generated/mcts_features/my_target.pt   --initial-sequences /data/my_target_seeds.csv --allow-unverified-assets   --output generated/mcts_my_target --device cuda
+```
+
 
 ## 9. Molecular dynamics
 
-Use `MD/run.py`. Prepare the minimized systems, topology, index and force-field resources as described in [MD/README.md](MD/README.md).
+Use `MD/run.py` with `/data/md/systems/apt1..5/` containing each minimized `em.gro`, `mole.top`, required `.itp` files and `index.ndx`, plus `/data/md/forcefield/amber99sb-ildn.ff/`. Expected resource identities are in `MD/external_resources.json`.
 
 Inspect the command plan for candidate 1, replicate 1:
 

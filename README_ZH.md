@@ -28,7 +28,23 @@ python -m pip install -r requirements-analysis.txt
 
 ## 2. 数据处理与 FoldX
 
+原始数据只保留 [AptaDB](data/aptadb.xlsx)（1,350 条亲和力记录）和 [Aptamer Base](data/aptamerbase.xlsx)（2,900 条基准记录）两份 Excel，文件内容保持原样。预测结果只保留 [AptaDB 回归](results/aptadb_predictions.xlsx)（514 条评估记录）与 [Aptamer Base 分类](results/aptamerbase_predictions.xlsx)（2,900 条）两份 Excel；回归工作簿另列研究中排除的 79 条记录，预测范围不等于原始 AptaDB 快照的全部记录。
+
 已有分类数据位于 `interaction/data/splits/`，回归数据位于 `Affinity/data/splits/`。使用这些数据训练时，直接进入第 3 节。
+
+[FoldX Excel](data/public_source_energy_305/energy_results.xlsx) 只有一张表，共 55,040 条扫描记录，来自 305 个原始来源母体。前 6 列为标识和序列，后 3 列为 FoldX 直接输出的原始能量值，单位为 kcal/mol。
+
+- `observation_id`：扫描记录编号。
+- `TargetID`：蛋白靶标标识。
+- `Apta_index`：母体适配体标识。
+- `Protein_seq`：蛋白质序列。
+- `original_sequence`：母体适配体序列。
+- `mutant_sequence`：本次扫描后的适配体序列（含未改变序列的对照）。
+- `Raw_mutant_total_energy`：Raw 中扫描结构的总能量原值。
+- `Raw_WT_total_energy`：Raw 中对应 WT 参考结构的总能量原值。
+- `Dif_total_energy`：Dif 文件直接输出的能量差原值，未自行重新计算。
+
+[305 母体结构](data/public_source_energy_305/structures/) 按 `Apta_index_TargetID` 分目录，每个母体保留 `chai_model_0.cif`、`chai_model_0.pdb`、`pred.pdb`、`WT_pred.pdb`。另有 5 个 SELEX 结构位于 [SELEX/structures/](SELEX/structures/)。
 
 需要从结构计算能量时，从 `pretrain_data/structure_tools/run.py` 开始。先将已有的复合物 CIF 转成 PDB：
 
@@ -59,7 +75,7 @@ python pretrain_data/prepare.py \
   --output generated/pretraining_data
 ```
 
-输出的训练/验证表位于 `generated/pretraining_data/inputs/`，蛋白列表为 `generated/pretraining_data/proteins.csv`。该入口读取研究原始数据格式，所需目录及字段见 [pretrain_data/README_ZH.md](pretrain_data/README_ZH.md)；单个新扫描结果不能直接替代完整输入。
+训练/验证表输出至 `generated/pretraining_data/inputs/`，`proteins.csv` 接第 3 节。突变 CSV 需含 `TargetID`、`Apta_index`、`Protein_seq`、`inplaced_Sequence`、`inplaced_energy`。`--benchmark-records` 目录放 `classification_records.csv` 和 `regression_records.csv`。`--chai-root` 下的输入为 `chai1_in/{Apta_index}_{TargetID}`；每个 `outputs/{Apta_index}_{TargetID}/` 含 `scores.model_idx_0.npz` 及 `0/` 下的 `pred.pdb`、Raw、Dif 文件。本固定全数据方案要求 270,681 条训练标签和 67,100 条验证标签，公开的 FoldX Excel 不是该预处理训练输入。
 
 ## 3. 特征提取
 
@@ -136,7 +152,7 @@ done
 
 ### 使用自己的数据
 
-仍从 `interaction/run.py` 或 `Affinity/run.py` 进入。在独立仓库副本中，按 [数据字段说明](docs/DATA_SCHEMA_ZH.md)准备并替换对应的 `data/splits/` 训练/测试 CSV，同步该任务 `data_manifest.json` 中被替换文件的 SHA256。用自己的蛋白列表运行第 3 节的特征提取，再将新 `features.json` 传给上述训练命令。
+仍从 `interaction/run.py` 或 `Affinity/run.py` 进入。在独立仓库副本中，按 已有划分格式准备并替换对应的 `data/splits/` 训练/测试 CSV，同步该任务 `data_manifest.json` 中被替换文件的 SHA256。用自己的蛋白列表运行第 3 节的特征提取，再将新 `features.json` 传给上述训练命令。训练必需字段为 `original_row_index`、`Sequence`、`Protein_seq`、`embedding_key`、`y`；`embedding_key` 为大写蛋白序列的 SHA256。分类 `y` 为 0/1，回归 `y` 为所定义的亲和力目标。替换数据时保留已有列结构。
 
 只替换一折时，只运行该折。当前入口没有通用的 `--data` 参数，也不会自动替你划分新数据。
 
@@ -194,15 +210,15 @@ python analysis/metrics.py --task regression \
 
 ```bash
 python analysis/metrics.py --task classification \
-  --predictions results/predictions/classification_predictions.csv \
+  --predictions results/aptamerbase_predictions.xlsx \
   --output generated/saved_classification_metrics
 
 python analysis/metrics.py --task regression \
-  --predictions results/predictions/regression_predictions.csv \
+  --predictions results/aptadb_predictions.xlsx \
   --output generated/saved_regression_metrics
 ```
 
-输出包含逐折指标；五折齐全时另生成均值和样本标准差，不重新计算 95% 置信区间。已有预测 CSV/Excel 位于 `results/predictions/`。
+输出包含逐折指标；五折齐全时另生成均值和样本标准差，不重新计算 95% 置信区间。公开预测只保留 `results/` 下两份 Excel；新预测仍可使用 CSV。
 
 ## 8. MCTS 候选搜索
 
@@ -219,11 +235,17 @@ python MCTS/run.py \
   --device cuda
 ```
 
-候选及评分保存到 `generated/mcts_cd4/`，主要结果为 `all_candidates.csv` 和 `top100.csv`。新靶点先使用 `MCTS/compute_embeddings.py` 提取特征，再指定自己的初始序列；完整命令见 [MCTS/README_ZH.md](MCTS/README_ZH.md)。
+候选结果为 `generated/mcts_cd4/all_candidates.csv` 和 `top100.csv`。新靶点的 FASTA 记录命名为 `my_target`，初始序列 CSV 需含 `Aptamer_Sequence` 列：
+
+```bash
+python MCTS/compute_embeddings.py --model /data/esm/esm2_t36_3B_UR50D.pt   --fasta /data/my_target.fasta --output generated/mcts_features --device cuda
+python MCTS/run.py --protein-id my_target --checkpoint /data/mcts/best_model.pt   --protein-embedding generated/mcts_features/my_target.pt   --initial-sequences /data/my_target_seeds.csv --allow-unverified-assets   --output generated/mcts_my_target --device cuda
+```
+
 
 ## 9. MD 模拟
 
-入口为 `MD/run.py`。先准备最小化后的体系、拓扑、索引及力场资源，目录要求见 [MD/README_ZH.md](MD/README_ZH.md)。
+入口为 `MD/run.py`。在 `/data/md/systems/apt1..5/` 准备各体系的 `em.gro`、`mole.top`、所需 `.itp` 文件及 `index.ndx`，力场放在 `/data/md/forcefield/amber99sb-ildn.ff/`。资源校验值见 `MD/external_resources.json`。
 
 查看候选 1、重复 1 的运行命令：
 

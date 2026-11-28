@@ -27,11 +27,14 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--task',choices=['classification','regression'],required=True)
     parser.add_argument('--predictions',type=Path,nargs='+',required=True,
-                        help='One combined CSV or separate per-fold CSVs from the prediction entry')
+                        help='One prediction CSV/Excel workbook or separate per-fold CSVs')
     parser.add_argument('--output',type=Path,required=True,help='New output directory')
     args=parser.parse_args()
     if args.output.exists():raise FileExistsError(args.output)
-    frame=pd.concat([pd.read_csv(p,float_precision='round_trip') for p in args.predictions],ignore_index=True)
+    frame=pd.concat([
+        pd.read_excel(p,sheet_name='预测结果',engine='openpyxl') if p.suffix.lower()=='.xlsx'
+        else pd.read_csv(p,float_precision='round_trip')
+        for p in args.predictions],ignore_index=True)
     score='prediction_score' if args.task=='classification' else 'prediction_value'
     assert {'original_row_index','fold','y','selected_epoch',score}<=set(frame.columns)
     assert frame.original_row_index.is_unique,'Duplicate test rows; do not concatenate different models'

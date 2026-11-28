@@ -193,3 +193,35 @@ upload/
 /results/metadata/regression_fold2/target_transform.json
 /results/metadata/regression_fold3/target_transform.json
 /results/metadata/regression_fold4/target_transform.json
+
+# Keep documentation in the two main READMEs.
+**/*.md
+!/README.md
+!/README_ZH.md
+/ASSET_MANIFEST.json
+/analysis/tables/
+/results/metadata/
+/results/predictions/
+/results/paper_excel_reinference_comparison.csv
+/Affinity/build_review_table.py
+/Affinity/results/
+/MD/metadata/
+/MCTS/reference/
+
+# Public FoldX release: one workbook and structure coordinates only.
+/data/public_source_energy_305/*
+!/data/public_source_energy_305/energy_results.xlsx
+!/data/public_source_energy_305/structures/
+/data/public_source_energy_305/structures/*
+!/data/public_source_energy_305/structures/*/
+/data/public_source_energy_305/structures/*/*
+!/data/public_source_energy_305/structures/*/*.pdb
+!/data/public_source_energy_305/structures/*/*.cif
+
+# Keep one original workbook and one prediction workbook per benchmark.
+/Affinity/data/aptadb/
+/Affinity/data/affinity_data.xlsx
+/interaction/data/aptamerbase.xlsx
+/results/classification_predictions.csv
+/results/regression_predictions.csv
+/results/revised_pretrained_metrics.csv
