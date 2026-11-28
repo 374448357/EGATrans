@@ -1,6 +1,6 @@
 # EG-ATrans
 
-[中文](README_ZH.md) · [Required resources](docs/AVAILABILITY.md) · [Data columns](docs/DATA_SCHEMA.md) · [Complete workflow (中文)](WORKFLOW_ZH.md)
+[中文](README_ZH.md) · [Required resources](docs/AVAILABILITY.md) · [Data columns](docs/DATA_SCHEMA.md) · [Workflow and hyperparameters (中文)](WORKFLOW_ZH.md)
 
 Protein–aptamer classification, affinity regression, energy-guided pretraining and MCTS candidate search. Run the Python files directly from the repository root.
 
