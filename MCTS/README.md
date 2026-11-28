@@ -2,7 +2,7 @@
 
 [中文](README_ZH.md) · [Environment and paths](../docs/SETUP.md)
 
-Recovered from `NAMatch/experment/screen/mcts_screening.py`. `core.py`, `model.py`, `encoding.py` and `seed.py` preserve the original definitions; full originals and hashes are in `provenance/original/mcts/` and `provenance/remote_sources.json`. This is the project's historical attention-model screening implementation, not the AptaTrans baseline.
+Recovered from `NAMatch/experment/screen/mcts_screening.py`. `core.py`, `model.py`, `encoding.py` and `seed.py` preserve the original definitions; the executable definitions are contained in these four files. This is the project's historical attention-model screening implementation, not the AptaTrans baseline.
 
 ## Inputs and model identity
 

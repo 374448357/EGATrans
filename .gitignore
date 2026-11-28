@@ -51,3 +51,7 @@ checkpoints/*
 
 # Generated upload archives, not repository source files.
 upload/
+
+# Local historical copies and generated check reports are not public source.
+/provenance/
+/checks/*.json

@@ -8,4 +8,4 @@ Both pretraining checkpoints and all ten fine-tuned models are retained locally 
 
 `metadata/` contains checkpoint hashes, original jobs/configurations, regression target transforms and the full-inference audit. The task-module CSV files are byte-identical to the matching CSVs in `predictions/`. No prediction or label was changed during this packaging step.
 
-`metadata/workbook_build.json` is the historical pre10 workbook-generation record; use `metadata/full_reinference_audit.json` and `paper_excel_reinference_comparison.csv` for the current final-model results. Historical source records are retained, with replacements explicitly listed in `../provenance/release_updates.json`.
+`metadata/workbook_build.json` is the historical pre10 workbook-generation record; use `metadata/full_reinference_audit.json` and `paper_excel_reinference_comparison.csv` for the current final-model results. Current model identities are recorded in `metadata/pretraining_profiles.json` and `metadata/checkpoint_map.json`.

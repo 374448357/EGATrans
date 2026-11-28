@@ -38,27 +38,12 @@ def main():
     missing=[]
     for rel in manifest:
         f=ROOT/rel
-        if f.suffix!='.md' or rel.startswith('provenance/'):continue
+        if f.suffix!='.md':continue
         for target in re.findall(r'\]\(([^)]+)\)',f.read_text(encoding='utf-8')):
             target=target.split('#')[0]
             if not target or '://' in target or target.startswith('mailto:'):continue
             if not (f.parent/target).exists():missing.append((rel,target))
     assert not missing,('Broken documentation links',missing)
-    preserved=0
-    updated=0
-    updates=read(ROOT/'provenance/release_updates.json')
-    for name in ['remote_sources.json','local_sources.json']:
-        obj=read(ROOT/'provenance'/name);rows=obj['files'] if isinstance(obj,dict) else obj
-        for r in rows:
-            actual=sha(ROOT/r['destination'])
-            if r['destination'] in updates:
-                change=updates[r['destination']]
-                assert r['sha256']==change['original_sha256'],r['destination']
-                assert actual==change['release_sha256'],r['destination']
-                updated+=1
-            else:
-                assert actual==r['sha256'],r['destination']
-                preserved+=1
     checkpoint_count=0
     for name in ['checkpoints.json','checkpoints_no_pt.json']:
         rows=read(ROOT/'configs'/name)
@@ -72,7 +57,7 @@ def main():
         checkpoint_count+=len(rows)
     largest=max(manifest,key=lambda x:(ROOT/x).stat().st_size)
     result=dict(status='PASS',files=len(manifest),bytes=sum((ROOT/r).stat().st_size for r in manifest),
-        python_files_parsed=len(code),byte_preserved_sources=preserved,documented_source_updates=updated,largest_file=largest,
+        python_files_parsed=len(code),largest_file=largest,
         largest_bytes=(ROOT/largest).stat().st_size,weights_in_repository=0,embedding_tensors_in_repository=0,
         archives_in_repository=0,checkpoint_metadata_entries=checkpoint_count,broken_documentation_links=0,
         scope='Integrity, source syntax and repository payload only; not new training or inference')

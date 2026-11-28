@@ -8,4 +8,4 @@
 
 从ESM官方仓库取得模型及同名contact-regression伴随文件，哈希见`config.json`。本包不附大模型权重或embedding缓存。执行根目录英文README中的`embedding/compute.py`命令即可逐蛋白生成特征和索引；`--dry-run`不加载模型。CPU可用但较慢，本轮没有实测其耗时。
 
-原提取脚本完整保留在provenance。不同PyTorch版本可能改变序列化哈希，重新计算后需数值核验，不承诺天然逐字节相同。
+当前提取入口为`compute.py`，模型设置见`config.json`。不同PyTorch版本可能改变序列化哈希，重新计算后需数值核验，不承诺天然逐字节相同。

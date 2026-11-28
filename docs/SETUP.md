@@ -31,7 +31,7 @@ All new entry points accept explicit external file paths and write to new output
 | `MCTS_EMBEDDINGS` | MCTS layer36 tensors with protein-name filenames |
 | `--foldx`, `--foldx-workdir` | FoldX executable and auxiliary resource directory |
 
-Historical absolute paths in `provenance/`, recorded metadata and the four original structure scripts are source evidence; they are not active dependencies of the new CLI. Use the portable [structure wrapper](../pretrain_data/structure_tools/README.md). `local_config/` is ignored by Git for machine-specific configuration and must not be used as a public dependency.
+Historical absolute paths in recorded metadata and the four original structure scripts are source evidence; they are not active dependencies of the new CLI. Use the portable [structure wrapper](../pretrain_data/structure_tools/README.md). `local_config/` is ignored by Git for machine-specific configuration and must not be used as a public dependency.
 
 ## Verify without training
 

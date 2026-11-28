@@ -8,4 +8,4 @@
 
 `metadata/`保存模型哈希、原始作业/配置、回归目标逆变换及全量推理核查。任务目录原CSV与这里对应CSV字节一致；本次打包没有修改预测数值或标签。
 
-`metadata/workbook_build.json`是历史pre10表格生成记录；当前最终结果以`metadata/full_reinference_audit.json`和`paper_excel_reinference_comparison.csv`为准。旧溯源记录保留，后续替换关系见`../provenance/release_updates.json`。
+`metadata/workbook_build.json`是历史pre10表格生成记录；当前最终结果以`metadata/full_reinference_audit.json`和`paper_excel_reinference_comparison.csv`为准。当前模型身份见`metadata/pretraining_profiles.json`和`metadata/checkpoint_map.json`。

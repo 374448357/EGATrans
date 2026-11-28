@@ -1,6 +1,6 @@
 # EG-ATrans
 
-[English](README.md) · [资源与待补项](docs/AVAILABILITY_ZH.md) · [字段说明](docs/DATA_SCHEMA_ZH.md) · [源码溯源](docs/SOURCES_ZH.md)
+[English](README.md) · [资源与待补项](docs/AVAILABILITY_ZH.md) · [字段说明](docs/DATA_SCHEMA_ZH.md) · [代码位置](docs/SOURCES_ZH.md)
 
 蛋白–适配体相互作用分类及亲和力回归。主流程：**数据准备 → 特征计算 → 预训练 → 下游微调 → 预测 → 指标统计**。保留既有模型、划分、标签和训练算法。
 

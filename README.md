@@ -1,6 +1,6 @@
 # EG-ATrans
 
-[中文](README_ZH.md) · [Resources and release gaps](docs/AVAILABILITY.md) · [Table schemas](docs/DATA_SCHEMA.md) · [Source provenance](docs/SOURCES.md)
+[中文](README_ZH.md) · [Resources and release gaps](docs/AVAILABILITY.md) · [Table schemas](docs/DATA_SCHEMA.md) · [Code map](docs/SOURCES.md)
 
 Code and saved predictions for aptamer–protein interaction classification and affinity regression. The main workflow is **data preparation → features → pretraining → fine-tuning → prediction → metrics**. Existing splits, labels, model definitions and training algorithms are retained.
 

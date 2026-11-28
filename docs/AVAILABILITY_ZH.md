@@ -6,7 +6,7 @@
 |---|---|
 | 下游输入/划分 | `interaction/data/`、`Affinity/data/`；原标签和行标识保留，字段见`DATA_SCHEMA_ZH.md`。 |
 | AptaDB到预测的关联表 | `Affinity/results/aptadb_values_with_egatrans_predictions.csv`：593条处理记录，514条测试预测、79条排除；588条唯一映射、2条歧义、3条未解析。已有审计为同目录`aptadb_table_audit.json`，保留所有原始候选。 |
-| AptaDB提取来源 | `Affinity/data/aptadb/`快照/来源URL及`provenance/original/aptadb/`原采集处理源码；未重新验证网页采集，不覆盖快照。 |
+| AptaDB提取来源 | `Affinity/data/aptadb/`快照/来源URL；`Affinity/build_review_table.py`连接已有记录和预测；未重新验证网页采集，不覆盖快照。 |
 | 预训练数据 | 不公开具体突变表、Chai结构/输入、Raw/Dif、ipTM及原基准排除记录；字段/路径树见`pretrain_data/README_ZH.md`，公开权限和地址待补。 |
 | ESM与embedding | 从[官方ESM](https://github.com/facebookresearch/esm)获取t36/3B及contact-regression配套权重；`embedding/config.json`登记hash，用`features.sh`计算，不提交pt缓存。 |
 | 预训练参考权重 | 分类为白蛋白子集seed15/pre50，回归为全数据seed15/LR1e-5/pre10。两份实际文件保留在本地，本次不加入Git；hash见`results/metadata/release_weights.json`。 |

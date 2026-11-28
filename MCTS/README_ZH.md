@@ -2,7 +2,7 @@
 
 [English](README.md) · [环境与路径](../docs/SETUP_ZH.md)
 
-源码来自 `NAMatch/experment/screen/mcts_screening.py`，是你们注意力模型的历史筛选实现。`core.py` 保留搜索算法，`model.py` 保留对应模型，`encoding.py` 保留输入编码，原始源码和 SHA256 在 `provenance/original/mcts/` 及 `provenance/remote_sources.json`。
+源码来自 `NAMatch/experment/screen/mcts_screening.py`，是你们注意力模型的历史筛选实现。`core.py` 保留搜索算法，`model.py` 保留对应模型，`encoding.py` 保留输入编码，运行所需定义均在这些文件中。
 
 **此模块使用 layer36 特征与历史不做 padding mask 的模型；主分类/回归流程使用 layer33 和另一套权重。两者不能混用。** `config.json` 固定已找回权重及4个蛋白特征的校验和。默认拒绝错配；只有有意使用新特征/新权重开展新实验时才传 `--allow-unverified-assets`，运行记录会注明差异。
 

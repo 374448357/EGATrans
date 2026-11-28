@@ -15,4 +15,4 @@ python embedding/compute.py --model /models/esm2_t36_3B_UR50D.pt --output /work/
 
 The program processes one protein at a time, without gradients or mixed precision, using the historical extractor's layer/slicing. It writes per-protein tensors and relative-path`features.json` containing content hashes. A CUDA device is recommended; CPU is supported but extraction was not benchmarked here. `--dry-run` lists the recipe without loading weights.
 
-The original extractor is archived under`provenance/original/embedding/extract.py`. New feature serialization hashes may differ by PyTorch version; numerical equivalence must be checked against reference predictions. No automatically substituted model or random features are accepted.
+The active extractor is `compute.py`, with model settings in `config.json`. New feature serialization hashes may differ by PyTorch version; numerical equivalence must be checked against reference predictions. No automatically substituted model or random features are accepted.

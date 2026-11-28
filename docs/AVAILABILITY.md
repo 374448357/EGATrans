@@ -6,7 +6,7 @@
 |---|---|
 | Downstream inputs and splits | `interaction/data/`, `Affinity/data/`; frozen input CSVs retain labels and row identity. See `DATA_SCHEMA.md`. |
 | AptaDB record-to-result table | `Affinity/results/aptadb_values_with_egatrans_predictions.csv`:593 processed records,514 test predictions,79 excluded;588 unique/2 ambiguous/3 unresolved raw mappings. `aptadb_table_audit.json` is the existing join audit. All raw candidates are kept. |
-| AptaDB extraction source | `Affinity/data/aptadb/` snapshots/source URLs; `provenance/original/aptadb/` original collection/conversion code. Old web collection has not been revalidated; do not redownload over these snapshots. |
+| AptaDB extraction source | `Affinity/data/aptadb/` snapshots/source URLs; `Affinity/build_review_table.py` joins the supplied records and predictions. Old web collection has not been revalidated; do not redownload over these snapshots. |
 | Pretraining inputs | Not distributed: mutation table, saved Chai inputs/structures, Raw/Dif energy pairs, ipTM files, original benchmark exclusion tables. Required fields/tree: `pretrain_data/README.md`. Public access/permission pending. |
 | Protein feature model | [Official ESM repository](https://github.com/facebookresearch/esm). Obtain `esm2_t36_3B_UR50D.pt` and its contact-regression companion. Expected identities: `embedding/config.json`; rebuild features with `scripts/features.sh`. No embedding tensors in Git. |
 | Reference pretraining weight | Classification: albumin-subset seed15/pre50. Regression: full-data seed15/LR1e-5/pre10. Both model files are retained locally and excluded from this Git release; hashes in `results/metadata/release_weights.json`. |

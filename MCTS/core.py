@@ -1,4 +1,4 @@
-"""Unchanged Node/MCTS_AptaGen definitions from NAMatch screening (see provenance)."""
+"""Unchanged Node/MCTS_AptaGen definitions from NAMatch screening."""
 import math
 from typing import Dict, List, Optional
 import numpy as np

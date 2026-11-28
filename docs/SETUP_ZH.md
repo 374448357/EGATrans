@@ -37,7 +37,7 @@ python -m pip install -r requirements-model.txt -c constraints-tested.txt
 | `MCTS_EMBEDDINGS` | MCTS layer36特征目录，以蛋白名保存pt |
 | `--foldx`、`--foldx-workdir` | FoldX程序和辅助资源目录 |
 
-`provenance/`、历史元数据和4个原始结构脚本里的作者绝对路径仅保留来源证据，新入口不依赖它们。结构操作使用[新wrapper](../pretrain_data/structure_tools/README_ZH.md)。机器专用配置放在Git忽略的 `local_config/`，不能把它当作公开仓库必需文件。
+历史元数据和4个原始结构脚本里的作者绝对路径仅保留来源证据，新入口不依赖它们。结构操作使用[新wrapper](../pretrain_data/structure_tools/README_ZH.md)。机器专用配置放在Git忽略的 `local_config/`，不能把它当作公开仓库必需文件。
 
 ## 不训练的检查
 
