@@ -7,11 +7,11 @@
 进入本目录后直接执行：
 
 ```bash
-python predict.py --fold 0 --features /实际路径/features.json --checkpoint-dir /实际路径/checkpoints --output /实际路径/新预测.csv --device cpu
-python run.py --fold 0 --features /实际路径/features.json --pretrained /实际路径/预训练.pt --output /实际路径/新训练目录
+python predict.py --fold 0 --features /实际路径/features.json --checkpoint-dir ../checkpoints --output /实际路径/新预测.csv --device cpu
+python run.py --fold 0 --features /实际路径/features.json --pretrained ../checkpoints/pretraining/regression_pre10.pt --output /实际路径/新训练目录
 ```
 
-也可以在仓库根目录使用`python Affinity/predict.py`或`python Affinity/run.py`，参数相同。`--help`显示参数；fold 0–4对应F1–F5。权重和ESM特征需另行提供，权重目录结构见`configs/checkpoints.json`；训练需要单张至少20 GiB空闲显存的CUDA GPU。
+也可以在仓库根目录使用`python Affinity/predict.py`或`python Affinity/run.py`，权重路径相应改为仓库根目录下的`checkpoints/...`。`--help`显示参数；fold 0–4对应F1–F5。参考权重已包含在`../checkpoints/`，文件名见`configs/checkpoints.json`；ESM特征在仓库根目录通过`embedding/compute.py`生成；训练需要单张至少20 GiB空闲显存的CUDA GPU。
 
 预测入口使用所选折的测试CSV。新训练结果可以通过`--run-dir`加载。省略预训练参数即从头训练；`--pretraining-run`接收全数据预训练第10轮输出，不代表历史分类pre50方案。
 

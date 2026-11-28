@@ -18,7 +18,7 @@ def main():
     parser.add_argument('--features',type=Path,required=True)
     source=parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--checkpoint-dir',type=Path,
-        help='Weight root containing classification/ and regression/; supply weights separately; no weights are bundled')
+        help='Weight root containing classification/ and regression/; use checkpoints from the repository root')
     source.add_argument('--run-dir',type=Path,help='Completed output of interaction/run.py or Affinity/run.py')
     parser.add_argument('--profile',choices=['pretrained','scratch'],default='pretrained',
         help='Reference weight map; used only with --checkpoint-dir')
@@ -47,7 +47,7 @@ def main():
         item,=[r for r in read(ROOT/'configs'/name) if r['task']==task and r['fold']==args.fold]
         checkpoint=args.checkpoint_dir/item['checkpoint']
         transform_path=ROOT/item['target_transform'] if task=='regression' else None
-    if not checkpoint.is_file():raise FileNotFoundError(f'External checkpoint not found: {checkpoint}')
+    if not checkpoint.is_file():raise FileNotFoundError(f'Checkpoint not found: {checkpoint}')
     assert sha(checkpoint)==item['sha256']
     saved=torch.load(checkpoint,map_location='cpu',weights_only=False)
     assert saved['epoch']==item['epoch']

@@ -7,11 +7,11 @@ This directory contains its own network (`model.py`), training loop (`training.p
 From this directory, run:
 
 ```bash
-python predict.py --fold 0 --features /path/to/features.json --checkpoint-dir /path/to/checkpoints --output /path/to/new_predictions.csv --device cpu
-python run.py --fold 0 --features /path/to/features.json --pretrained /path/to/pretraining.pt --output /path/to/new_training_run
+python predict.py --fold 0 --features /path/to/features.json --checkpoint-dir ../checkpoints --output /path/to/new_predictions.csv --device cpu
+python run.py --fold 0 --features /path/to/features.json --pretrained ../checkpoints/pretraining/regression_pre10.pt --output /path/to/new_training_run
 ```
 
-Replace the example paths with real files. From the repository root, use `python Affinity/predict.py` or `python Affinity/run.py` with the same arguments. `--help` lists all options. Folds 0–4 mean F1–F5. Checkpoint roots follow the filenames in `configs/checkpoints.json`; weights and ESM feature tensors are supplied separately. Training requires one CUDA GPU with at least 20 GiB free.
+Replace the example paths with real files. From the repository root, use `python Affinity/predict.py` or `python Affinity/run.py` with checkpoint paths relative to the repository root (`checkpoints/...`). `--help` lists all options. Folds 0–4 mean F1–F5. Reference weights are included in `../checkpoints/`; filenames are listed in `configs/checkpoints.json`. Generate ESM features using `embedding/compute.py` from the repository root. Training requires one CUDA GPU with at least 20 GiB free.
 
 Prediction evaluates the selected fold's supplied test CSV. Choose `--run-dir` instead of `--checkpoint-dir` for a completed new training run. Omit pretraining options for scratch training; `--pretraining-run` accepts a complete epoch10 of the released full-data recipe. This is not the historical classification pre50 recipe.
 
