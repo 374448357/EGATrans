@@ -20,11 +20,11 @@ MD时间ns，RMSD单位Å，能量kcal/mol。TOTAL_STP不含熵项；replicate�
 
 `Affinity_logP`, `Sequence`, `TargetID`, `Apta_index`, `Protein_seq`, `original_row_index`, `fold`, `protein_key`, `aptamer_key`, `pair_key`, `y`, `embedding_key`
 
-## `interaction/results/predictions.csv`
+## `results/predictions/classification_predictions.csv`
 
 `original_row_index`, `fold`, `prediction_score`, `prediction_label`, `selected_epoch`, `Dataset`, `ID`, `Class label`, `Aptamer_ID`, `DNA/RNA sequence`, `Target_ID`, `Protein sequence`, `Original_Dataset`, `Sequence`, `Protein_seq`, `y`, `protein_key`, `aptamer_key`, `pair_key`, `embedding_key`, `anchor_group`, `original_fold`, `source_excel_row`
 
-## `Affinity/results/predictions.csv`
+## `results/predictions/regression_predictions.csv`
 
 `original_row_index`, `fold`, `prediction_value`, `selected_epoch`, `Affinity_logP`, `Sequence`, `TargetID`, `Apta_index`, `Protein_seq`, `protein_key`, `aptamer_key`, `pair_key`, `y`, `embedding_key`, `original_fold`, `source_excel_row`
 

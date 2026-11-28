@@ -5,7 +5,21 @@ import json
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from runtime.bridge import ROOT,read,sha
+
+import hashlib
+import json
+from pathlib import Path
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+def sha(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for b in iter(lambda:f.read(4*1024*1024),b''):h.update(b)
+    return h.hexdigest()
+
+ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

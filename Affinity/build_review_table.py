@@ -17,13 +17,13 @@ def read(relative):
 def main():
     raw = read('Affinity/data/aptadb/extracted_values.csv')
     mapping = read('Affinity/data/aptadb/processed_to_raw_mapping.csv')
-    predictions = read('Affinity/results/predictions.csv')
+    predictions = read('results/predictions/regression_predictions.csv')
     excluded = read('Affinity/results/excluded_records.csv')
     original = {r['original_row_index']: r for r in predictions + excluded}
     assert len(original) == len(mapping) == 593
     assert len(predictions) == 514 and len(excluded) == 79
     selected = {r['original_row_index'] for r in predictions}
-    checkpoints = json.loads((REPO / 'configs/checkpoints.json').read_text(encoding='utf-8'))
+    checkpoints = json.loads((REPO / 'Affinity/configs/checkpoints.json').read_text(encoding='utf-8'))
     weights = {str(r['fold']): r for r in checkpoints if r['task'] == 'regression'}
     rows = []
     for trace in mapping:

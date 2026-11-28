@@ -3,7 +3,8 @@ import argparse
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from runtime.bridge import ROOT,Features,read,verify_assets
+from pretrain_data.utils import MODULE_ROOT as ROOT, read, verify_assets
+from pretrain_data.data import Features
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -11,14 +12,14 @@ def main():
     p.add_argument('--features',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
     p.add_argument('--dry-run',action='store_true')
-    a=p.parse_args();cfg=read(ROOT/'configs/pretraining.json');verify_assets()
+    a=p.parse_args();cfg=read(ROOT/'config.json');verify_assets()
     print('Required unreleased tables: train 270681 rows; validation 67100 rows.')
     print('Seed15, peak1e-5, original300-epoch scheduler/30-epoch warmup, stop20, save every epoch.')
     print('No rows, target normalizers, or labels are synthesized by this program.')
     if a.dry_run:return
     import pandas as pd
     import torch
-    import common as c
+    from pretrain_data import utils as c
     from pretrain_data import engine
     from pretrain_data.resident import PreparedInputs
     assert torch.cuda.is_available() and torch.cuda.device_count()==1

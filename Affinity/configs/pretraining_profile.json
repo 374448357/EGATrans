@@ -1,0 +1,13 @@
+{
+  "profile": "full_data_seed15_lr1e-5_pre10",
+  "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/gce_seed15_lr_pre20_20261011/results/p_lr1e5/288815/train/epoch_0010.pt",
+  "sha256": "dee8228bd3b88f32cc6b9c49a634f7f15b09753271aad18db608c6f643e2adab",
+  "epoch": 10,
+  "seed": 15,
+  "checkpoint": "pretraining/regression_pre10.pt",
+  "model_options": {
+    "padding_mask": true
+  },
+  "loss": "ipTM-weighted generalized regression error, q=0.7",
+  "data_scope": "Full-data pretraining recipe in configs/pretraining.json"
+}

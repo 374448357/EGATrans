@@ -1,0 +1,13 @@
+{
+  "profile": "albumin_subset_seed15_pre50",
+  "checkpoint_source": "/public/home/yangxing/code/Aptamer_Affinity/review/dual_pretrain_checkpoints_20260928/results/pretrain_dual_seed15/280743/selected_checkpoint.pt",
+  "sha256": "87d799740037af4c926c6e03f0317c4dbe7765c9e55221953958b7356083af0f",
+  "epoch": 50,
+  "seed": 15,
+  "checkpoint": "pretraining/classification_pre50.pt",
+  "model_options": {
+    "padding_mask": false
+  },
+  "loss": "ipTM-weighted MSE",
+  "data_scope": "Historical albumin subset; 1057 training / 295 validation records"
+}

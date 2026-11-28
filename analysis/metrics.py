@@ -6,8 +6,22 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import numpy as np
 import pandas as pd
-from runtime.bridge import sha,verify_assets
-from benchmark_metrics import metrics
+from analysis.benchmark_metrics import metrics
+
+import hashlib
+import json
+from pathlib import Path
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+def sha(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for b in iter(lambda:f.read(4*1024*1024),b''):h.update(b)
+    return h.hexdigest()
+
+ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -15,7 +29,7 @@ def main():
     parser.add_argument('--predictions',type=Path,nargs='+',required=True,
                         help='One combined CSV or separate per-fold CSVs from the prediction entry')
     parser.add_argument('--output',type=Path,required=True,help='New output directory')
-    args=parser.parse_args();verify_assets()
+    args=parser.parse_args()
     if args.output.exists():raise FileExistsError(args.output)
     frame=pd.concat([pd.read_csv(p,float_precision='round_trip') for p in args.predictions],ignore_index=True)
     score='prediction_score' if args.task=='classification' else 'prediction_value'

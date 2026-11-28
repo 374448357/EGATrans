@@ -20,6 +20,6 @@ These 12 model files are retained locally and excluded from this Git release; on
 
 `fold0`–`fold4` correspond to original F1–F5. Classification uses no padding mask and evaluation batch32. Regression uses padding masks, evaluation batch4 and the saved training-fold target transform.
 
-All-test-set inference (2900 classification / 514 regression rows) reproduced all eight paper means and 95% CIs at three decimals. See [verification](../results/PRETRAINED_FULL_VERIFICATION_ZH.md).
+All-test-set inference (2900 classification / 514 regression rows) reproduced all eight paper means and 95% CIs at three decimals. See [metric comparison](../results/paper_excel_reinference_comparison.csv).
 
 Model SHA256 and sizes: [manifest](../results/metadata/release_weights.json). Final Excel/CSV tables: [predictions](../results/predictions/). Inference uses `--checkpoint-dir checkpoints` and the existing ESM layer33 feature index.

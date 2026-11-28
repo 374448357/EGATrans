@@ -3,8 +3,8 @@ import json, math, time
 from types import SimpleNamespace
 import numpy as np
 import torch
-import common as c
-from model import EnergyModel
+from pretrain_data import utils as c
+from pretrain_data.model import EnergyModel
 from pretrain_data.resident import step
 from pretrain_data.losses import weighted_error_sum
 

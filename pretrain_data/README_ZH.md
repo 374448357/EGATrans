@@ -12,7 +12,7 @@
 
 输出`inputs/`中的train/validation、normalization、配对及排除证据，以及`data_audit.json`、`DATA_READY`和用于特征提取的`proteins.csv`。具体预训练数据不公开。缺文件或映射歧义会报错；本入口不替代完整Chai/FoldX生成流程。`structure_tools/`保留原工具，但从原始序列到结构/能量的完整可移植调用及发布许可仍需补充确认。
 
-`run.py`读取上述train/validation和外部特征索引；必需字段`Sequence/embedding_key/y_delta/y_E/weight`，固定270681/67100行。配置活动字段为`configs/pretraining.json`中的`pretraining`、`execution`：seed15、峰值1e-5、实际20epoch、原300epoch调度/30epoch warmup、有效batch32/micro4、每轮保存、每10轮评估。历史描述字段保留，不代表额外启动旧seed计划。
+`run.py`读取上述train/validation和外部特征索引；必需字段`Sequence/embedding_key/y_delta/y_E/weight`，固定270681/67100行。配置活动字段为`pretrain_data/config.json`中的`pretraining`、`execution`：seed15、峰值1e-5、实际20epoch、原300epoch调度/30epoch warmup、有效batch32/micro4、每轮保存、每10轮评估。历史描述字段保留，不代表额外启动旧seed计划。
 
 保存完整模型/优化器/调度器/RNG、ready、history、内部评估与初始化记录。下游`--pretraining-run`核对新运行完整epoch10及配置/哈希，`--pretrained`则核对历史参考权重哈希，二者调用同一迁移实现。
 

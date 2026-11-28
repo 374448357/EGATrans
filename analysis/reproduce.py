@@ -10,17 +10,31 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from sklearn.metrics import roc_curve
-from runtime.bridge import ROOT,read,verify_assets
-from benchmark_metrics import metrics
+from analysis.benchmark_metrics import metrics
+
+import hashlib
+import json
+from pathlib import Path
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+def sha(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for b in iter(lambda:f.read(4*1024*1024),b''):h.update(b)
+    return h.hexdigest()
+
+ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output',type=Path,default=ROOT/'generated/analysis')
-    a=p.parse_args();verify_assets();a.output.mkdir(parents=True,exist_ok=True)
+    a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     source=read(ROOT/'results/metadata/checkpoint_map.json')['rows']
     allrows=[];means=[]
     for task,folder in [('classification','interaction'),('regression','Affinity')]:
-        data=pd.read_csv(ROOT/f'{folder}/results/predictions.csv',float_precision='round_trip')
+        data=pd.read_csv(ROOT/f'results/predictions/{task}_predictions.csv',float_precision='round_trip')
         assert data.original_row_index.is_unique
         score='prediction_score' if task=='classification' else 'prediction_value'
         if task=='classification':assert np.array_equal(data.prediction_label,(data[score]>=.5).astype(int))

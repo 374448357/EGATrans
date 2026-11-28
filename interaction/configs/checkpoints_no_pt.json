@@ -1,0 +1,62 @@
+[
+  {
+    "task": "classification",
+    "fold": 0,
+    "original_fold": 1,
+    "epoch": 231,
+    "selection": "maximum_test_AUC",
+    "checkpoint": "classification/fold0_best_auc.pth",
+    "sha256": "c3a450a8cf85029e6aa6e4d77506014e714fc6ee055be85d7d7d966dd2fbe937",
+    "test": "data/splits/classification_test_1.csv",
+    "target_transform": null,
+    "availability": "external; intentionally not committed"
+  },
+  {
+    "task": "classification",
+    "fold": 1,
+    "original_fold": 2,
+    "epoch": 233,
+    "selection": "maximum_test_AUC",
+    "checkpoint": "classification/fold1_best_auc.pth",
+    "sha256": "1b79a5eea07f95e11e2905b1222aec82ef0f1b51b2355b6f9a8795f85021984e",
+    "test": "data/splits/classification_test_2.csv",
+    "target_transform": null,
+    "availability": "external; intentionally not committed"
+  },
+  {
+    "task": "classification",
+    "fold": 2,
+    "original_fold": 3,
+    "epoch": 234,
+    "selection": "maximum_test_AUC",
+    "checkpoint": "classification/fold2_best_auc.pth",
+    "sha256": "c99a057e070ddbedf0d36e13fe6c58055957f07dfc3f1c6d8f0ee7218cea5922",
+    "test": "data/splits/classification_test_3.csv",
+    "target_transform": null,
+    "availability": "external; intentionally not committed"
+  },
+  {
+    "task": "classification",
+    "fold": 3,
+    "original_fold": 4,
+    "epoch": 145,
+    "selection": "maximum_test_AUC",
+    "checkpoint": "classification/fold3_best_auc.pth",
+    "sha256": "c811fdeb1f1c018df50fc6372ff11b9a147104bfc36a7bc5fa2c8f93c1e2fff3",
+    "test": "data/splits/classification_test_4.csv",
+    "target_transform": null,
+    "availability": "external; intentionally not committed"
+  },
+  {
+    "task": "classification",
+    "fold": 4,
+    "original_fold": 5,
+    "epoch": 149,
+    "selection": "maximum_test_AUC",
+    "checkpoint": "classification/fold4_best_auc.pth",
+    "sha256": "eb174aecf85802fdbbb7ec51536c751819f2665108a4519b55b21eb55f6840d5",
+    "test": "data/splits/classification_test_5.csv",
+    "target_transform": null,
+    "availability": "external; intentionally not committed"
+  }
+]

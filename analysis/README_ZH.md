@@ -1,7 +1,7 @@
-# 已有预测的统计
+# 已有预测的分析
 
 [English](README.md)
 
-主流程用`evaluate.sh predictions`调用既有四指标及完整五折均值/样本SD，或`evaluate.sh tables`调用原表1/2蛋白簇配对bootstrap；均支持`--help`并要求新输出目录。详见[统计说明](tables/README_ZH.md)。
+`python analysis/metrics.py --help`查看逐折指标和五折均值/样本标准差入口。`python analysis/reproduce.py --output generated/summary`还会绘制最终预测并汇总MD数值。
 
-旧`reproduce.py`同时含绘图/MD汇总，保留但主评估脚本不调用；画图、SELEX和MD本轮单独在发布目录之外整理。
+`python analysis/tables/run.py --help`是独立的历史对照表bootstrap入口，其输入不等于完整修订稿主表。见[说明](tables/README_ZH.md)。

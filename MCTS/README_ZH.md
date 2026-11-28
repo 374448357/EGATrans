@@ -1,6 +1,6 @@
 # MCTS 适配体序列搜索
 
-[English](README.md) · [环境与路径](../docs/SETUP_ZH.md)
+[English](README.md) · [环境与路径](../README_ZH.md)
 
 源码来自 `NAMatch/experment/screen/mcts_screening.py`，是你们注意力模型的历史筛选实现。`core.py` 保留搜索算法，`model.py` 保留对应模型，`encoding.py` 保留输入编码，运行所需定义均在这些文件中。
 
@@ -15,15 +15,15 @@ export MCTS_CHECKPOINT=/实际路径/screening/best_model.pt
 export MCTS_EMBEDDINGS=/实际路径/layer36_embeddings
 export OUT=/实际路径/new_runs
 
-bash scripts/mcts.sh --protein-id CD4 --checkpoint "$MCTS_CHECKPOINT" \
+python MCTS/run.py --protein-id CD4 --checkpoint "$MCTS_CHECKPOINT" \
   --protein-embedding "$MCTS_EMBEDDINGS/CD4.pt" --output "$OUT/cd4" --dry-run
 
 # 正式搜索请使用已分配的 GPU；输出目录必须不存在。
-bash scripts/mcts.sh --protein-id CD4 --checkpoint "$MCTS_CHECKPOINT" \
+python MCTS/run.py --protein-id CD4 --checkpoint "$MCTS_CHECKPOINT" \
   --protein-embedding "$MCTS_EMBEDDINGS/CD4.pt" --output "$OUT/cd4" --device cuda
 ```
 
-小规模 CPU 检查可加 `--iterations 1 --num-expand 2 --device cpu`。也可使用 `python egatrans_pipeline.py mcts ...` 或 `python MCTS/run.py ...`。每次明确指定一个蛋白，消除了旧脚本循环最后无条件 `break` 的问题。
+小规模 CPU 检查可加 `--iterations 1 --num-expand 2 --device cpu`。直接运行 `python MCTS/run.py ...`。每次明确指定一个蛋白，消除了旧脚本循环最后无条件 `break` 的问题。
 
 ## 输入
 
@@ -54,6 +54,5 @@ python MCTS/compute_embeddings.py --model "$ESM_MODEL" --fasta "$PROTEIN_FASTA" 
 
 分数是模型输出，不是实测亲和力或已校准的成功率。`reference/` 保存找回的旧结果，缺少完整运行参数记录，不声称本次已复现，也不直接认定其对应哪张论文图。
 
-检查命令：`python -B checks/test_mcts.py`；环境检查：`python -B checks/check_environment.py --scope mcts`。权重和特征仍在Git外，公共下载地址待补。新入口只整理路径、单目标选择、输入检查和输出留存，算法及模型函数体保持原样。
 
 权重hash对应本次在原脚本引用路径找到的文件；没有旧运行清单能证明它就是每份历史结果生成时使用的同一版权重。

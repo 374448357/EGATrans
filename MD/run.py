@@ -6,7 +6,21 @@ import shutil
 import subprocess
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from runtime.bridge import ROOT,verify_assets,read,sha
+
+import hashlib
+import json
+from pathlib import Path
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8'))
+
+def sha(path):
+    h=hashlib.sha256()
+    with open(path,'rb') as f:
+        for b in iter(lambda:f.read(4*1024*1024),b''):h.update(b)
+    return h.hexdigest()
+
+ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -18,7 +32,7 @@ def main():
     p.add_argument('--gmx',default='gmx')
     p.add_argument('--threads',type=int,default=8)
     p.add_argument('--execute',action='store_true',help='Without this flag, print commands only')
-    a=p.parse_args();verify_assets();out=a.output.resolve()
+    a=p.parse_args();out=a.output.resolve()
     system=a.resources.resolve()/f'systems/apt{a.apt}'
     mdp=ROOT/f'MD/parameters/apt{a.apt}/rep{a.rep:02d}'
     commands=[]

@@ -1,0 +1,82 @@
+[
+  {
+    "task": "classification",
+    "fold": 0,
+    "original_fold": 1,
+    "epoch": 242,
+    "selection": "maximum_test_AUC",
+    "checkpoint": "classification/fold0_best_auc.pth",
+    "sha256": "1d727eebb337cf1a9b7277ac81fbf8186fb292d4d2afc2c7f76a9fd43af93cd2",
+    "test": "data/splits/classification_test_1.csv",
+    "target_transform": null,
+    "availability": "external; retained locally and excluded from this Git release",
+    "model_options": {
+      "padding_mask": false
+    },
+    "pretraining_profile": "albumin_subset_seed15_pre50"
+  },
+  {
+    "task": "classification",
+    "fold": 1,
+    "original_fold": 2,
+    "epoch": 191,
+    "selection": "maximum_test_AUC",
+    "checkpoint": "classification/fold1_best_auc.pth",
+    "sha256": "ff083f9bdc7234c0da0ffbea53c720599f1dc8d44be15c6b7bc3d47dfc74a051",
+    "test": "data/splits/classification_test_2.csv",
+    "target_transform": null,
+    "availability": "external; retained locally and excluded from this Git release",
+    "model_options": {
+      "padding_mask": false
+    },
+    "pretraining_profile": "albumin_subset_seed15_pre50"
+  },
+  {
+    "task": "classification",
+    "fold": 2,
+    "original_fold": 3,
+    "epoch": 180,
+    "selection": "maximum_test_AUC",
+    "checkpoint": "classification/fold2_best_auc.pth",
+    "sha256": "e5c3f0ad024d28cf942a3ff0978639c0d846364011e0f246111cba63cf6f292a",
+    "test": "data/splits/classification_test_3.csv",
+    "target_transform": null,
+    "availability": "external; retained locally and excluded from this Git release",
+    "model_options": {
+      "padding_mask": false
+    },
+    "pretraining_profile": "albumin_subset_seed15_pre50"
+  },
+  {
+    "task": "classification",
+    "fold": 3,
+    "original_fold": 4,
+    "epoch": 158,
+    "selection": "maximum_test_AUC",
+    "checkpoint": "classification/fold3_best_auc.pth",
+    "sha256": "c5fa586f7d6b39f28b2e3981f0ba2db5e54cc546202d6ac380bc065b853874e7",
+    "test": "data/splits/classification_test_4.csv",
+    "target_transform": null,
+    "availability": "external; retained locally and excluded from this Git release",
+    "model_options": {
+      "padding_mask": false
+    },
+    "pretraining_profile": "albumin_subset_seed15_pre50"
+  },
+  {
+    "task": "classification",
+    "fold": 4,
+    "original_fold": 5,
+    "epoch": 172,
+    "selection": "maximum_test_AUC",
+    "checkpoint": "classification/fold4_best_auc.pth",
+    "sha256": "b99c140f9eae813abf032187fd54be33da13f5b980f4473eccc9ee1286cd60bc",
+    "test": "data/splits/classification_test_5.csv",
+    "target_transform": null,
+    "availability": "external; retained locally and excluded from this Git release",
+    "model_options": {
+      "padding_mask": false
+    },
+    "pretraining_profile": "albumin_subset_seed15_pre50"
+  }
+]

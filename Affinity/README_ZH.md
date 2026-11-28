@@ -1,13 +1,18 @@
-# 回归
+# 亲和力回归
 
-[English](README.md) · [主流程](../README_ZH.md)
+[English](README.md) · [仓库说明](../README_ZH.md)
 
-`data/`保留原表与train/test五折；命令fold0–4对应F1–F5。`run.py`调用共享`runtime/fit.py`和原训练函数；`predict.py`严格加载整个已训练checkpoint，不重新初始化任务头。
+本目录自行包含网络（`model.py`）、训练循环（`training.py`）、数据读取（`data.py`）、损失函数、配置和五折数据，不再依赖中央runtime或另一个任务。`run.py`包含训练准备流程，`predict.py`包含实际预测循环。
+
+进入本目录后直接执行：
 
 ```bash
-bash scripts/train.sh regression --help
-bash scripts/predict.sh regression --help
-bash scripts/evaluate.sh predictions --help
+python predict.py --fold 0 --features /实际路径/features.json --checkpoint-dir /实际路径/checkpoints --output /实际路径/新预测.csv --device cpu
+python run.py --fold 0 --features /实际路径/features.json --pretrained /实际路径/预训练.pt --output /实际路径/新训练目录
 ```
 
-从仓库根目录调用，特征/输出用外部路径。训练可指定固定参考权重`--pretrained`、新预训练目录`--pretraining-run`，或都不传从零训练；预测选Full/No-PT权重目录或完整训练输出`--run-dir`。已有`results/`预测保持原样；字段与资源见主README链接。
+也可以在仓库根目录使用`python Affinity/predict.py`或`python Affinity/run.py`，参数相同。`--help`显示参数；fold 0–4对应F1–F5。权重和ESM特征需另行提供，权重目录结构见`configs/checkpoints.json`；训练需要单张至少20 GiB空闲显存的CUDA GPU。
+
+预测入口使用所选折的测试CSV。新训练结果可以通过`--run-dir`加载。省略预训练参数即从头训练；`--pretraining-run`接收全数据预训练第10轮输出，不代表历史分类pre50方案。
+
+单独复制本目录后，安装依赖并提供权重/特征即可运行训练和预测。AptaDB表格整理脚本（如有）仍用于关联仓库内的最终结果表。辅助文件提供类和函数，不是独立实验入口。输入校验仅覆盖本任务的数据、配置和目标还原参数；保留原有300轮训练及测试集选epoch的行为和局限。

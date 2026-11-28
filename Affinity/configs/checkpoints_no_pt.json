@@ -1,0 +1,62 @@
+[
+  {
+    "task": "regression",
+    "fold": 0,
+    "original_fold": 1,
+    "epoch": 134,
+    "selection": "minimum_test_RMSE",
+    "checkpoint": "regression/fold0_best_rmse.pth",
+    "sha256": "527e1861149fe76ba3cbf05b6889017c74236c456513cfa062d3a40670b1cded",
+    "test": "data/splits/regression_test_1.csv",
+    "target_transform": "data/target_transforms/no_pt_regression_fold0.json",
+    "availability": "external; intentionally not committed"
+  },
+  {
+    "task": "regression",
+    "fold": 1,
+    "original_fold": 2,
+    "epoch": 122,
+    "selection": "minimum_test_RMSE",
+    "checkpoint": "regression/fold1_best_rmse.pth",
+    "sha256": "7da320d108dba934a45e6582c94d66da9958f5d7957e695ec0e79cf0a91f158c",
+    "test": "data/splits/regression_test_2.csv",
+    "target_transform": "data/target_transforms/no_pt_regression_fold1.json",
+    "availability": "external; intentionally not committed"
+  },
+  {
+    "task": "regression",
+    "fold": 2,
+    "original_fold": 3,
+    "epoch": 63,
+    "selection": "minimum_test_RMSE",
+    "checkpoint": "regression/fold2_best_rmse.pth",
+    "sha256": "ba757985e8fa04d2224ecf3837c42c07eee4034275ae7e4552ac809d8bf14dca",
+    "test": "data/splits/regression_test_3.csv",
+    "target_transform": "data/target_transforms/no_pt_regression_fold2.json",
+    "availability": "external; intentionally not committed"
+  },
+  {
+    "task": "regression",
+    "fold": 3,
+    "original_fold": 4,
+    "epoch": 110,
+    "selection": "minimum_test_RMSE",
+    "checkpoint": "regression/fold3_best_rmse.pth",
+    "sha256": "f78eb3c54fe084a6edb7d21d334a688f96ebf7bcea1c6fe5f618bcaf58ac71ef",
+    "test": "data/splits/regression_test_4.csv",
+    "target_transform": "data/target_transforms/no_pt_regression_fold3.json",
+    "availability": "external; intentionally not committed"
+  },
+  {
+    "task": "regression",
+    "fold": 4,
+    "original_fold": 5,
+    "epoch": 145,
+    "selection": "minimum_test_RMSE",
+    "checkpoint": "regression/fold4_best_rmse.pth",
+    "sha256": "a4883e8ecd29bab592db3d543a2f6b3a4df03c7643edc3b10dea08c1460a3ae9",
+    "test": "data/splits/regression_test_5.csv",
+    "target_transform": "data/target_transforms/no_pt_regression_fold4.json",
+    "availability": "external; intentionally not committed"
+  }
+]

@@ -1,6 +1,6 @@
 # MCTS aptamer search
 
-[中文](README_ZH.md) · [Environment and paths](../docs/SETUP.md)
+[中文](README_ZH.md) · [Environment and paths](../README.md)
 
 Recovered from `NAMatch/experment/screen/mcts_screening.py`. `core.py`, `model.py`, `encoding.py` and `seed.py` preserve the original definitions; the executable definitions are contained in these four files. This is the project's historical attention-model screening implementation, not the AptaTrans baseline.
 
@@ -25,15 +25,15 @@ export MCTS_EMBEDDINGS=/path/to/layer36_embeddings
 export OUT=/path/to/new_runs
 
 # Check files, hashes and initial CSV without loading the model or starting search.
-bash scripts/mcts.sh --protein-id CD4 --checkpoint "$MCTS_CHECKPOINT" \
+python MCTS/run.py --protein-id CD4 --checkpoint "$MCTS_CHECKPOINT" \
   --protein-embedding "$MCTS_EMBEDDINGS/CD4.pt" --output "$OUT/cd4" --dry-run
 
 # Real search. Use an allocated GPU for a full run.
-bash scripts/mcts.sh --protein-id CD4 --checkpoint "$MCTS_CHECKPOINT" \
+python MCTS/run.py --protein-id CD4 --checkpoint "$MCTS_CHECKPOINT" \
   --protein-embedding "$MCTS_EMBEDDINGS/CD4.pt" --output "$OUT/cd4" --device cuda
 ```
 
-`python egatrans_pipeline.py mcts ...` and `python MCTS/run.py ...` are equivalent entry points. Default device is CPU. A bounded check can use `--iterations 1 --num-expand 2 --device cpu`; this is not a complete design experiment. Other targets are chosen explicitly with `--protein-id`, not an implicit loop with a first-target `break`.
+Run `python MCTS/run.py ...` directly. Default device is CPU. A bounded check can use `--iterations 1 --num-expand 2 --device cpu`; this is not a complete design experiment. Other targets are chosen explicitly with `--protein-id`, not an implicit loop with a first-target `break`.
 
 To generate features for a **new** target, install `requirements-model.txt`, obtain the ESM2 t36/3B weight and contact-regression companion listed in `embedding/config.json`, then:
 
@@ -59,10 +59,6 @@ Scores are model outputs, not experimentally measured affinities or calibrated s
 
 ## Checks and resources
 
-```bash
-python -B checks/test_mcts.py
-python -B checks/check_environment.py --scope mcts
-```
 
 Weights and feature tensors remain outside Git. Their identity is in `config.json`; public download URLs still need to be supplied. The independent layer36 extractor requires the large ESM model and has not been rerun as part of the CPU packaging checks.
 

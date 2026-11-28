@@ -1,0 +1,37 @@
+{
+  "architecture": "DualSeqAttentionDecoder; width256 heads8 two3-layer encoders and one cross-attention block",
+  "classification": {
+    "seed": 42,
+    "epochs": 300,
+    "batch_size": 32,
+    "evaluation_batch": 32,
+    "weight_decay": 1e-08,
+    "optimizer": "Adam",
+    "warmup": 0.1,
+    "threshold": 0.5,
+    "selection": "shadow rules; never stop training",
+    "sampling": "WeightedRandomSampler",
+    "training": "unchanged historical train_one_epoch with five loss terms",
+    "loss_balancer": "Historical parameters are not optimized; retain that behavior explicitly"
+  },
+  "downstream_lr": 0.0001,
+  "observers": {
+    "patience_epochs": 30,
+    "evaluate_every": 1,
+    "auc_min_delta": 0.0,
+    "loss_min_delta": 1e-05,
+    "loss": "clean unaugmented complete training-set BCE or original-scale MSE, evaluated in eval mode",
+    "classification_diagnostic": "maximum outer-test AUC, emulating the old test-selection rule",
+    "regression_diagnostic": "minimum outer-test RMSE, since regression has no AUC",
+    "freezes": "first trigger freezes that rule forever; save best checkpoint and trigger-epoch checkpoint",
+    "extra": "also save all300-epoch best for each criterion and fixed-final checkpoint"
+  },
+  "transfer": "strictly copy shared backbone, then reset task fc; discard both energy-specific heads",
+  "diagnostic_options": {
+    "padding_mask": true
+  },
+  "partition_seed": 20260927,
+  "primary_export": "test_selected_all_epoch",
+  "selected_primary_export": "test_selected_all_epoch",
+  "selection_limitation": "Exploratory test-selected CV; pre10 chosen after inspecting F3"
+}
