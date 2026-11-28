@@ -1,6 +1,6 @@
 # Pretrained and fine-tuned models
 
-Place the 12 reference models in this directory using the following layout:
+The 12 reference models are included in the repository and downloaded by `git clone`, using this layout:
 
 ```text
 checkpoints/

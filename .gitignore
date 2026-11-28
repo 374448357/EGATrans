@@ -44,10 +44,28 @@ jobs/
 # Machine-specific paths and credentials never belong in the release.
 local_config/
 
-# Checkpoint metadata only; model binaries remain local and ignored.
+# Publish only the selected reference models; other model/cache files stay ignored.
 !checkpoints/
 checkpoints/*
 !checkpoints/README.md
+!checkpoints/pretraining/
+checkpoints/pretraining/*
+!checkpoints/pretraining/classification_pre50.pt
+!checkpoints/pretraining/regression_pre10.pt
+!checkpoints/classification/
+checkpoints/classification/*
+!checkpoints/classification/fold0_best_auc.pth
+!checkpoints/classification/fold1_best_auc.pth
+!checkpoints/classification/fold2_best_auc.pth
+!checkpoints/classification/fold3_best_auc.pth
+!checkpoints/classification/fold4_best_auc.pth
+!checkpoints/regression/
+checkpoints/regression/*
+!checkpoints/regression/fold0_best_rmse.pth
+!checkpoints/regression/fold1_best_rmse.pth
+!checkpoints/regression/fold2_best_rmse.pth
+!checkpoints/regression/fold3_best_rmse.pth
+!checkpoints/regression/fold4_best_rmse.pth
 
 # Generated upload archives, not repository source files.
 upload/
