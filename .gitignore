@@ -208,15 +208,13 @@ upload/
 /MD/metadata/
 /MCTS/reference/
 
-# Public FoldX release: one workbook and structure coordinates only.
-/data/public_source_energy_305/*
-!/data/public_source_energy_305/energy_results.xlsx
-!/data/public_source_energy_305/structures/
-/data/public_source_energy_305/structures/*
-!/data/public_source_energy_305/structures/*/
-/data/public_source_energy_305/structures/*/*
-!/data/public_source_energy_305/structures/*/*.pdb
-!/data/public_source_energy_305/structures/*/*.cif
+# Original AptaDB pairs: one workbook and one saved WT PDB per pair.
+/data/public_source_energy_305/
+/data/aptadb_foldx/*
+!/data/aptadb_foldx/energy_results.xlsx
+!/data/aptadb_foldx/structures/
+/data/aptadb_foldx/structures/*
+!/data/aptadb_foldx/structures/*.pdb
 
 # Keep one original workbook and one prediction workbook per benchmark.
 /Affinity/data/aptadb/

@@ -32,19 +32,19 @@ python -m pip install -r requirements-analysis.txt
 
 已有分类数据位于 `interaction/data/splits/`，回归数据位于 `Affinity/data/splits/`。使用这些数据训练时，直接进入第 3 节。
 
-[FoldX Excel](data/public_source_energy_305/energy_results.xlsx) 只有一张表，共 55,040 条扫描记录，来自 305 个原始来源母体。前 6 列为标识和序列，后 3 列为 FoldX 直接输出的原始能量值，单位为 kcal/mol。
+[FoldX 数据](data/aptadb_foldx/energy_results.xlsx) 对应 126 个已与 AptaDB 官网核对原始序列和 RNA 类型的配对。每个配对保留一份序列完整的 [WT 参考结构](data/aptadb_foldx/structures/)。Excel 只有一张表，包含 29,864 条原始 WT 参考能量记录；同一配对在扫描中有多次 WT 计算，均保留原值，不取平均、不归一化。结构文件为该配对保存的 WT 参考结构，不代表每次计算的构象都单独保存。
 
-- `observation_id`：扫描记录编号。
-- `TargetID`：蛋白靶标标识。
-- `Apta_index`：母体适配体标识。
-- `Protein_seq`：蛋白质序列。
-- `original_sequence`：母体适配体序列。
-- `mutant_sequence`：本次扫描后的适配体序列（含未改变序列的对照）。
-- `Raw_mutant_total_energy`：Raw 中扫描结构的总能量原值。
-- `Raw_WT_total_energy`：Raw 中对应 WT 参考结构的总能量原值。
-- `Dif_total_energy`：Dif 文件直接输出的能量差原值，未自行重新计算。
+- `observation_id`：原始计算记录编号。
+- `AptaDB_interaction_ID`：AptaDB 原始配对编号；首条记录带官网链接。
+- `Apta_index`：AptaDB 适配体编号。
+- `TargetID`：蛋白靶标编号。
+- `Aptamer_type`：官网记录的核酸类型。
+- `Sequence`：官网原始适配体序列，保留原有大小写。
+- `Protein_seq`：对应结构的完整蛋白质序列。
+- `structure_file`：相对于 Excel 所在目录的 WT 结构路径。
+- `Raw_WT_total_energy`：FoldX Raw 文件中的 WT 复合物总能量原值，单位 kcal/mol。
 
-[305 母体结构](data/public_source_energy_305/structures/) 按 `Apta_index_TargetID` 分目录，每个母体保留 `chai_model_0.cif`、`chai_model_0.pdb`、`pred.pdb`、`WT_pred.pdb`。另有 5 个 SELEX 结构位于 [SELEX/structures/](SELEX/structures/)。
+另有 5 个 SELEX 结构位于 [SELEX/structures/](SELEX/structures/)。
 
 需要从结构计算能量时，从 `pretrain_data/structure_tools/run.py` 开始。先将已有的复合物 CIF 转成 PDB：
 

@@ -32,19 +32,19 @@ The two original workbooks are [AptaDB](data/aptadb.xlsx) (1,350 affinity record
 
 Supplied classification splits are in `interaction/data/splits/`; regression splits are in `Affinity/data/splits/`. To train with these data, continue to Section 3.
 
-The [FoldX workbook](data/public_source_energy_305/energy_results.xlsx) contains one sheet with 55,040 scan records from 305 original-source parent pairs. The last three columns are original FoldX values in kcal/mol; the first six identify records and sequences.
+The [FoldX workbook](data/aptadb_foldx/energy_results.xlsx) covers 126 original AptaDB pairs whose nucleotide sequences and RNA type were checked against the official database. Each pair has one sequence-complete [WT reference structure](data/aptadb_foldx/structures/). The workbook has one sheet containing 29,864 original WT reference-energy observations. Repeated WT evaluations from the scans are retained without averaging or normalization. The coordinate file is the saved WT reference for that pair; a separate conformation was not saved for every energy observation.
 
-- `observation_id`: scan record identifier.
+- `observation_id`: original calculation-record identifier.
+- `AptaDB_interaction_ID`: original AptaDB pair identifier; its first record links to the official entry.
+- `Apta_index`: AptaDB aptamer identifier.
 - `TargetID`: protein target identifier.
-- `Apta_index`: parent aptamer identifier.
-- `Protein_seq`: protein sequence.
-- `original_sequence`: parent aptamer sequence.
-- `mutant_sequence`: scanned aptamer sequence, including unchanged controls.
-- `Raw_mutant_total_energy`: original total energy of the scanned structure in Raw.
-- `Raw_WT_total_energy`: original total energy of its paired WT structure in Raw.
-- `Dif_total_energy`: original energy difference printed by FoldX in Dif, without recalculation.
+- `Aptamer_type`: nucleic-acid type recorded by AptaDB.
+- `Sequence`: original AptaDB aptamer sequence, preserving letter case.
+- `Protein_seq`: full protein sequence in the corresponding structure.
+- `structure_file`: WT structure path relative to the workbook directory.
+- `Raw_WT_total_energy`: original WT complex total energy from the FoldX Raw file, in kcal/mol.
 
-[Original structures](data/public_source_energy_305/structures/) are grouped by `Apta_index_TargetID`: `chai_model_0.cif`, `chai_model_0.pdb`, `pred.pdb`, and `WT_pred.pdb` per parent. The five SELEX structures remain in [SELEX/structures/](SELEX/structures/).
+The five SELEX structures remain in [SELEX/structures/](SELEX/structures/).
 
 For energy calculations from an existing structure, start with `pretrain_data/structure_tools/run.py`. Convert a complex CIF to PDB:
 
