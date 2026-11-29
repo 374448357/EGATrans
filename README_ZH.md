@@ -32,17 +32,20 @@ python -m pip install -r requirements-analysis.txt
 
 已有分类数据位于 `interaction/data/splits/`，回归数据位于 `Affinity/data/splits/`。使用这些数据训练时，直接进入第 3 节。
 
-[FoldX 数据](data/aptadb_foldx/energy_results.xlsx) 对应 126 个已与 AptaDB 官网核对原始序列和 RNA 类型的配对。每个配对保留一份序列完整的 [WT 参考结构](data/aptadb_foldx/structures/)。Excel 只有一张表，包含 29,864 条原始 WT 参考能量记录；同一配对在扫描中有多次 WT 计算，均保留原值，不取平均、不归一化。结构文件为该配对保存的 WT 参考结构，不代表每次计算的构象都单独保存。
+[FoldX Excel](data/aptadb_foldx/energy_results.xlsx) 包含 305 个原始 AptaDB 蛋白质–适配体配对的 55,040 条扫描记录，其中 22 个配对也与 Aptamer Base 一致。全部 305 个来源匹配的配对均保留，不包含 1,095 个随机补充配对。[结构目录](data/aptadb_foldx/structures/) 每个配对只保留一份 Chai 0 号模型原始 CIF，共 305 个文件。`observation_id` 中冒号前的部分对应 CIF 文件名。这里保存的是母体模型，没有逐条扫描记录的独立结构。
 
-- `observation_id`：原始计算记录编号。
-- `AptaDB_interaction_ID`：AptaDB 原始配对编号；首条记录带官网链接。
-- `Apta_index`：AptaDB 适配体编号。
+Excel 保留记录中的序列和 FoldX 原始总能量，不包含能量差、归一化数据或训练标签。扫描中包含重复 WT 计算和不改变碱基的替换，因此每行是一条计算记录，不代表互不重复的突变体。
+
+- `observation_id`：母体编号及从 0 开始的扫描记录序号。
 - `TargetID`：蛋白靶标编号。
-- `Aptamer_type`：官网记录的核酸类型。
-- `Sequence`：官网原始适配体序列，保留原有大小写。
-- `Protein_seq`：对应结构的完整蛋白质序列。
-- `structure_file`：相对于 Excel 所在目录的 WT 结构路径。
-- `Raw_WT_total_energy`：FoldX Raw 文件中的 WT 复合物总能量原值，单位 kcal/mol。
+- `Apta_index`：适配体编号。
+- `Protein_seq`：输入蛋白质序列。
+- `original_sequence`：数据库原始适配体序列。
+- `mutant_sequence`：映射到原始输入序列上的扫描序列标签。
+- `Raw_mutant_total_energy`：FoldX Raw 输出中的突变体复合物总能量原值，单位 kcal/mol。
+- `Raw_WT_total_energy`：同一输出中对应 WT 参考复合物的总能量原值，单位 kcal/mol。
+
+保留的已知问题：179 个 DNA 配对在 Chai 输入中被标为 RNA，其 0 号模型原始 CIF 在 T 位置含有 `X`，保存的 FoldX WT 结构中缺少这些残基。此处保留全部 305 个配对及当时输出的能量；表中的序列标签不表示结构完整包含了原始序列的所有残基。
 
 另有 5 个 SELEX 结构位于 [SELEX/structures/](SELEX/structures/)。
 

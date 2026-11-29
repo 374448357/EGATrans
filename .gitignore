@@ -208,13 +208,13 @@ upload/
 /MD/metadata/
 /MCTS/reference/
 
-# Original AptaDB pairs: one workbook and one saved WT PDB per pair.
+# All 305 original pairs: one energy workbook and one model-index-0 CIF per pair.
 /data/public_source_energy_305/
 /data/aptadb_foldx/*
 !/data/aptadb_foldx/energy_results.xlsx
 !/data/aptadb_foldx/structures/
 /data/aptadb_foldx/structures/*
-!/data/aptadb_foldx/structures/*.pdb
+!/data/aptadb_foldx/structures/*.cif
 
 # Keep one original workbook and one prediction workbook per benchmark.
 /Affinity/data/aptadb/

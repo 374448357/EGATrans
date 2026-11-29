@@ -32,17 +32,20 @@ The two original workbooks are [AptaDB](data/aptadb.xlsx) (1,350 affinity record
 
 Supplied classification splits are in `interaction/data/splits/`; regression splits are in `Affinity/data/splits/`. To train with these data, continue to Section 3.
 
-The [FoldX workbook](data/aptadb_foldx/energy_results.xlsx) covers 126 original AptaDB pairs whose nucleotide sequences and RNA type were checked against the official database. Each pair has one sequence-complete [WT reference structure](data/aptadb_foldx/structures/). The workbook has one sheet containing 29,864 original WT reference-energy observations. Repeated WT evaluations from the scans are retained without averaging or normalization. The coordinate file is the saved WT reference for that pair; a separate conformation was not saved for every energy observation.
+The [FoldX workbook](data/aptadb_foldx/energy_results.xlsx) contains 55,040 saved scan records for 305 original AptaDB protein–aptamer sequence pairs, including 22 also found in Aptamer Base. All 305 source-matched pairs are included; the 1,095 random supplementary pairs are excluded. The [structures directory](data/aptadb_foldx/structures/) contains one original Chai model-index-0 CIF per pair (305 files). Match the prefix of `observation_id` before `:` to the CIF filename. These are the saved parent models; separate coordinates for every scan record are not included.
 
-- `observation_id`: original calculation-record identifier.
-- `AptaDB_interaction_ID`: original AptaDB pair identifier; its first record links to the official entry.
-- `Apta_index`: AptaDB aptamer identifier.
+The workbook contains the recorded sequences and original FoldX total energies, without energy-difference columns, normalization or training labels. Scans include repeated reference evaluations and unchanged-base substitutions, so rows are calculation records rather than unique mutants.
+
+- `observation_id`: parent identifier followed by the zero-based scan-record index.
 - `TargetID`: protein target identifier.
-- `Aptamer_type`: nucleic-acid type recorded by AptaDB.
-- `Sequence`: original AptaDB aptamer sequence, preserving letter case.
-- `Protein_seq`: full protein sequence in the corresponding structure.
-- `structure_file`: WT structure path relative to the workbook directory.
-- `Raw_WT_total_energy`: original WT complex total energy from the FoldX Raw file, in kcal/mol.
+- `Apta_index`: aptamer identifier.
+- `Protein_seq`: input protein sequence.
+- `original_sequence`: original database aptamer sequence.
+- `mutant_sequence`: scan sequence label mapped onto the original input sequence.
+- `Raw_mutant_total_energy`: mutant-complex total energy copied from the FoldX Raw output, in kcal/mol.
+- `Raw_WT_total_energy`: corresponding WT-reference complex total energy from the same output, in kcal/mol.
+
+Known limitation retained in this archive: 179 DNA pairs were submitted to Chai with an RNA type label. Their original model-index-0 CIFs contain `X` at T positions, and the saved FoldX WT structures omit those residues. All 305 pairs and their recorded energies are retained as generated; the sequence labels do not establish that the corresponding structures contain every original residue.
 
 The five SELEX structures remain in [SELEX/structures/](SELEX/structures/).
 
